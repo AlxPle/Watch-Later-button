@@ -1195,3 +1195,76 @@ input[type="color"]::-moz-color-swatch {
         transition-duration: 0.01ms !important;
     }
 }
+/* SEGMENTED CONTROL FOR BUTTON SIZE */
+.size-pill-group {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--wl-bg);
+    padding: 3px;
+    border: 1px solid var(--wl-border);
+    border-radius: 9px;
+}
+
+.size-active-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc((100% - 6px) / 3);
+    background: var(--wl-surface);
+    border-radius: 6px;
+    transition: transform 200ms var(--wl-ease-out);
+    pointer-events: none;
+}
+
+.size-pill {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    border: none;
+    color: var(--wl-text-muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.18s ease;
+}
+
+.size-pill:hover:not(.active) {
+    color: var(--wl-text);
+}
+
+.size-pill.active {
+    color: var(--wl-red);
+    font-weight: 600;
+}
+
+/* Inline SVG icon for the Button size label */
+.size-control-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.size-label-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--wl-text-muted);
+}
+
+/* Preview button scales with the chosen size */
+.preview-player-mock .saveToWatchLater {
+    transition: width 200ms var(--wl-ease-out),
+                height 200ms var(--wl-ease-out),
+                transform .2s ease-in-out,
+                background-color .18s ease,
+                box-shadow .18s ease;
+}

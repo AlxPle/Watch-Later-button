@@ -95,7 +95,10 @@
         "message": "Приложение Watch Later Button успешно обновлено до версии $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -103,15 +106,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Горячие клавиши: Мгновенно сохраняйте и отменяйте видео с помощью настраиваемой комбинации клавиш (по умолчанию Alt + W).",
+        "message": "Настройка размера кнопки: выбирайте M (40px), L (48px) или свой размер от 28 до 64px — кнопка мгновенно обновляется на YouTube.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Настраиваемый таймер отмены: Выбирайте удобное окно отмены (Откл, 10с, 15с или от 1 до 60с) под свой темп.",
+        "message": "Чёткие новые иконки: обновлённые векторные иконки «плюс» и «галочка» остаются идеально резкими при любом размере и теме.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Надёжность в Shorts и лентах: Плавное переключение в Shorts и оптимизированное добавление кнопок в динамические ленты.",
+        "message": "Живая синхронизация настроек: изменения цвета и размера мгновенно применяются ко всем открытым вкладкам YouTube.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -253,5 +256,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Показывать кнопку на превью видео",
         "description": "Описание переключателя для карточек видео"
+    },
+    "settingsSize": {
+        "message": "Размер кнопки",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Свой",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Размер (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

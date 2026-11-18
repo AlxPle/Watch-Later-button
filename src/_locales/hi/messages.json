@@ -83,7 +83,10 @@
         "message": "बाद में देखें बटन को सफलतापूर्वक संस्करण $VERSION$ में अद्यतन कर दिया गया है।",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "कस्टम कीबोर्ड शॉर्टकट: कस्टमाइज़ करने योग्य शॉर्टकट (डिफ़ॉल्ट Alt + W) के साथ वीडियो तुरंत सहेजें या पूर्ववत करें।",
+        "message": "बटन का आकार: M (40px), L (48px) या 28 से 64px के बीच कस्टम आकार चुनें — बटन YouTube पर तुरंत अपडेट होता है।",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "कॉन्फ़िगर करने योग्य पूर्ववत टाइमर: बंद, 10 सेकंड, 15 सेकंड या कस्टम अवधि (1–60 सेकंड) में से चुनें।",
+        "message": "नए स्पष्ट आइकन: नए डिज़ाइन किए गए प्लस और चेक वेक्टर आइकन, हर आकार और थीम में पूरी तरह साफ़।",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "शॉर्ट्स और फ़ीड विश्वसनीयता: शॉर्ट्स में सहज बदलाव और डायनेमिक फ़ीड पर बेहतर बटन प्लेसमेंट।",
+        "message": "लाइव सिंक: रंग और आकार में बदलाव सभी खुले YouTube टैब पर रीयल टाइम में लागू होते हैं।",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "थंबनेल पर बटन दिखाएं",
         "description": "वीडियो कार्ड टॉगल विवरण"
+    },
+    "settingsSize": {
+        "message": "बटन का आकार",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "कस्टम",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "आकार (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

@@ -558,6 +558,100 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
       await popup.close();
     }
   });
+
+  test('persists buttonSize setting, reacts to remote changes on YouTube, and restores default on reset', async () => {
+    const popup = await openPopup();
+    try {
+      await popup.click('#open-settings-row-btn');
+      await popup.waitForSelector('#settings-view:not([inert])');
+
+      // 1. Verify local+sync persistence for a preset size
+      await popup.click('.size-pill[data-size="48"]');
+      await popup.waitForFunction(async () => {
+        const local = await chrome.storage.local.get('buttonSize');
+        const sync = await chrome.storage.sync.get('buttonSize');
+        return local.buttonSize === 48 && sync.buttonSize === 48;
+      });
+      const stored48 = await popup.evaluate(async () => ({
+        local: await chrome.storage.local.get(['buttonSize', 'buttonSizeUpdatedAt']),
+        sync: await chrome.storage.sync.get(['buttonSize', 'buttonSizeUpdatedAt'])
+      }));
+      expect(stored48.local.buttonSize).toBe(48);
+      expect(stored48.sync.buttonSize).toBe(48);
+      expect(stored48.local.buttonSizeUpdatedAt).toBeGreaterThan(0);
+      expect(stored48.sync.buttonSizeUpdatedAt).toBe(stored48.local.buttonSizeUpdatedAt);
+      expect(await popup.$eval('#size-val', el => el.textContent)).toBe('48px');
+
+      // 2. Content page should react to the size change via storage.onChanged
+      await page.bringToFront();
+      await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--wl-btn-size') === '48px');
+      expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--wl-icon-size'))).toBe('29px');
+
+      // 3. Verify persistence for custom size
+      await popup.bringToFront();
+      await popup.click('.size-pill[data-size="custom"]');
+      await popup.evaluate(() => {
+        const input = document.querySelector('#custom-size-input');
+        input.value = '52';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        input.blur();
+      });
+      await popup.waitForFunction(async () => {
+        const local = await chrome.storage.local.get('buttonSize');
+        const sync = await chrome.storage.sync.get('buttonSize');
+        return local.buttonSize === 52 && sync.buttonSize === 52;
+      });
+      await page.bringToFront();
+      await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--wl-btn-size') === '52px');
+
+      // 4. Simulate a newer remote sync change — content page should react
+      await popup.bringToFront();
+      const { buttonSizeUpdatedAt } = await popup.evaluate(async () => chrome.storage.local.get('buttonSizeUpdatedAt'));
+      const localTime = buttonSizeUpdatedAt || Date.now();
+
+      // Write a stale sync value (older timestamp than local) — content page should ignore it
+      await popup.evaluate(async (timestamp) => {
+        await chrome.storage.sync.set({ buttonSize: 32, buttonSizeUpdatedAt: timestamp });
+      }, localTime - 1);
+      await page.bringToFront();
+      // Page should still show 52px because local timestamp wins over stale sync
+      expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--wl-btn-size'))).toBe('52px');
+
+      // Now write a newer remote sync change — content page should react
+      await popup.bringToFront();
+      const remoteTime = localTime + 5000;
+      await popup.evaluate(async (timestamp) => {
+        await chrome.storage.sync.set({ buttonSize: 56, buttonSizeUpdatedAt: timestamp });
+      }, remoteTime);
+
+      await page.bringToFront();
+      await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--wl-btn-size') === '56px');
+      expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--wl-icon-size'))).toBe('34px');
+
+      await popup.bringToFront();
+      await popup.waitForFunction(() => document.querySelector('#size-val').textContent === '56px');
+      expect(await popup.$eval('#custom-size-input', el => el.value)).toBe('56');
+
+      // 5. Reset restores buttonSize to 40 in both local and sync
+      await popup.bringToFront();
+      await popup.$eval('#reset-color-btn', button => button.scrollIntoView());
+      await popup.click('#reset-color-btn');
+      await popup.waitForFunction(async () => {
+        const local = await chrome.storage.local.get('buttonSize');
+        const sync = await chrome.storage.sync.get('buttonSize');
+        return local.buttonSize === 40 && sync.buttonSize === 40;
+      });
+      expect(await popup.$eval('#size-val', el => el.textContent)).toBe('40px');
+      expect(await popup.$eval('.size-pill[data-size="40"]', el => el.classList.contains('active'))).toBe(true);
+
+      await page.bringToFront();
+      await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--wl-btn-size') === '40px');
+      expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--wl-icon-size'))).toBe('24px');
+    } finally {
+      await popup.close();
+    }
+  });
 });
 
 describe('Update notification settings in the service worker', () => {

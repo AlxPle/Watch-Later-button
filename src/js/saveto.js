@@ -34,6 +34,13 @@ const DEFAULT_SURFACES = {
   cards: true
 };
 
+const SVG_ICON_ADD = `<svg class="wl-icon wl-icon-add" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><rect x="2" y="4" width="18" height="1.5" rx="0.75"/><rect x="2" y="8" width="18" height="1.5" rx="0.75"/><path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z"/><path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z"/><path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 16.850 13.050 H 18.150 V 14.850 H 19.950 V 16.150 H 18.150 V 17.950 H 16.850 V 16.150 H 15.050 V 14.850 H 16.850 Z"/></g></svg>`;
+const SVG_ICON_CHECK = `<svg class="wl-icon wl-icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><rect x="2" y="4" width="18" height="1.5" rx="0.75"/><rect x="2" y="8" width="18" height="1.5" rx="0.75"/><path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z"/><path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z"/><path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 15.788 15.212 A 0.620 0.620 0 0 0 14.912 16.088 L 16.412 17.588 A 0.620 0.620 0 0 0 17.303 17.574 L 20.203 14.474 A 0.620 0.620 0 0 0 19.297 13.626 L 16.835 16.258 Z"/></g></svg>`;
+
+function injectButtonIcons(btn) {
+  btn.insertAdjacentHTML("beforeend", SVG_ICON_ADD + SVG_ICON_CHECK);
+}
+
 let currentShortcut = { ...DEFAULT_SHORTCUT };
 let currentUndoSeconds = DEFAULT_UNDO_SECONDS;
 let currentSurfaces = { ...DEFAULT_SURFACES };
@@ -73,6 +80,14 @@ function applyButtonTheme(colorData) {
   if (colorData.rgba) root.style.setProperty("--wl-color-default", colorData.rgba);
   if (colorData.hoverRgba) root.style.setProperty("--wl-color-default-hover", colorData.hoverRgba);
   root.style.setProperty("--wl-icon-color", colorData.iconColor || "#ffffff");
+}
+
+function applyButtonSize(px) {
+  const size = Math.max(28, Math.min(64, Number(px) || 40));
+  const iconSize = Math.round(size * 0.6);
+  const root = document.documentElement;
+  root.style.setProperty("--wl-btn-size", `${size}px`);
+  root.style.setProperty("--wl-icon-size", `${iconSize}px`);
 }
 
 function applySurfacesConfig(surfaces) {
@@ -124,13 +139,16 @@ function applyStorageConfig(cfg) {
   if (cfg.buttonUndoSeconds !== undefined) {
     currentUndoSeconds = Number(cfg.buttonUndoSeconds);
   }
+  if (cfg.buttonSize !== undefined) {
+    applyButtonSize(cfg.buttonSize);
+  }
   if (cfg.buttonSurfaces) {
     applySurfacesConfig(cfg.buttonSurfaces);
   }
 }
 
 async function loadStorageConfig() {
-  const keys = ["buttonColor", "buttonShortcut", "buttonUndoSeconds", "buttonSurfaces"];
+  const keys = ["buttonColor", "buttonShortcut", "buttonUndoSeconds", "buttonSurfaces", "buttonSize"];
   const storageKeys = keys.flatMap(key => [key, `${key}UpdatedAt`]);
   const storageData = { local: {}, sync: {} };
   let ready = false;
@@ -189,6 +207,7 @@ function decorateButtonAccessibility(button) {
 const saveTo = document.createElement("div");
 saveTo.id = "saveToPlaylist";
 saveTo.className = "saveToWatchLater";
+injectButtonIcons(saveTo);
 const initialDefaultTitle = getDefaultButtonTitle();
 saveTo.dataset.defaultTitle = initialDefaultTitle;
 saveTo.title = initialDefaultTitle;
@@ -514,6 +533,7 @@ function addWatchLaterToCard(contentImageEl) {
   const btn = document.createElement("div");
   btn.dataset.videoId = videoId;
   btn.className = `saveToWatchLater ${locationClass}`;
+  injectButtonIcons(btn);
   const defaultTitle = getDefaultButtonTitle();
   btn.dataset.defaultTitle = defaultTitle;
   btn.title = defaultTitle;

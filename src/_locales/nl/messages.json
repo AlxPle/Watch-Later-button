@@ -83,7 +83,10 @@
         "message": "De knop Later bekijken is succesvol bijgewerkt naar de versie $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Aangepaste sneltoets: Sla video's direct op of maak dit ongedaan met een sneltoets (standaard Alt + W).",
+        "message": "Knopgrootte: kies M (40px), L (48px) of een eigen formaat van 28 tot 64px — de knop wordt direct bijgewerkt op YouTube.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Instelbare ongedaan-maken-timer: Kies tussen Uit, 10s, 15s of aangepaste duur (1–60s).",
+        "message": "Scherpe nieuwe iconen: herontworpen vectorpictogrammen voor plus en vinkje, perfect scherp bij elk formaat en thema.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Betrouwbaarheid in Shorts en feeds: Vloeiendere overgangen in Shorts en verbeterde knopinjectie op dynamische feeds.",
+        "message": "Live synchronisatie: wijzigingen in kleur en grootte worden in realtime toegepast op alle geopende YouTube-tabbladen.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Knop tonen op miniaturen",
         "description": "Beschrijving voor videokaartenschakelaar"
+    },
+    "settingsSize": {
+        "message": "Knopgrootte",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Aangepast",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Grootte (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

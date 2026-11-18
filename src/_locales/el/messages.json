@@ -83,7 +83,10 @@
         "message": "Το κουμπί Παρακολούθηση αργότερα ενημερώθηκε με επιτυχία στην έκδοση $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Προσαρμοσμένη συντόμευση πληκτρολογίου: Αποθηκεύστε ή αναιρέστε βίντεο άμεσα με συντόμευση (προεπιλογή Alt + W).",
+        "message": "Μέγεθος κουμπιού: επιλέξτε M (40px), L (48px) ή προσαρμοσμένο μέγεθος από 28 έως 64px — το κουμπί ενημερώνεται αμέσως στο YouTube.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Ρυθμιζόμενος χρονοδιακόπτης αναίρεσης: Επιλέξτε μεταξύ Απενεργοποίηση, 10δ, 15δ ή προσαρμοσμένης διάρκειας (1–60δ).",
+        "message": "Νέα ευκρινή εικονίδια: ανασχεδιασμένα διανυσματικά εικονίδια συν και τικ, τέλεια ευκρινή σε κάθε μέγεθος και θέμα.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Αξιοπιστία σε Shorts & ροές: Πιο ομαλές μεταβάσεις στα Shorts και βελτιωμένη εισαγωγή κουμπιών σε δυναμικές ροές.",
+        "message": "Ζωντανός συγχρονισμός: οι αλλαγές χρώματος και μεγέθους εφαρμόζονται σε πραγματικό χρόνο σε όλες τις ανοιχτές καρτέλες του YouTube.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Εμφάνιση κουμπιού στις μικρογραφίες",
         "description": "Περιγραφή διακόπτη καρτών βίντεο"
+    },
+    "settingsSize": {
+        "message": "Μέγεθος κουμπιού",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Προσαρμ.",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Μέγεθος (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

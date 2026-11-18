@@ -83,7 +83,10 @@
         "message": "Titta senare-knappen har uppdaterats till version $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Anpassat kortkommando: Spara eller ångra videor direkt med ett anpassningsbart kortkommando (standard Alt + W).",
+        "message": "Knappstorlek: välj M (40px), L (48px) eller en egen storlek från 28 till 64px — knappen uppdateras direkt på YouTube.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Konfigurerbar ångra-timer: Välj mellan Av, 10s, 15s eller anpassad tid (1–60s).",
+        "message": "Skarpare nya ikoner: omdesignade vektorikoner för plus och bock som förblir perfekt skarpa i alla storlekar och teman.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Pålitlighet i Shorts och flöden: Smidigare övergångar i Shorts och förbättrad knappplacering i dynamiska flöden.",
+        "message": "Live-synkronisering: färg- och storleksändringar tillämpas i realtid på alla öppna YouTube-flikar.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Visa knapp på miniatyrer",
         "description": "Beskrivning för videokortväxlare"
+    },
+    "settingsSize": {
+        "message": "Knappstorlek",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Anpassad",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Storlek (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

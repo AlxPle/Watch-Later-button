@@ -15,6 +15,11 @@ document.querySelectorAll("[data-i18n-title]").forEach((el) => {
   if (msg) el.title = msg;
 });
 
+document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+  const msg = extApi?.i18n?.getMessage?.(el.dataset.i18nAriaLabel || el.getAttribute("data-i18n-aria-label"));
+  if (msg) el.setAttribute("aria-label", msg);
+});
+
 const version = extApi?.runtime?.getManifest?.()?.version;
 if (version) {
   document.getElementById("ext-version").textContent = `v${version}`;
@@ -98,6 +103,8 @@ const DEFAULT_SURFACES = {
   shorts: true,
   cards: true
 };
+const DEFAULT_SIZE_PX = 40;
+const PRESET_SIZES = [40, 48];
 
 // Color Settings Elements
 const colorPicker = document.getElementById("color-picker");
@@ -127,14 +134,24 @@ const undoActiveBadge = document.getElementById("undo-active-badge");
 const undoStepDown = document.getElementById("undo-step-down");
 const undoStepUp = document.getElementById("undo-step-up");
 
+// Button Size Elements
+const sizePills = document.querySelectorAll(".size-pill");
+const sizeActiveThumb = document.getElementById("size-active-thumb");
+const customSizeContainer = document.getElementById("custom-size-container");
+const customSizeInput = document.getElementById("custom-size-input");
+const sizeVal = document.getElementById("size-val");
+const sizeStepDown = document.getElementById("size-step-down");
+const sizeStepUp = document.getElementById("size-step-up");
+
 let saveTimer = null;
 let pendingSyncPayload = null;
 let currentShortcut = { ...DEFAULT_SHORTCUT };
 let isRecordingShortcut = false;
 let currentUndoSeconds = DEFAULT_UNDO_SECONDS;
 let currentSurfaces = { ...DEFAULT_SURFACES };
+let currentSize = DEFAULT_SIZE_PX;
 let settingsUpdatedAt = 0;
-const SETTINGS_KEYS = ["buttonColor", "showUpdateNotification", "buttonShortcut", "buttonUndoSeconds", "buttonSurfaces"];
+const SETTINGS_KEYS = ["buttonColor", "showUpdateNotification", "buttonShortcut", "buttonUndoSeconds", "buttonSurfaces", "buttonSize"];
 const storageKeys = SETTINGS_KEYS.flatMap(key => [key, `${key}UpdatedAt`]);
 const storageData = { local: {}, sync: {} };
 const appliedSettings = new Map();
@@ -418,6 +435,10 @@ function applyUndoSeconds(seconds, isCustom = false, save = true) {
     if (customUndoContainer) customUndoContainer.hidden = true;
   }
 
+  undoPills.forEach((pill) => {
+    pill.setAttribute("aria-pressed", String(pill.classList.contains("active")));
+  });
+
   if (undoActiveThumb) {
     undoActiveThumb.style.transform = `translateX(${activeIndex * 100}%)`;
   }
@@ -431,6 +452,63 @@ function applyUndoSeconds(seconds, isCustom = false, save = true) {
   }
 
   if (save && changed) persistUndoSeconds(val);
+}
+
+function applySize(px, isCustom = false, save = true) {
+  const val = Math.max(28, Math.min(64, Math.round(Number(px) || DEFAULT_SIZE_PX)));
+  const iconSize = Math.round(val * 0.6);
+  const changed = currentSize !== val;
+  currentSize = val;
+
+  if (previewBtn) {
+    previewBtn.style.setProperty("--wl-btn-size", `${val}px`);
+    previewBtn.style.setProperty("--wl-icon-size", `${iconSize}px`);
+  }
+
+  if (sizeVal) sizeVal.textContent = `${val}px`;
+
+  let activeIndex = 2;
+  let matchedPreset = false;
+
+  sizePills.forEach((pill) => {
+    const sizeAttr = pill.dataset.size;
+    if (!isCustom && sizeAttr !== "custom" && Number(sizeAttr) === val) {
+      pill.classList.add("active");
+      matchedPreset = true;
+      activeIndex = Number(pill.dataset.index || 0);
+    } else if (sizeAttr !== "custom") {
+      pill.classList.remove("active");
+    }
+  });
+
+  const customPill = document.querySelector('.size-pill[data-size="custom"]');
+  if (isCustom || !matchedPreset) {
+    customPill?.classList.add("active");
+    activeIndex = 2;
+    if (customSizeContainer) customSizeContainer.hidden = false;
+    if (customSizeInput && document.activeElement !== customSizeInput) {
+      customSizeInput.value = val;
+    }
+  } else {
+    customPill?.classList.remove("active");
+    if (customSizeContainer) customSizeContainer.hidden = true;
+  }
+
+  sizePills.forEach((pill) => {
+    pill.setAttribute("aria-pressed", String(pill.classList.contains("active")));
+  });
+
+  if (customSizeInput) {
+    customSizeInput.setAttribute("aria-valuenow", String(val));
+    customSizeInput.setAttribute("aria-valuemin", "28");
+    customSizeInput.setAttribute("aria-valuemax", "64");
+  }
+
+  if (sizeActiveThumb) {
+    sizeActiveThumb.style.transform = `translateX(${activeIndex * 100}%)`;
+  }
+
+  if (save && changed) persistSetting("buttonSize", val);
 }
 
 // Interactive button preview inside mini-player
@@ -496,7 +574,8 @@ function applyStoredSettings() {
     }
     const editingColor = key === "buttonColor" && [colorPicker, colorHex, opacitySlider].includes(document.activeElement);
     const editingUndo = key === "buttonUndoSeconds" && document.activeElement === customUndoInput;
-    if (editingColor || editingUndo || (key === "buttonShortcut" && isRecordingShortcut)) continue;
+    const editingSize = key === "buttonSize" && document.activeElement === customSizeInput;
+    if (editingColor || editingUndo || editingSize || (key === "buttonShortcut" && isRecordingShortcut)) continue;
     const value = selected[key];
     const revision = selected[timestampKey] || 0;
     if (value !== undefined && revision < (appliedRevisions.get(key) || 0)) continue;
@@ -524,6 +603,12 @@ function applyStoredSettings() {
     const storedSec = cfg.buttonUndoSeconds !== undefined ? Number(cfg.buttonUndoSeconds) : DEFAULT_UNDO_SECONDS;
     const isCustomVal = ![0, 10, 15].includes(storedSec);
     applyUndoSeconds(storedSec, isCustomVal, false);
+  }
+
+  if (Object.hasOwn(cfg, "buttonSize")) {
+    const storedSize = cfg.buttonSize !== undefined ? Number(cfg.buttonSize) : DEFAULT_SIZE_PX;
+    const isCustomSize = !PRESET_SIZES.includes(storedSize);
+    applySize(storedSize, isCustomSize, false);
   }
 
   if (Object.hasOwn(cfg, "buttonSurfaces")) {
@@ -721,6 +806,55 @@ undoStepUp?.addEventListener("click", () => {
   applyUndoSeconds(nextVal, true, true);
 });
 
+sizePills.forEach((pill) => {
+  pill.addEventListener("click", () => {
+    if (pill.dataset.size === "custom") {
+      const cur = Math.max(28, Math.min(64, Number(customSizeInput?.value) || DEFAULT_SIZE_PX));
+      if (customSizeInput) customSizeInput.value = cur;
+      applySize(cur, true, true);
+      customSizeInput?.focus();
+      customSizeInput?.select();
+    } else {
+      applySize(Number(pill.dataset.size), false, true);
+    }
+  });
+});
+
+customSizeInput?.addEventListener("input", (e) => {
+  const raw = e.target.value.trim();
+  if (raw === "") return;
+  const num = parseInt(raw, 10);
+  if (!isNaN(num)) applySize(Math.max(28, Math.min(64, num)), true, true);
+});
+
+customSizeInput?.addEventListener("change", (e) => {
+  const num = parseInt(e.target.value.trim(), 10);
+  const clamped = isNaN(num) ? DEFAULT_SIZE_PX : Math.max(28, Math.min(64, num));
+  e.target.value = clamped;
+  applySize(clamped, true, true);
+});
+
+customSizeInput?.addEventListener("blur", (e) => {
+  const num = parseInt(e.target.value.trim(), 10);
+  const clamped = isNaN(num) ? DEFAULT_SIZE_PX : Math.max(28, Math.min(64, num));
+  e.target.value = clamped;
+  applySize(clamped, true, true);
+});
+
+sizeStepDown?.addEventListener("click", () => {
+  const cur = Math.max(28, Math.min(64, Number(customSizeInput?.value) || DEFAULT_SIZE_PX));
+  const next = Math.max(28, cur - 2);
+  if (customSizeInput) customSizeInput.value = next;
+  applySize(next, true, true);
+});
+
+sizeStepUp?.addEventListener("click", () => {
+  const cur = Math.max(28, Math.min(64, Number(customSizeInput?.value) || DEFAULT_SIZE_PX));
+  const next = Math.min(64, cur + 2);
+  if (customSizeInput) customSizeInput.value = next;
+  applySize(next, true, true);
+});
+
 let resetFeedbackTimer = null;
 
 resetBtn?.addEventListener("click", () => {
@@ -733,6 +867,7 @@ resetBtn?.addEventListener("click", () => {
   persistUpdateNotification(true);
   applyShortcut(DEFAULT_SHORTCUT, true);
   applyUndoSeconds(DEFAULT_UNDO_SECONDS, false, true);
+  applySize(DEFAULT_SIZE_PX, false, true);
   applySurfaces(DEFAULT_SURFACES, true);
   flushSync();
 

@@ -83,7 +83,10 @@
         "message": "دکمه Watch Later با موفقیت به نسخه $VERSION$ به روز شد.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "کلید میانبر سفارشی: با یک کلید میانبر قابل تنظیم (به طور پیش‌فرض Alt + W) ویدیوها را فوراً ذخیره یا لغو کنید.",
+        "message": "اندازه دکمه: M (۴۰px)، L (۴۸px) یا اندازه سفارشی از ۲۸ تا ۶۴px انتخاب کنید — دکمه بلافاصله در YouTube به‌روز می‌شود.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "تایمر لغو قابل تنظیم: از بین خاموش، ۱۰ ثانیه، ۱۵ ثانیه یا مدت زمان سفارشی (۱ تا ۶۰ ثانیه) انتخاب کنید.",
+        "message": "آیکون‌های جدید و شفاف: آیکون‌های برداری + و ✓ بازطراحی‌شده که در هر اندازه و تمی کاملاً واضح می‌مانند.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "قابلیت اطمینان در Shorts و فیدها: جابجایی روان‌تر در Shorts و بهبود درج دکمه در فیدهای پویا.",
+        "message": "همگام‌سازی زنده: تغییرات رنگ و اندازه بلافاصله روی همه برگه‌های باز YouTube اعمال می‌شود.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "نمایش دکمه روی تصاویر بندانگشتی",
         "description": "توضیح کلید کارت‌های ویدیو"
+    },
+    "settingsSize": {
+        "message": "اندازه دکمه",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "سفارشی",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "اندازه (۲۸–۶۴px)",
+        "description": "Custom size stepper label"
     }
 }

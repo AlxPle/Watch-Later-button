@@ -83,7 +83,10 @@
         "message": "Butonul Vizionați mai târziu a fost actualizat cu succes la versiunea $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Comandă rapidă de la tastatură: Salvați sau anulați videoclipurile instantaneu folosind o comandă rapidă (implicit Alt + W).",
+        "message": "Dimensiunea butonului: alege M (40px), L (48px) sau o dimensiune personalizată de 28–64px — butonul se actualizează instantaneu pe YouTube.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Temporizator de anulare configurabil: Alegeți între Oprit, 10s, 15s sau durată personalizată (1–60s).",
+        "message": "Iconițe noi și clare: pictograme vectoriale plus și bifă redesenate, perfect clare la orice dimensiune și temă.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Fiabilitate în Shorts și fluxuri: Tranziții mai fluide în Shorts și injectare îmbunătățită a butoanelor în fluxurile dinamice.",
+        "message": "Sincronizare live: modificările de culoare și dimensiune se aplică în timp real pe toate filele YouTube deschise.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Afișează butonul pe miniaturi",
         "description": "Descriere comutator carduri video"
+    },
+    "settingsSize": {
+        "message": "Dimensiunea butonului",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Personal.",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Dimensiune (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

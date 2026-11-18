@@ -83,7 +83,10 @@
         "message": "Tombol Tonton Nanti telah berhasil diperbarui ke versi $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Pintasan Keyboard Khusus: Simpan atau batalkan video secara instan menggunakan tombol pintas (default Alt + W).",
+        "message": "Ukuran tombol: pilih M (40px), L (48px), atau ukuran khusus 28–64px — tombol langsung diperbarui di YouTube.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Pengatur Waktu Pembatalan yang Dapat Disesuaikan: Pilih antara Nonaktif, 10 dtk, 15 dtk, atau durasi khusus (1–60 dtk).",
+        "message": "Ikon baru yang tajam: ikon vektor plus dan centang yang didesain ulang, tetap tajam di semua ukuran dan tema.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Keandalan Shorts & Feed: Transisi yang lebih mulus di Shorts dan penempatan tombol yang ditingkatkan pada feed dinamis.",
+        "message": "Sinkronisasi langsung: perubahan warna dan ukuran diterapkan secara real-time ke semua tab YouTube yang terbuka.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Tampilkan tombol di thumbnail",
         "description": "Deskripsi tombol alih kartu video"
+    },
+    "settingsSize": {
+        "message": "Ukuran tombol",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Kustom",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Ukuran (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

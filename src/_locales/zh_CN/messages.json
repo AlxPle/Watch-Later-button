@@ -83,7 +83,10 @@
         "message": "稍后观看按钮已成功更新至版本 $VERSION$。",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "自定义快捷键：使用可自定义的快捷键（默认 Alt + W）随时随地即时保存或撤销视频。",
+        "message": "按钮大小设置：可选 M（40px）、L（48px）或 28–64px 自定义大小，按钮会在 YouTube 上立即更新。",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "可配置的撤销倒计时：可在“关闭”、10秒、15秒或自定义（1–60秒）之间自由选择。",
+        "message": "清晰的新图标：重新设计的加号和勾号矢量图标，在任何大小和主题下都保持清晰锐利。",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Shorts 与信息流稳定性提升：Shorts 切换更顺畅，并优化了动态信息流卡片的按钮注入。",
+        "message": "实时同步：颜色和大小的更改会实时应用到所有已打开的 YouTube 标签页。",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "在缩略图上显示按钮",
         "description": "视频卡片开关说明"
+    },
+    "settingsSize": {
+        "message": "按钮大小",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "自定义",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "大小（28–64px）",
+        "description": "Custom size stepper label"
     }
 }

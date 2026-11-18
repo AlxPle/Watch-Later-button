@@ -83,7 +83,10 @@
         "message": "稍後觀看按鈕已成功更新至版本 $VERSION$。",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "自訂鍵盤快速鍵：使用自訂快速鍵（預設為 Alt + W）隨時隨地即時儲存或復原影片。",
+        "message": "按鈕大小設定：可選 M（40px）、L（48px）或 28–64px 自訂大小，按鈕會在 YouTube 上立即更新。",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "可設定的復原倒數：可在「關閉」、10秒、15秒或自訂（1–60秒）之間自由選擇。",
+        "message": "清晰的新圖示：重新設計的加號與勾號向量圖示，在任何大小和主題下都保持清晰銳利。",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Shorts 與動態消息穩定度提升：Shorts 切換更流暢，並改善動態消息卡片的按鈕載入。",
+        "message": "即時同步：顏色與大小的變更會即時套用到所有已開啟的 YouTube 分頁。",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "在縮圖上顯示按鈕",
         "description": "影片卡片開關說明"
+    },
+    "settingsSize": {
+        "message": "按鈕大小",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "自訂",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "大小（28–64px）",
+        "description": "Custom size stepper label"
     }
 }

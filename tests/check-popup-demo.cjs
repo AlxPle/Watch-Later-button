@@ -83,6 +83,16 @@ async function checkPopupDemo(page, label, screenshot) {
   assert.equal(await isSaved(), false);
 
   await reset();
+  // Button size: L pill persists 48
+  await frame.click('.size-pill[data-size="48"]');
+  await frame.waitForFunction(async () => (await browser.storage.local.get('buttonSize')).buttonSize === 48);
+  // Custom input persists 36
+  await frame.click('.size-pill[data-size="custom"]');
+  await change('#custom-size-input', '36');
+  await frame.waitForFunction(async () => (await browser.storage.local.get('buttonSize')).buttonSize === 36);
+  // Reset returns 40
+  await frame.click('#reset-color-btn');
+  await frame.waitForFunction(async () => (await browser.storage.local.get('buttonSize')).buttonSize === 40);
   await frame.click('[data-color="#ffffff"]');
   await page.waitForFunction(() => document.querySelector('#demo-wl-btn').style.getPropertyValue('--demo-icon-color') === '#0f0f0f');
   await frame.click('[data-color="#3ea6ff"]');

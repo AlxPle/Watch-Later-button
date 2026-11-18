@@ -83,7 +83,10 @@
         "message": "Le bouton Regarder plus tard a été mis à jour avec succès vers la version $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Raccourci clavier personnalisé : Enregistrez ou annulez instantanément vos vidéos avec un raccourci clavier (Alt + W par défaut).",
+        "message": "Taille du bouton : choisissez M (40px), L (48px) ou une taille personnalisée de 28 à 64px — le bouton se met à jour instantanément sur YouTube.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Minuteur d'annulation réglable : Choisissez votre durée d'annulation (Désactivé, 10s, 15s ou personnalisé de 1 à 60s).",
+        "message": "Nouvelles icônes nettes : icônes vectorielles plus et coche redessinées, parfaitement nettes quelle que soit la taille ou le thème.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Fiabilité des Shorts et des flux : Transitions plus fluides dans les Shorts et injection améliorée sur les flux dynamiques.",
+        "message": "Synchronisation en direct : les changements de couleur et de taille s'appliquent en temps réel à tous les onglets YouTube ouverts.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Afficher le bouton sur les miniatures",
         "description": "Description pour les cartes vidéo"
+    },
+    "settingsSize": {
+        "message": "Taille du bouton",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Perso",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Taille (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

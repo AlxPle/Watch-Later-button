@@ -92,7 +92,7 @@
 			<!-- Settings View -->
 			<section id="settings-view" class="view-panel" inert>
 				<div class="settings-nav">
-					<button type="button" class="back-btn" id="back-to-main-btn" aria-label="Back">
+					<button type="button" class="back-btn" id="back-to-main-btn" aria-label="Back" data-i18n-aria-label="settingsBack">
 						<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<polyline points="15 18 9 12 15 6"></polyline>
 						</svg>
@@ -115,7 +115,26 @@
 						<div class="settings-card">
 							<!-- Mini YouTube Player Preview -->
 							<div class="preview-player-mock">
-								<div id="btn-preview" class="saveToWatchLater" role="button" tabindex="0"></div>
+								<div id="btn-preview" class="saveToWatchLater" role="button" tabindex="0">
+									<svg class="wl-icon wl-icon-add" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+										<g fill="currentColor" fill-rule="evenodd">
+											<rect x="2" y="4" width="18" height="1.5" rx="0.75" />
+											<rect x="2" y="8" width="18" height="1.5" rx="0.75" />
+											<path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z" />
+											<path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z" />
+											<path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 16.850 13.050 H 18.150 V 14.850 H 19.950 V 16.150 H 18.150 V 17.950 H 16.850 V 16.150 H 15.050 V 14.850 H 16.850 Z" />
+										</g>
+									</svg>
+									<svg class="wl-icon wl-icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+										<g fill="currentColor" fill-rule="evenodd">
+											<rect x="2" y="4" width="18" height="1.5" rx="0.75" />
+											<rect x="2" y="8" width="18" height="1.5" rx="0.75" />
+											<path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z" />
+											<path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z" />
+											<path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 15.788 15.212 A 0.620 0.620 0 0 0 14.912 16.088 L 16.412 17.588 A 0.620 0.620 0 0 0 17.303 17.574 L 20.203 14.474 A 0.620 0.620 0 0 0 19.297 13.626 L 16.835 16.258 Z" />
+										</g>
+									</svg>
+								</div>
 								<span class="player-badge" aria-hidden="true">12:45</span>
 								<div class="player-progress" aria-hidden="true">
 									<div class="player-progress-fill"></div>
@@ -169,6 +188,38 @@
 									</span>
 								</div>
 							</div>
+							<div class="settings-card-divider"></div>
+
+							<!-- Button Size -->
+							<div class="control-group">
+								<div class="control-row">
+									<span class="control-label size-control-label">
+										<svg class="size-label-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+											<circle cx="7" cy="7" r="6"></circle>
+											<circle cx="7" cy="7" r="3" opacity="0.5"></circle>
+										</svg>
+										<span data-i18n="settingsSize">Button size</span>
+									</span>
+									<span id="size-val" class="slider-value">40px</span>
+								</div>
+								<div class="size-pill-group" id="size-pill-group" role="group" aria-label="Button size">
+									<div class="size-active-thumb" id="size-active-thumb" aria-hidden="true"></div>
+									<button type="button" class="size-pill active" data-size="40" data-index="0" data-i18n="sizeMd" aria-pressed="true">M</button>
+									<button type="button" class="size-pill" data-size="48" data-index="1" data-i18n="sizeLg" aria-pressed="false">L</button>
+									<button type="button" class="size-pill" data-size="custom" data-index="2" data-i18n="sizeCustom" aria-pressed="false">Custom</button>
+								</div>
+								<div id="custom-size-container" class="custom-stepper-card" hidden>
+									<span class="stepper-label" data-i18n="customSizeLabel">Size (28–64px)</span>
+									<div class="stepper-controls">
+										<button type="button" class="stepper-btn" id="size-step-down" aria-label="Decrease">−</button>
+										<div class="stepper-val-wrap">
+											<input type="number" id="custom-size-input" class="stepper-input" min="28" max="64" step="2" value="40" aria-valuemin="28" aria-valuemax="64" aria-valuenow="40" aria-label="Custom size in pixels">
+											<span class="stepper-unit">px</span>
+										</div>
+										<button type="button" class="stepper-btn" id="size-step-up" aria-label="Increase">+</button>
+									</div>
+								</div>
+							</div>
 						</div>
 					</div>
 
@@ -202,10 +253,10 @@
 								</div>
 								<div class="undo-pill-group" id="undo-pill-group" role="group" aria-label="Undo timer duration">
 									<div class="undo-active-thumb" id="undo-active-thumb" aria-hidden="true"></div>
-									<button type="button" class="undo-pill" data-index="0" data-seconds="0" data-i18n="undoOff">Off</button>
-									<button type="button" class="undo-pill active" data-index="1" data-seconds="10">10s</button>
-									<button type="button" class="undo-pill" data-index="2" data-seconds="15">15s</button>
-									<button type="button" class="undo-pill" data-index="3" data-seconds="custom" data-i18n="undoCustom">Custom</button>
+									<button type="button" class="undo-pill" data-index="0" data-seconds="0" data-i18n="undoOff" aria-pressed="false">Off</button>
+									<button type="button" class="undo-pill active" data-index="1" data-seconds="10" aria-pressed="true">10s</button>
+									<button type="button" class="undo-pill" data-index="2" data-seconds="15" aria-pressed="false">15s</button>
+									<button type="button" class="undo-pill" data-index="3" data-seconds="custom" data-i18n="undoCustom" aria-pressed="false">Custom</button>
 								</div>
 								<div id="custom-undo-container" class="custom-stepper-card" hidden>
 									<span class="stepper-label" data-i18n="customDuration">Duration (1–60s)</span>

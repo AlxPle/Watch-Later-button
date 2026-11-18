@@ -83,7 +83,10 @@
         "message": "Daha Sonra İzle Düğmesi başarıyla $VERSION$ sürümüne güncellendi.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Özel Klavye Kısayolu: Özelleştirilebilir bir kısayolla (varsayılan Alt + W) videoları anında kaydedin veya geri alın.",
+        "message": "Düğme boyutu: M (40px), L (48px) veya 28–64px arasında özel bir boyut seçin — düğme YouTube'da anında güncellenir.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Yapılandırılabilir Geri Alma Sayacı: Kapalı, 10 sn, 15 sn veya özel süre (1–60 sn) arasından seçim yapın.",
+        "message": "Net yeni simgeler: yeniden tasarlanan artı ve onay işareti vektör simgeleri her boyutta ve temada kusursuz netlikte.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Shorts ve Akış Güvenilirliği: Shorts videolarında daha akıcı geçişler ve dinamik akışlarda optimize edilmiş düğmeler.",
+        "message": "Canlı senkronizasyon: renk ve boyut değişiklikleri açık tüm YouTube sekmelerine gerçek zamanlı uygulanır.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Düğmeyi küçük resimlerde göster",
         "description": "Video kartları geçiş açıklaması"
+    },
+    "settingsSize": {
+        "message": "Düğme boyutu",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Özel",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Boyut (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

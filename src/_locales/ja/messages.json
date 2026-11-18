@@ -83,7 +83,10 @@
         "message": "「後で見る」ボタンがバージョン $VERSION$ に正常に更新されました。",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "カスタムキーボードショートカット: カスタマイズ可能なショートカット（デフォルトは Alt + W）で動画を素早く保存・取り消し。",
+        "message": "ボタンサイズ設定: M（40px）、L（48px）、または28〜64pxのカスタムサイズを選択できます。ボタンはYouTube上ですぐに更新されます。",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "取り消しタイマーの設定: オフ、10秒、15秒、またはカスタム（1〜60秒）から最適な時間を選択可能。",
+        "message": "新しい鮮明なアイコン: 再設計されたプラスとチェックのベクターアイコン。どのサイズやテーマでもくっきり表示されます。",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Shortsおよびフィードの安定性向上: Shorts切り替え時のスムーズな動作と動的フィードへのボタン挿入を最適化。",
+        "message": "ライブ同期: 色とサイズの変更が、開いているすべてのYouTubeタブにリアルタイムで反映されます。",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "サムネイルにボタンを表示",
         "description": "動画カードトグルの説明"
+    },
+    "settingsSize": {
+        "message": "ボタンのサイズ",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "カスタム",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "サイズ（28〜64px）",
+        "description": "Custom size stepper label"
     }
 }

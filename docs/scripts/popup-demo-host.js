@@ -13,7 +13,7 @@
 
   function validSettings(value) {
     if (!value || typeof value !== 'object') return false;
-    const { buttonColor: color, buttonShortcut: shortcut, buttonSurfaces: surfaces, buttonUndoSeconds: seconds } = value;
+    const { buttonColor: color, buttonShortcut: shortcut, buttonSurfaces: surfaces, buttonUndoSeconds: seconds, buttonSize: size } = value;
     return color && /^#[\da-f]{6}$/i.test(color.hex) &&
       Number.isInteger(color.alpha) && color.alpha >= 0 && color.alpha <= 100 &&
       ['#ffffff', '#0f0f0f'].includes(color.iconColor) &&
@@ -22,6 +22,7 @@
       shortcut.key.length > 0 && (shortcut.alt || shortcut.ctrl || shortcut.shift || shortcut.meta) &&
       surfaces && ['watch', 'shorts', 'cards'].every(key => typeof surfaces[key] === 'boolean') &&
       Number.isInteger(seconds) && seconds >= 0 && seconds <= 60 &&
+      Number.isInteger(size) && size >= 28 && size <= 64 &&
       typeof value.showUpdateNotification === 'boolean';
   }
 
@@ -81,6 +82,11 @@
       button.style.setProperty('--demo-color', next.buttonColor.hex);
       button.style.setProperty('--demo-opacity', next.buttonColor.alpha / 100);
       button.style.setProperty('--demo-icon-color', next.buttonColor.iconColor);
+      const iconSize = Math.round(next.buttonSize * 0.6);
+      button.style.setProperty('--demo-size', `${next.buttonSize}px`);
+      button.style.setProperty('--demo-icon-size', `${iconSize}px`);
+      button.style.setProperty('--wl-btn-size', `${next.buttonSize}px`);
+      button.style.setProperty('--wl-icon-size', `${iconSize}px`);
       button.hidden = !next.buttonSurfaces.watch;
       shortcutLabel.textContent = next.buttonShortcut.display;
       button.title = `Try saving in this demo (${next.buttonShortcut.display})`;

@@ -18,6 +18,7 @@
       buttonShortcut: structuredClone(currentShortcut),
       buttonUndoSeconds: currentUndoSeconds,
       buttonSurfaces: structuredClone(currentSurfaces),
+      buttonSize: currentSize,
       showUpdateNotification: updateNotificationToggle.checked
     };
   }

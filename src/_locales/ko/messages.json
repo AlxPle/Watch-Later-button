@@ -83,7 +83,10 @@
         "message": "나중에 보기 버튼이 버전 $VERSION$(으)로 성공적으로 업데이트되었습니다.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "맞춤 단축키: 설정 가능한 단축키(기본값 Alt + W)로 어디서나 즉시 동영상을 저장하거나 취소하세요.",
+        "message": "버튼 크기 설정: M(40px), L(48px) 또는 28~64px 사용자 지정 크기를 선택하세요. 버튼이 YouTube에서 즉시 업데이트됩니다.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "취소 타이머 설정: 끄기, 10초, 15초 또는 맞춤 시간(1~60초) 중에서 원하는 시간을 선택하세요.",
+        "message": "선명한 새 아이콘: 새롭게 디자인된 더하기·체크 벡터 아이콘으로 어떤 크기와 테마에서도 또렷하게 표시됩니다.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Shorts 및 피드 안정성 향상: Shorts 전환이 더욱 매끄러워지고 동적 피드 카드의 버튼 주입이 개선되었습니다.",
+        "message": "실시간 동기화: 색상과 크기 변경 사항이 열려 있는 모든 YouTube 탭에 실시간으로 적용됩니다.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "미리보기 이미지에 버튼 표시",
         "description": "동영상 카드 토글 설명"
+    },
+    "settingsSize": {
+        "message": "버튼 크기",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "사용자 지정",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "크기 (28~64px)",
+        "description": "Custom size stepper label"
     }
 }

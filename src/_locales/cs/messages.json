@@ -83,7 +83,10 @@
         "message": "Tlačítko Sledovat později bylo úspěšně aktualizováno na verzi $VERSION$.",
         "description": "Update version message",
         "placeholders": {
-            "version": { "content": "$1", "example": "v1.6.5" }
+            "version": {
+                "content": "$1",
+                "example": "v1.6.6"
+            }
         }
     },
     "updateFeaturesTitle": {
@@ -91,15 +94,15 @@
         "description": "Features list header"
     },
     "updateFeature1": {
-        "message": "Vlastní klávesová zkratka: Ukládejte nebo vracejte videa okamžitě pomocí klávesové zkratky (výchozí Alt + W).",
+        "message": "Velikost tlačítka: zvolte M (40px), L (48px) nebo vlastní velikost od 28 do 64px — tlačítko se na YouTube okamžitě aktualizuje.",
         "description": "Feature 1 description"
     },
     "updateFeature2": {
-        "message": "Nastavitelný časovač vrácení: Vyberte možnost Vypnuto, 10 s, 15 s nebo vlastní dobu (1–60 s).",
+        "message": "Ostré nové ikony: přepracované vektorové ikony plus a zaškrtnutí, dokonale ostré při jakékoli velikosti a motivu.",
         "description": "Feature 2 description"
     },
     "updateFeature3": {
-        "message": "Spolehlivost v Shorts a feedech: Plynulejší přechody v Shorts a spolehlivější vkládání tlačítek do dynamických feedů.",
+        "message": "Živá synchronizace: změny barvy a velikosti se v reálném čase projeví na všech otevřených kartách YouTube.",
         "description": "Feature 3 description"
     },
     "updateCloseButton": {
@@ -241,5 +244,25 @@
     "settingsSurfaceCardsDesc": {
         "message": "Zobrazit tlačítko na miniaturách",
         "description": "Popis přepínače karet videí"
+    },
+    "settingsSize": {
+        "message": "Velikost tlačítka",
+        "description": "Label for button size setting"
+    },
+    "sizeMd": {
+        "message": "M",
+        "description": "Medium button size preset"
+    },
+    "sizeLg": {
+        "message": "L",
+        "description": "Large button size preset"
+    },
+    "sizeCustom": {
+        "message": "Vlastní",
+        "description": "Custom button size option"
+    },
+    "customSizeLabel": {
+        "message": "Velikost (28–64px)",
+        "description": "Custom size stepper label"
     }
 }

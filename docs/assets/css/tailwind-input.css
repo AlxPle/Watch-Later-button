@@ -328,9 +328,11 @@ body {
   --demo-color: #ff0033;
   --demo-opacity: 1;
   --demo-undo-angle: 360deg;
+  --demo-size: 40px;
+  --demo-icon-size: 24px;
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: var(--demo-size, 40px);
+  height: var(--demo-size, 40px);
   border-radius: 50%;
   background-color: color-mix(in srgb, var(--demo-color) calc(var(--demo-opacity) * 100%), transparent);
   color: #ffffff;
@@ -364,11 +366,11 @@ body {
 
 .demo-wl-btn::before {
   content: "";
-  width: 24px;
-  height: 24px;
+  width: var(--demo-icon-size, 24px);
+  height: var(--demo-icon-size, 24px);
   background-color: var(--demo-icon-color, #ffffff);
-  -webkit-mask: var(--demo-wl-mask-add) center / 24px no-repeat;
-  mask: var(--demo-wl-mask-add) center / 24px no-repeat;
+  -webkit-mask: var(--demo-wl-mask-add) center / var(--demo-icon-size, 24px) no-repeat;
+  mask: var(--demo-wl-mask-add) center / var(--demo-icon-size, 24px) no-repeat;
   transition: transform 0.2s ease, opacity 0.15s ease;
 }
 
@@ -377,8 +379,8 @@ body {
 }
 
 .demo-wl-btn.is-saved::before {
-  -webkit-mask: var(--demo-wl-mask-added) center / 24px no-repeat;
-  mask: var(--demo-wl-mask-added) center / 24px no-repeat;
+  -webkit-mask: var(--demo-wl-mask-added) center / var(--demo-icon-size, 24px) no-repeat;
+  mask: var(--demo-wl-mask-added) center / var(--demo-icon-size, 24px) no-repeat;
 }
 
 .demo-wl-btn.is-undo-active::after {
