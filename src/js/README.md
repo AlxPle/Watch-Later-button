@@ -1,0 +1,38 @@
+# Content Scripts (`src/js`)
+
+## Overview
+The `src/js` component package encapsulates the client-side content scripts injected into `https://www.youtube.com/*`. It provides the core functionality of the Watch Later Button extension, operating across two isolated browser execution realms without requiring background service worker mediation:
+1. **Main Realm Bridge (`youtube-bridge.js`)**: Runs in YouTube's `MAIN` execution realm at `document_start` to access YouTube's in-page Polymer/Lit framework and invoke native playlist mutations (`/youtubei/v1/browse/edit_playlist`).
+2. **Isolated Content Script (`saveto.js`)**: Runs in the extension's `ISOLATED` realm to inject and manage buttons across watch pages, YouTube Shorts, and feed/search result cards, coordinate undo timers, record and handle custom keyboard shortcuts, and synchronize settings across browser storage.
+
+## Interface
+- `src/js/youtube-bridge.js`:
+  - `document.addEventListener("wl-playlist-request", handler)`: Inbound CustomEvent listener receiving `{ requestId, action, videoId }`.
+  - `document.dispatchEvent(new CustomEvent("wl-playlist-response", detail))`: Outbound CustomEvent dispatcher returning `{ requestId, ok }`.
+  - `ytd-app.dispatchEvent(new CustomEvent("yt-action", detail))`: Dispatches YouTube internal `yt-service-request` commands targeting `playlistEditEndpoint` with `playlistId: "WL"`.
+- `src/js/saveto.js`:
+  - `sendWatchLaterAction(action, videoId)`: Dispatches `wl-playlist-request` and returns a `Promise<boolean>` with a 13-second safety timeout.
+  - `handleWatchLaterToggle(button, explicitVideoId)`: State machine coordinator handling button toggle between `"add"` and `"remove"` actions, pending spinners, and error flashes.
+  - `applyStorageConfig(cfg)` / `loadStorageConfig()`: Dual-tier storage reader querying `chrome.storage.local` and `chrome.storage.sync` with Last-Write-Wins (LWW) timestamp reconciliation (`localTime >= syncTime`).
+  - `mountWatchButton()`: Injects `#saveToPlaylist.saveToWatchLater` into watch page metadata (`ytd-menu-renderer`, `#top-level-buttons-computed`) or Shorts action bars (`reel-action-bar-view-model`, `#actions`).
+  - `injectIntoAllCards()` / `addWatchLaterToCard(contentImageEl)`: Batch-injects `.saveToWatchLater` buttons into thumbnail cards (`ytd-rich-item-renderer`, `yt-lockup-view-model`, etc.) in batches of 8 with cooperative scheduling (`scheduler.yield`).
+  - `handleGlobalKeyDown(e)`: Global keyboard shortcut handler matching `currentShortcut` while suppressing triggers inside input/editable elements.
+  - `document.addEventListener("wl-playlist-response", handler)`: Inbound listener resolving matching requests from `pendingRequests`.
+  - `document.addEventListener("yt-navigate-finish", onNavigation)` / `window.addEventListener("popstate", onNavigation)`: YouTube SPA navigation listeners refreshing button mounts and observers.
+
+## Invariants
+- **Zero Background Message Passing**: No `chrome.runtime.sendMessage` calls are made. Content scripts operate independently of `background.js`.
+- **Strict Cross-Realm Separation**: `youtube-bridge.js` has zero access to `chrome.*` extension APIs; `saveto.js` has zero direct access to YouTube's page window variables or `ajaxPromise`. Communication occurs strictly through serialized DOM `CustomEvent` instances.
+- **Request Validation Contract**: `wl-playlist-request` payloads must pass strict validation: `requestId` must match `/^[a-f0-9-]{36}$/` (UUID v4), `action` must be `"add"` or `"remove"`, and `videoId` must match `/^[\w-]{11}$/`. Invalid payloads are dropped silently.
+- **Guaranteed Response Dispatch**: `youtube-bridge.js` wraps API execution in a `finally` block and races `ajaxPromise` against a 12,000ms timeout to ensure `wl-playlist-response` is always dispatched.
+- **Single Persistent Watch Observer**: `watchObserver` is instantiated once and re-targets `watchObserverTarget` only when the root element changes, avoiding observer memory leaks.
+- **Batched DOM Mutation**: Card button injection operates in chunks of 8 elements yielding to the browser event loop (`scheduler.yield` or `setTimeout(0)`) and applies `.wl-mount-relative` classes instead of invoking `getComputedStyle` to prevent forced layout reflows.
+
+## Side Effects
+- Injects DOM elements into YouTube pages: `#saveToPlaylist` on watch/shorts views, `.saveToWatchLater` inside video cards, and `.wl-action-status` live region in `document.body`.
+- Modifies CSS custom properties on `document.documentElement`: `--wl-color-default`, `--wl-color-default-hover`, `--wl-icon-color`, `--wl-btn-size`, `--wl-icon-size`, and `--wl-undo-ms`.
+- Dispatches Polymer `yt-action` events into `<ytd-app>` triggering authenticated POST requests to `/youtubei/v1/browse/edit_playlist`.
+- Reads `chrome.storage.local` and `chrome.storage.sync` and binds a `chrome.storage.onChanged` listener.
+
+## Verification
+- Run: `npm run test:content`

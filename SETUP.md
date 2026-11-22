@@ -11,6 +11,37 @@ This repository contains two main parts:
 2. **Official Website & Docs**
    - `docs/` — Jekyll-based website (`watchlater.alxple.com`) deployed via GitHub Actions.
 
+   
+## System Architecture Blueprint
+
+### Subdirectories & System Boundaries
+- [Extension Source (`src`)](./src/README.md): Core Manifest V3 browser extension source, background service worker, and subcomponents:
+  - [Content Scripts (`src/js`)](./src/js/README.md): In-page main-world YouTube API bridge (`youtube-bridge.js`) and isolated-world UI injector (`saveto.js`).
+  - [Extension Popup (`src/popup`)](./src/popup/README.md): Two-view extension action popup and appearance settings manager.
+  - [Information Pages (`src/pages`)](./src/pages/README.md): Onboarding (`welcome.html`) and update notes (`update.html`) pages.
+- [Build & Automation Scripts (`scripts`)](./scripts/README.md): Target-specific packaging for Chrome and Firefox, manifest generators, post-build linter, and local debug servers.
+- [Documentation Website (`docs`)](./docs/README.md): Jekyll and Tailwind documentation website source and asset pipeline:
+  - [Documentation & Demo Scripts (`docs/scripts`)](./docs/scripts/README.md): Standalone popup demo compiler, in-memory Chrome API mock adapter, and store rating synchronizer.
+
+### Global Invariants
+- **Zero-Background-Fetch Architecture**: Content scripts do not message `background.js` and the extension never communicates with external tracking or telemetry servers. All YouTube playlist updates occur via in-page dispatch of YouTube's native internal API (`/youtubei/v1/browse/edit_playlist`).
+- **Minimal Privilege Principle**: Declares only the `"storage"` permission in `manifest.base.json`. Does not request `"tabs"` or broad host permissions outside `https://www.youtube.com/*`.
+- **Dual-Tier Storage Synchronization**: Configuration updates write immediately to `chrome.storage.local` and debounce writes to `chrome.storage.sync` (500ms). Discrepancies are reconciled using Last-Write-Wins (LWW) based on `${key}UpdatedAt` timestamps.
+- **Cross-Realm Boundary**: `youtube-bridge.js` runs in YouTube's `MAIN` execution realm at `document_start` with zero access to `chrome.*` APIs; `saveto.js` runs in the `ISOLATED` extension realm. Communication between realms occurs strictly via validated DOM CustomEvents (`wl-playlist-request` and `wl-playlist-response`).
+
+### Global Side Effects
+- **YouTube Session & DOM**: Injects action buttons and timers into YouTube player headers, Shorts action bars, and video thumbnail cards; modifies user Watch Later playlist on YouTube.
+- **Browser Storage**: Persists user preferences (`buttonColor`, `buttonShortcut`, `buttonUndoSeconds`, `buttonSurfaces`, `buttonSize`, `showUpdateNotification`) in browser local and sync storage areas.
+- **Filesystem Output**: Build scripts assemble unpacked extensions and release archives in `dist/chrome/`, `dist/firefox/`, and `dist/*.zip`.
+
+### System Verification
+- Build Extension: `npm run build` (or `npm run build:fast`)
+- Run Content Script Tests: `npm run test:content`
+- Run Locale Integrity Tests: `npm test`
+- Run Popup Demo Tests: `npm run test:demo`
+- Run All CI Verification: `npm run ci`
+
+
 ---
 
 ## Prerequisites
