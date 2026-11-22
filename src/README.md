@@ -14,6 +14,8 @@ The `src` package contains the complete browser extension implementation for Wat
   - [Content Scripts (`./js`)](./js/README.md): In-page YouTube API bridge (`youtube-bridge.js`) and UI injector (`saveto.js`).
   - [Extension Popup (`./popup`)](./popup/README.md): Action popup UI and settings manager (`popup.js`).
   - [Information Pages (`./pages`)](./pages/README.md): Welcome (`welcome.html`) and update (`update.html`) pages and shared controller (`pages.js`).
+  - Localization (`./_locales`): 26 language translation directories containing `messages.json` bundles for Manifest V3 localization.
+  - Static Assets (`./assets`): Extension icons (`app-icons/`), self-hosted web fonts (`fonts/` Inter & Manrope), and content styles (`styles/style.css`).
 
 ## Invariants
 - **Zero Background Message Passing**: `background.js` attaches zero `runtime.onMessage` listeners. The service worker is never woken by content script activities and remains idle (0MB memory overhead).

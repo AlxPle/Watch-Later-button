@@ -10,7 +10,7 @@ The `scripts` component package provides build automation, manifest generation, 
   - `copyDirectory(src, dest, target)`: Copies assets to `dist/chrome` and `dist/firefox`, substituting target store URLs (`{{STORE_URL}}`, `{{REVIEWS_URL}}`, `{{SUPPORT_URL}}`).
   - `generateManifests(baseManifest)`: Generates Chrome (`background.service_worker`) and Firefox (`background.scripts`, `browser_specific_settings.gecko`) manifests from `manifest.base.json`.
   - `postBuildLint(targetDir, targetName)`: Verifies no unreplaced template placeholders (`{{...}}`) exist and enforces Mozilla store policy (strictly disallowing `chromewebstore.google.com` links in Firefox builds).
-  - `createZipArchive(sourceDir, zipPath)`: Produces compressed `.zip` distribution archives via PowerShell on Windows and `zip` CLI on POSIX systems.
+  - `createZipArchive(sourceDir, zipPath)`: Produces compressed `.zip` distribution archives (`dist/watch-later-chrome-v${version}.zip` and `dist/watch-later-firefox-v${version}.zip`) via PowerShell on Windows and `zip` CLI on POSIX systems.
   - CLI Flags: `--no-zip` skips archive generation for fast incremental builds.
 - Local Telemetry Relay Server (`devtools-relay.mjs`):
   - Expresses a local HTTP server on `127.0.0.1:3030` (or `DEVTOOLS_RELAY_PORT`).
@@ -19,8 +19,8 @@ The `scripts` component package provides build automation, manifest generation, 
     - `POST /capture`: Appends JSON event payloads up to 2MB to `.devtools-relay/captures.ndjson`.
     - `OPTIONS *`: CORS preflight responder.
 - Debug Launchers:
-  - `start-chrome-debug.ps1`: Launches Google Chrome with `--remote-debugging-port=9222` and an isolated temporary user data profile.
-  - `start-chrome-debug.sh`: POSIX shell equivalent for Chrome debugging.
+  - `start-chrome-debug.ps1`: Launches Google Chrome with configurable parameters (`Port`, default 9222; `TargetUrl`, default `https://www.youtube.com`), an isolated temporary user profile, and automatic check/build of `dist/chrome` passed via `--load-extension` and `--disable-extensions-except`.
+  - `start-chrome-debug.sh`: POSIX shell equivalent accepting identical port/target parameters and auto-building `dist/chrome` before launching Chromium/Chrome.
 
 ## Invariants
 - **Clean Dist Directory**: Prior to assembling builds, existing files in `dist/chrome`, `dist/firefox`, and `dist/*.zip` are completely removed.

@@ -6,9 +6,11 @@ The `docs/scripts` component package contains build-time generators, Chrome API 
 ## Interface
 - Build Generators:
   - `build-popup-demo.mjs`:
-    - Compiles `src/popup/` assets into `docs/assets/popup-demo/`.
+    - Compiles `src/popup/` assets into `docs/assets/popup-demo/`, enforcing a strict local path sandbox during resource crawl.
     - Injects `demo-data.js` containing `{ version, locale, messages }` resolved from `src/_locales/`.
     - Injects `popup-demo-adapter.js` before `popup.js` to provide in-memory browser API mocks.
+    - Copies `popup/demo.css` with layout overrides (`body { max-width: 100vw; } #settings-view { max-height: none; overflow: visible; }`) to ensure clean rendering inside host frames.
+    - Emits `docs/assets/popup-demo/host.js` copied directly from `docs/scripts/popup-demo-host.js`.
     - Resolves external link anchors (`watch-later-link`, `feedback-link`, etc.) using `docs/_data/stores.yml`.
   - `build-extension-data.mjs`:
     - Extracts `version` from `src/manifest.base.json` and writes `docs/_data/extension.json`.
@@ -16,23 +18,30 @@ The `docs/scripts` component package contains build-time generators, Chrome API 
     - Reads SVG icons from `docs/assets/icons/ui/` and compiles viewBox and inner markup into `docs/_data/ui_icons.json`.
   - `update-store-rating.mjs`:
     - CLI tool with `--dry-run` flag.
-    - Scrapes public Chrome Web Store listing page, extracts rating value and review count with multi-regex fallbacks, and updates `docs/_data/store_rating.json`.
+    - Scrapes public Chrome Web Store listing page, extracts rating value (normalized to 1 decimal) and review count, and updates `docs/_data/store_rating.json` with an ISO `lastCheckedAt` timestamp.
 - Runtime Demo Controller & Mock Adapters:
   - `popup-demo-adapter.js`:
     - Runs inside the demo iframe.
-    - Instantiates `window.browser` mocking `i18n`, `runtime`, and `storage` (`local` and `sync` via in-memory object maps with `storage.onChanged` dispatch).
+    - Deletes `window.WL_DEMO_DATA` immediately after initialization to prevent global namespace pollution.
+    - Automatically opens settings (`openSettings()`) on `DOMContentLoaded` via `requestAnimationFrame`.
+    - Explicitly leaves `browser.runtime.sendMessage` undefined to block unhandled runtime messaging attempts.
+    - Instantiates `window.browser` mocking `i18n`, `runtime`, and `storage` (`local` and `sync` via in-memory object maps with `structuredClone` isolation and `storage.onChanged` dispatch).
     - Dispatches `window.parent.postMessage` messages with channel `'wl-popup-demo'` and types `'ready'`, `'settings'`, `'resize'`, and `'activate'`.
     - Extracts live state by reading variables and DOM elements defined in `src/popup/popup.js`.
   - `popup-demo-host.js`:
     - Runs in the documentation parent window (`_layouts/home.html`).
     - Validates incoming postMessage payloads (`validSettings`) matching schema requirements.
-    - Simulates YouTube video saving (`toggleSave`, `resetSave`) with a 40ms interval radial countdown timer updating `--demo-undo-angle`.
+    - Enforces iframe resize height bounds (`100 <= height <= 3000`).
+    - Defers iframe loading (`frame.src = frame.dataset.src`) until all event listeners are registered.
+    - Simulates YouTube video saving (`toggleSave`, `resetSave`) with an 800ms instant feedback (when undo is 0s) or a 40ms interval radial countdown timer updating `--demo-undo-angle`.
+    - Suppresses save actions when `buttonSurfaces.watch` is false.
     - Propagates received settings to CSS custom properties (`--demo-color`, `--demo-opacity`, `--demo-icon-color`, `--demo-size`, `--demo-icon-size`).
 
 ## Invariants
 - **PostMessage Security**: `popup-demo-host.js` strictly validates `event.source === frame.contentWindow`, `event.origin === origin`, and `event.data.channel === 'wl-popup-demo'`. Unverified origins or foreign message channels are ignored.
 - **Strict Settings Schema Validation**: `validSettings` enforces valid hex colors (`/^#[\da-f]{6}$/i`), alpha bounds (0–100), icon colors (`#ffffff` or `#0f0f0f`), boolean shortcut modifiers, undo bounds (0–60s), and size bounds (28–64px) before applying styles.
-- **Zero Extension Storage Pollution**: The interactive demo uses an isolated in-memory storage dictionary inside the iframe and never accesses or modifies user extension storage.
+- **Zero Extension Storage Pollution**: The interactive demo uses an isolated in-memory storage dictionary inside the iframe and never accesses or modifies user extension storage. All storage entries are cloned with `structuredClone` to prevent reference leaks.
+- **Strict Local Crawl Sandbox**: `build-popup-demo.mjs` throws an error if any asset reference escapes `src/`, uses an absolute/remote URL, or has an unapproved file extension.
 - **Scraper Fallback Guarantee**: `update-store-rating.mjs` retains existing data if network requests to the Chrome Web Store fail or return unexpected status codes.
 
 ## Side Effects

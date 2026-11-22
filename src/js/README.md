@@ -9,7 +9,9 @@ The `src/js` component package encapsulates the client-side content scripts inje
 - `src/js/youtube-bridge.js`:
   - `document.addEventListener("wl-playlist-request", handler)`: Inbound CustomEvent listener receiving `{ requestId, action, videoId }`.
   - `document.dispatchEvent(new CustomEvent("wl-playlist-response", detail))`: Outbound CustomEvent dispatcher returning `{ requestId, ok }`.
-  - `ytd-app.dispatchEvent(new CustomEvent("yt-action", detail))`: Dispatches YouTube internal `yt-service-request` commands targeting `playlistEditEndpoint` with `playlistId: "WL"`.
+  - `ytd-app.dispatchEvent(new CustomEvent("yt-action", detail))`: Dispatches YouTube internal `yt-service-request` commands targeting `playlistEditEndpoint` (`playlistId: "WL"`) with action dictionary schemas:
+    - Add Action: `{ action: "ACTION_ADD_VIDEO", addedVideoId: request.videoId }`
+    - Remove Action: `{ action: "ACTION_REMOVE_VIDEO_BY_VIDEO_ID", removedVideoId: request.videoId }`
 - `src/js/saveto.js`:
   - `sendWatchLaterAction(action, videoId)`: Dispatches `wl-playlist-request` and returns a `Promise<boolean>` with a 13-second safety timeout.
   - `handleWatchLaterToggle(button, explicitVideoId)`: State machine coordinator handling button toggle between `"add"` and `"remove"` actions, pending spinners, and error flashes.
@@ -25,6 +27,7 @@ The `src/js` component package encapsulates the client-side content scripts inje
 - **Strict Cross-Realm Separation**: `youtube-bridge.js` has zero access to `chrome.*` extension APIs; `saveto.js` has zero direct access to YouTube's page window variables or `ajaxPromise`. Communication occurs strictly through serialized DOM `CustomEvent` instances.
 - **Request Validation Contract**: `wl-playlist-request` payloads must pass strict validation: `requestId` must match `/^[a-f0-9-]{36}$/` (UUID v4), `action` must be `"add"` or `"remove"`, and `videoId` must match `/^[\w-]{11}$/`. Invalid payloads are dropped silently.
 - **Guaranteed Response Dispatch**: `youtube-bridge.js` wraps API execution in a `finally` block and races `ajaxPromise` against a 12,000ms timeout to ensure `wl-playlist-response` is always dispatched.
+- **Concurrency & In-Flight Request Guard**: `saveto.js` maintains a module-level `pendingVideos` (`Set<string>`) alongside `buttonPendingState` (`WeakMap`) to prevent concurrent duplicate requests for the identical video ID while an asynchronous playlist edit request is in-flight.
 - **Single Persistent Watch Observer**: `watchObserver` is instantiated once and re-targets `watchObserverTarget` only when the root element changes, avoiding observer memory leaks.
 - **Batched DOM Mutation**: Card button injection operates in chunks of 8 elements yielding to the browser event loop (`scheduler.yield` or `setTimeout(0)`) and applies `.wl-mount-relative` classes instead of invoking `getComputedStyle` to prevent forced layout reflows.
 

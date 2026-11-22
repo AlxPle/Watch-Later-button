@@ -2,7 +2,7 @@
 
 This repository contains two main parts:
 
-1. **Watch Later Button Extension (v1.6.5 unified architecture)**
+1. **Watch Later Button Extension (v1.6.6 unified architecture)**
    - `src/` — unified single source codebase for both Chrome and Firefox.
    - `dist/` — generated unpacked extensions (`dist/chrome`, `dist/firefox`) and release `.zip` archives.
    - `scripts/` — zero-dependency build and debug tooling (`build.mjs`, `start-chrome-debug.ps1`, `start-chrome-debug.sh`).
@@ -19,6 +19,8 @@ This repository contains two main parts:
   - [Content Scripts (`src/js`)](./src/js/README.md): In-page main-world YouTube API bridge (`youtube-bridge.js`) and isolated-world UI injector (`saveto.js`).
   - [Extension Popup (`src/popup`)](./src/popup/README.md): Two-view extension action popup and appearance settings manager.
   - [Information Pages (`src/pages`)](./src/pages/README.md): Onboarding (`welcome.html`) and update notes (`update.html`) pages.
+  - Localization (`src/_locales`): 26 language translation directories containing `messages.json` bundles.
+  - Static Assets (`src/assets`): Extension icons, self-hosted web fonts (Inter & Manrope), and content styles (`styles/style.css`).
 - [Build & Automation Scripts (`scripts`)](./scripts/README.md): Target-specific packaging for Chrome and Firefox, manifest generators, post-build linter, and local debug servers.
 - [Documentation Website (`docs`)](./docs/README.md): Jekyll and Tailwind documentation website source and asset pipeline:
   - [Documentation & Demo Scripts (`docs/scripts`)](./docs/scripts/README.md): Standalone popup demo compiler, in-memory Chrome API mock adapter, and store rating synchronizer.

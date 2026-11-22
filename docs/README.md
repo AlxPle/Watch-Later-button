@@ -12,14 +12,15 @@ The `docs` subsystem contains the source code, layouts, stylesheets, and automat
 - **Data Schemas (`docs/_data/`)**:
   - `extension.json`: Synchronized version number generated from `src/manifest.base.json`.
   - `stores.yml`: Central configuration of official web store links, repository URLs, and donation targets.
+  - `navigation.yml`: Structured navigation links for header anchors (`home_anchors`), page routes (`pages`), and footer items (`footer`).
   - `store_rating.json`: Chrome Web Store review count and average rating value.
   - `ui_icons.json`: Compiled inline SVG icon assets.
 - **Interactive Popup Demonstration**: Built from `src/popup/` into `docs/assets/popup-demo/`, running inside an isolated iframe connected to the parent landing page via secure `postMessage` protocol.
 
 ## Invariants
 - **Source Alignment**: Extension version number and popup demo assets must synchronize directly from `src/` prior to site build.
-- **No Remote Telemetry or Tracking**: The documentation website adheres to strict privacy principles and loads no third-party tracking or analytics scripts.
+- **Privacy-First Metrics**: The documentation site loads zero third-party tracking scripts; aggregate traffic is measured via a self-hosted, privacy-first Umami Analytics instance (`https://umami.alxple.com/`) with zero data sharing.
 - **Deterministic Offline Builds**: Static site compilation succeeds without network access, using fallback data if store rating queries are skipped.
 
 ## Verification
-- Run: `npm run test:docs`
+- Run: `npm run test:docs` (executed from repository root) or `npm run build` (inside `docs/`)

@@ -22,6 +22,7 @@ The `src/popup` component package implements the browser action popup UI (`popup
   - `applyShortcut(shortcut, save)`: Records and sets keyboard shortcut configuration, sanitizing display names.
   - `applyUndoSeconds(seconds, isCustom, save)`: Sets undo timer between 0s (instant save) and 60s, updating pills, input, and badge.
   - `applySurfaces(surfaces, save)`: Toggles surface visibility flags for `watch`, `shorts`, and `cards`.
+  - `persistUpdateNotification(enabled)`: Persists user preference for displaying update notification pages (`showUpdateNotification`) across `storage.local` and `storage.sync`.
 - Storage Persistence & Synchronization:
   - `persistSetting(key, value, immediate)`: Stores to `storage.local` with an updated `${key}UpdatedAt` timestamp and queues a debounced (500ms) sync to `storage.sync`.
   - `flushSync()`: Synchronously flushes queued pending payloads to `storage.sync` during debounce expiry, `pagehide`, or `visibilitychange`.
