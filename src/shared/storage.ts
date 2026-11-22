@@ -125,30 +125,57 @@ export async function getEffectiveSettings<K extends keyof ExtensionSettings = k
 
 export function listenSettingsChanges(
   keys: (keyof ExtensionSettings)[],
-  callback: (changes: Partial<ExtensionSettings>) => void
+  callback: (effectiveSettings: Partial<ExtensionSettings>) => void
 ): () => void {
+  const targetKeys = keys;
+  const storageKeys = targetKeys.flatMap((k) => [k as string, `${String(k)}UpdatedAt`]);
+  const storageData: { local: Record<string, unknown>; sync: Record<string, unknown> } = {
+    local: {},
+    sync: {}
+  };
+  let ready = false;
+
+  const recompute = () => {
+    const effective: Partial<ExtensionSettings> = {};
+    for (const key of targetKeys) {
+      const localVal = storageData.local[key as string];
+      const syncVal = storageData.sync[key as string];
+      const localTime = Number(storageData.local[`${String(key)}UpdatedAt`]) || 0;
+      const syncTime = Number(storageData.sync[`${String(key)}UpdatedAt`]) || 0;
+      const val = resolveSettingValue(localVal, localTime, syncVal, syncTime);
+      if (val !== undefined) {
+        (effective as Record<string, unknown>)[key as string] = val;
+      }
+    }
+    callback(effective);
+  };
+
   const listener = (
     changes: { [key: string]: chrome.storage.StorageChange },
     areaName: string
   ) => {
     if (areaName !== "local" && areaName !== "sync") return;
-    const changedPayload: Partial<ExtensionSettings> = {};
-    let hasRelevantChanges = false;
-
-    for (const key of keys) {
-      const kStr = key as string;
-      if (kStr in changes) {
-        (changedPayload as Record<string, unknown>)[kStr] = changes[kStr].newValue;
-        hasRelevantChanges = true;
+    let changed = false;
+    for (const key of storageKeys) {
+      if (key in changes) {
+        storageData[areaName][key] = changes[key].newValue;
+        changed = true;
       }
     }
-
-    if (hasRelevantChanges) {
-      callback(changedPayload);
+    if (ready && changed) {
+      recompute();
     }
   };
 
   extApi.storage?.onChanged?.addListener(listener);
+
+  Promise.all([
+    extApi.storage?.local?.get(storageKeys).then((d) => Object.assign(storageData.local, d || {})).catch(() => {}),
+    extApi.storage?.sync?.get(storageKeys).then((d) => Object.assign(storageData.sync, d || {})).catch(() => {})
+  ]).then(() => {
+    ready = true;
+  });
+
   return () => {
     extApi.storage?.onChanged?.removeListener(listener);
   };
