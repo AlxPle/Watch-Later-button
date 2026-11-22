@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import esbuild from "esbuild";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,6 +14,7 @@ const DIST_FIREFOX_DIR = path.join(DIST_DIR, "firefox");
 
 const args = process.argv.slice(2);
 const NO_ZIP = args.includes("--no-zip");
+const isDev = args.includes("--dev") || args.includes("--sourcemap");
 
 const CHROME_STORE_URL = "https://chromewebstore.google.com/detail/watch-later-button/igehcnnhegiagilpnablldbbcnjabkab";
 const FIREFOX_STORE_URL = "https://addons.mozilla.org/firefox/addon/watchlaterbutton/";
@@ -31,6 +33,44 @@ const URL_CONFIG = {
 };
 
 const IGNORED_FILES = new Set(["manifest.base.json", "manifest.json", ".DS_Store", "Thumbs.db"]);
+const IGNORED_DIRS = new Set(["shared", ".git"]);
+
+const ENTRY_POINTS = [
+  { name: "background", subpath: "background" },
+  { name: "js/saveto", subpath: "js/saveto" },
+  { name: "js/youtube-bridge", subpath: "js/youtube-bridge" },
+  { name: "popup/popup", subpath: "popup/popup" },
+  { name: "pages/pages", subpath: "pages/pages" },
+];
+
+function resolveEntryPoint(subpath) {
+  const tsPath = path.join(SRC_DIR, `${subpath}.ts`);
+  if (fs.existsSync(tsPath)) {
+    return tsPath;
+  }
+  const jsPath = path.join(SRC_DIR, `${subpath}.js`);
+  if (fs.existsSync(jsPath)) {
+    return jsPath;
+  }
+  throw new Error(`Entry point not found for ${subpath} (.ts or .js)`);
+}
+
+async function bundleScripts(targetDir) {
+  const entryPointsMap = {};
+  for (const ep of ENTRY_POINTS) {
+    entryPointsMap[ep.name] = resolveEntryPoint(ep.subpath);
+  }
+
+  await esbuild.build({
+    entryPoints: entryPointsMap,
+    outdir: targetDir,
+    bundle: true,
+    format: "iife",
+    minify: false,
+    sourcemap: isDev ? "inline" : false,
+    target: "es2022",
+  });
+}
 
 function validateJsonFile(filePath) {
   try {
@@ -78,8 +118,14 @@ function copyDirectory(src, dest, target) {
     }
 
     if (entry.isDirectory()) {
+      if (IGNORED_DIRS.has(entry.name)) {
+        continue;
+      }
       copyDirectory(srcPath, destPath, target);
     } else {
+      if (entry.name.endsWith(".js") || entry.name.endsWith(".ts")) {
+        continue;
+      }
       if (entry.name.endsWith(".html")) {
         let content = fs.readFileSync(srcPath, "utf8");
         const replacements = URL_CONFIG[target];
@@ -193,7 +239,7 @@ function createZipArchive(sourceDir, zipPath) {
   }
 }
 
-function build() {
+async function build() {
   console.log("\x1b[36m[BUILD]\x1b[0m Starting Watch Later Button build...");
   const startTime = Date.now();
 
@@ -216,23 +262,28 @@ function build() {
     fs.mkdirSync(DIST_DIR, { recursive: true });
   }
 
-  // Step 3: Copy assets and render HTML templates
+  // Step 3: Copy static assets and render HTML templates
   console.log("  → Assembling Chrome build...");
   copyDirectory(SRC_DIR, DIST_CHROME_DIR, "chrome");
 
   console.log("  → Assembling Firefox build...");
   copyDirectory(SRC_DIR, DIST_FIREFOX_DIR, "firefox");
 
-  // Step 4: Generate target manifests
+  // Step 4: Bundle scripts with esbuild
+  console.log("  → Bundling scripts with esbuild for Chrome and Firefox...");
+  await bundleScripts(DIST_CHROME_DIR);
+  await bundleScripts(DIST_FIREFOX_DIR);
+
+  // Step 5: Generate target manifests
   console.log("  → Generating manifest.json for Chrome and Firefox...");
   generateManifests(baseManifest);
 
-  // Step 5: Post-build lint
+  // Step 6: Post-build lint
   console.log("  → Running post-build lint checks...");
   postBuildLint(DIST_CHROME_DIR, "chrome");
   postBuildLint(DIST_FIREFOX_DIR, "firefox");
 
-  // Step 6: Create ZIP archives
+  // Step 7: Create ZIP archives
   if (!NO_ZIP) {
     console.log("  → Creating release ZIP archives...");
     const chromeZipPath = path.join(DIST_DIR, `watch-later-chrome-v${version}.zip`);
@@ -250,4 +301,7 @@ function build() {
   console.log(`\x1b[32m[SUCCESS]\x1b[0m Build v${version} completed in ${duration}s!`);
 }
 
-build();
+build().catch((err) => {
+  console.error("\x1b[31m[BUILD ERROR]\x1b[0m", err);
+  process.exit(1);
+});
