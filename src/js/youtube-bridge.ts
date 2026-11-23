@@ -1,8 +1,20 @@
+import type {
+  AddVideoAction,
+  CrossRealmRequest,
+  CrossRealmResponse,
+  RemoveVideoAction,
+  YouTubeActionDetail
+} from "../shared/protocol.js";
+
+interface YtdAppElement extends HTMLElement {
+  dispatchEvent(event: CustomEvent<YouTubeActionDetail>): boolean;
+}
+
 (() => {
   document.addEventListener("wl-playlist-request", async (event) => {
-    let request;
+    let request: CrossRealmRequest;
     try {
-      request = JSON.parse(event.detail);
+      request = JSON.parse((event as CustomEvent<string>).detail);
     } catch {
       return;
     }
@@ -12,14 +24,14 @@
         typeof request.videoId !== "string" || !/^[\w-]{11}$/.test(request.videoId)) return;
 
     let ok = false;
-    let timeout;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
-      const app = document.querySelector("ytd-app");
+      const app = document.querySelector<YtdAppElement>("ytd-app");
       if (!app) return;
-      const action = request.action === "add"
+      const action: AddVideoAction | RemoveVideoAction = request.action === "add"
         ? { action: "ACTION_ADD_VIDEO", addedVideoId: request.videoId }
         : { action: "ACTION_REMOVE_VIDEO_BY_VIDEO_ID", removedVideoId: request.videoId };
-      const detail = {
+      const detail: YouTubeActionDetail = {
         actionName: "yt-service-request",
         returnValue: [],
         args: [
@@ -38,15 +50,16 @@
       if (!result) return;
       const response = await Promise.race([
         result.ajaxPromise,
-        new Promise(resolve => { timeout = setTimeout(() => resolve(null), 12000); })
+        new Promise<null>(resolve => { timeout = setTimeout(() => resolve(null), 12000); })
       ]);
       ok = response?.data?.status === "STATUS_SUCCEEDED";
     } catch {
       ok = false;
     } finally {
       clearTimeout(timeout);
+      const response: CrossRealmResponse = { requestId: request.requestId, ok };
       document.dispatchEvent(new CustomEvent("wl-playlist-response", {
-        detail: JSON.stringify({ requestId: request.requestId, ok })
+        detail: JSON.stringify(response)
       }));
     }
   });
