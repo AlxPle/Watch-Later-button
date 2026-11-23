@@ -1,10 +1,12 @@
 # Build & Automation Tooling (`scripts`)
 
 ## Overview
-The `scripts` component package provides build automation, manifest generation, packaging, and debugging tools for the Watch Later Button extension. It transforms the shared source files in `src/` into target-specific extension bundles for Google Chrome (Manifest V3 with `service_worker`) and Mozilla Firefox (Manifest V3 with background scripts and Gecko application IDs), while providing a local logging relay and debug browser launchers.
+The `scripts` component package provides build automation, manifest generation, packaging, and debugging tools for the Watch Later Button extension. It transforms the shared source files in `src/` into target-specific extension bundles for Google Chrome (Manifest V3 with `service_worker`) and Mozilla Firefox (Manifest V3 with background scripts and Gecko application IDs), while providing a local logging relay and debug browser launchers. TypeScript entry points are compiled and bundled with esbuild, emitting IIFE `.js` files that preserve the original output paths.
 
 ## Interface
 - Build & Packaging Automation (`build.mjs`):
+  - `resolveEntryPoint(subpath)`: Resolves an entry point path, preferring `src/<subpath>.ts` and falling back to `src/<subpath>.js`.
+  - `bundleScripts(targetDir)`: Compiles and bundles the TypeScript entry points (`background`, `js/saveto`, `js/youtube-bridge`, `popup/popup`, `pages/pages`) with esbuild (`bundle: true`, `format: "iife"`, `minify: false`, `target: "es2022"`), writing zero-drift outputs that keep the original `.js` filenames. Type-only imports from `src/shared/` are erased and the `shared/` directory is excluded from the packaged build.
   - `validateJsonFile(filePath)`: Parses and validates JSON files (`manifest.base.json` and all locale `messages.json` files).
   - `validateAllJsonFiles()`: Validates all locale files and extracts version information.
   - `copyDirectory(src, dest, target)`: Copies assets to `dist/chrome` and `dist/firefox`, substituting target store URLs (`{{STORE_URL}}`, `{{REVIEWS_URL}}`, `{{SUPPORT_URL}}`).
@@ -24,6 +26,7 @@ The `scripts` component package provides build automation, manifest generation, 
 
 ## Invariants
 - **Clean Dist Directory**: Prior to assembling builds, existing files in `dist/chrome`, `dist/firefox`, and `dist/*.zip` are completely removed.
+- **Zero Output Path Drift**: esbuild bundles the `.ts` entry points to IIFE output that retains the original `.js` filenames and locations referenced by `manifest.base.json`, so the generated extension never needs path rewrites.
 - **Strict Store Policy Linting**: The build process fails with an error and exit code 1 if any unreplaced template token is detected, or if a Chrome Web Store link is detected in the Firefox build output.
 - **Cross-Platform Archive Creation**: Archive generation automatically detects Windows vs POSIX and executes native compression tools without requiring external third-party Node dependencies.
 

@@ -7,6 +7,7 @@ The `docs/scripts` component package contains build-time generators, Chrome API 
 - Build Generators:
   - `build-popup-demo.mjs`:
     - Compiles `src/popup/` assets into `docs/assets/popup-demo/`, enforcing a strict local path sandbox during resource crawl.
+    - Bundles the TypeScript popup entry point (`src/popup/popup.ts`, falling back to `popup.js`) with esbuild (`bundle: true`, `format: 'iife'`, `minify: false`, `target: 'es2022'`, `write: false`) and emits the result as `popup/popup.js` in the demo output, so the real popup source is reused unchanged.
     - Injects `demo-data.js` containing `{ version, locale, messages }` resolved from `src/_locales/`.
     - Injects `popup-demo-adapter.js` before `popup.js` to provide in-memory browser API mocks.
     - Copies `popup/demo.css` with layout overrides (`body { max-width: 100vw; } #settings-view { max-height: none; overflow: visible; }`) to ensure clean rendering inside host frames.
@@ -27,7 +28,7 @@ The `docs/scripts` component package contains build-time generators, Chrome API 
     - Explicitly leaves `browser.runtime.sendMessage` undefined to block unhandled runtime messaging attempts.
     - Instantiates `window.browser` mocking `i18n`, `runtime`, and `storage` (`local` and `sync` via in-memory object maps with `structuredClone` isolation and `storage.onChanged` dispatch).
     - Dispatches `window.parent.postMessage` messages with channel `'wl-popup-demo'` and types `'ready'`, `'settings'`, `'resize'`, and `'activate'`.
-    - Extracts live state by reading variables and DOM elements defined in `src/popup/popup.js`.
+    - Extracts live state by reading variables and DOM elements defined in `src/popup/popup.ts`.
   - `popup-demo-host.js`:
     - Runs in the documentation parent window (`_layouts/home.html`).
     - Validates incoming postMessage payloads (`validSettings`) matching schema requirements.

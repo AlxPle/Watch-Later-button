@@ -3,9 +3,9 @@
 This repository contains two main parts:
 
 1. **Watch Later Button Extension (v1.6.6 unified architecture)**
-   - `src/` — unified single source codebase for both Chrome and Firefox.
+   - `src/` — unified TypeScript source codebase for both Chrome and Firefox (`background.ts`, `js/`, `popup/`, `pages/`, `shared/`).
    - `dist/` — generated unpacked extensions (`dist/chrome`, `dist/firefox`) and release `.zip` archives.
-   - `scripts/` — zero-dependency build and debug tooling (`build.mjs`, `start-chrome-debug.ps1`, `start-chrome-debug.sh`).
+   - `scripts/` — build and debug tooling (`build.mjs` bundled with esbuild, `start-chrome-debug.ps1`, `start-chrome-debug.sh`).
    - `tests/` — Puppeteer & Jest test suites (locale validations for all 26 languages and YouTube E2E flows).
 
 2. **Official Website & Docs**
@@ -16,9 +16,10 @@ This repository contains two main parts:
 
 ### Subdirectories & System Boundaries
 - [Extension Source (`src`)](./src/README.md): Core Manifest V3 browser extension source, background service worker, and subcomponents:
-  - [Content Scripts (`src/js`)](./src/js/README.md): In-page main-world YouTube API bridge (`youtube-bridge.js`) and isolated-world UI injector (`saveto.js`).
+  - [Content Scripts (`src/js`)](./src/js/README.md): In-page main-world YouTube API bridge (`youtube-bridge.ts`) and isolated-world UI injector (`saveto.ts`).
   - [Extension Popup (`src/popup`)](./src/popup/README.md): Two-view extension action popup and appearance settings manager.
   - [Information Pages (`src/pages`)](./src/pages/README.md): Onboarding (`welcome.html`) and update notes (`update.html`) pages.
+  - Shared Modules (`src/shared`): TypeScript-only modules imported across entry points (`browser.ts` cross-browser API bridge, `storage.ts` settings schema, `protocol.ts` cross-realm message contracts). Excluded from the packaged build.
   - Localization (`src/_locales`): 26 language translation directories containing `messages.json` bundles.
   - Static Assets (`src/assets`): Extension icons, self-hosted web fonts (Inter & Manrope), and content styles (`styles/style.css`).
 - [Build & Automation Scripts (`scripts`)](./scripts/README.md): Target-specific packaging for Chrome and Firefox, manifest generators, post-build linter, and local debug servers.
@@ -29,7 +30,8 @@ This repository contains two main parts:
 - **Zero-Background-Fetch Architecture**: Content scripts do not message `background.js` and the extension never communicates with external tracking or telemetry servers. All YouTube playlist updates occur via in-page dispatch of YouTube's native internal API (`/youtubei/v1/browse/edit_playlist`).
 - **Minimal Privilege Principle**: Declares only the `"storage"` permission in `manifest.base.json`. Does not request `"tabs"` or broad host permissions outside `https://www.youtube.com/*`.
 - **Dual-Tier Storage Synchronization**: Configuration updates write immediately to `chrome.storage.local` and debounce writes to `chrome.storage.sync` (500ms). Discrepancies are reconciled using Last-Write-Wins (LWW) based on `${key}UpdatedAt` timestamps.
-- **Cross-Realm Boundary**: `youtube-bridge.js` runs in YouTube's `MAIN` execution realm at `document_start` with zero access to `chrome.*` APIs; `saveto.js` runs in the `ISOLATED` extension realm. Communication between realms occurs strictly via validated DOM CustomEvents (`wl-playlist-request` and `wl-playlist-response`).
+- **Cross-Realm Boundary**: `youtube-bridge.ts` runs in YouTube's `MAIN` execution realm at `document_start` with zero access to `chrome.*` APIs; `saveto.ts` runs in the `ISOLATED` extension realm. Communication between realms occurs strictly via validated DOM CustomEvents (`wl-playlist-request` and `wl-playlist-response`).
+- **Strict TypeScript Source**: All extension sources are authored in TypeScript and type-checked with `tsc --noEmit` (`"strict": true` in `tsconfig.json`). Entry points are bundled by esbuild to IIFE `.js` outputs that keep the original filenames declared in `manifest.base.json`.
 
 ### Global Side Effects
 - **YouTube Session & DOM**: Injects action buttons and timers into YouTube player headers, Shorts action bars, and video thumbnail cards; modifies user Watch Later playlist on YouTube.
@@ -37,6 +39,7 @@ This repository contains two main parts:
 - **Filesystem Output**: Build scripts assemble unpacked extensions and release archives in `dist/chrome/`, `dist/firefox/`, and `dist/*.zip`.
 
 ### System Verification
+- Type-check Extension Source: `npm run typecheck`
 - Build Extension: `npm run build` (or `npm run build:fast`)
 - Run Content Script Tests: `npm run test:content`
 - Run Locale Integrity Tests: `npm test`
@@ -62,9 +65,18 @@ This repository contains two main parts:
 
 ### Build the extension
 
-The extension builder is written in pure Node.js and requires **no external npm packages**:
+The extension sources are TypeScript and are type-checked with `tsc` and bundled with `esbuild`. Install the root dev dependencies once:
 
 ```bash
+npm install
+```
+
+Then type-check and build:
+
+```bash
+# Type-check the TypeScript sources against tsconfig.json (strict mode)
+npm run typecheck
+
 # Full build: generates dist/chrome, dist/firefox, and release .zip archives
 npm run build
 
@@ -78,8 +90,9 @@ The build script automatically:
    - `dist/chrome/manifest.json` (with `service_worker: "background.js"`).
    - `dist/firefox/manifest.json` (with `gecko.id`, permissions, and `scripts: ["background.js"]`).
 3. Replaces store placeholders (`{{STORE_URL}}`, `{{REVIEWS_URL}}`, `{{SUPPORT_URL}}`) with platform-specific links.
-4. Performs Post-Build Lint: verifies no `chromewebstore.google.com` links leak into the Firefox build and no unresolved `{{...}}` tokens remain.
-5. Packs production-ready zip files (`dist/watch-later-chrome-v*.zip` and `dist/watch-later-firefox-v*.zip`).
+4. Bundles each TypeScript entry point (`background.ts`, `js/saveto.ts`, `js/youtube-bridge.ts`, `popup/popup.ts`, `pages/pages.ts`) with `esbuild` (`bundle: true`, `format: "iife"`, `minify: false`, `target: "es2022"`), preserving the original `.js` output filenames.
+5. Performs Post-Build Lint: verifies no `chromewebstore.google.com` links leak into the Firefox build and no unresolved `{{...}}` tokens remain.
+6. Packs production-ready zip files (`dist/watch-later-chrome-v*.zip` and `dist/watch-later-firefox-v*.zip`).
 
 ---
 
@@ -321,28 +334,33 @@ Watch-Later-button/
 │   ├── Gemfile                 # Ruby gem dependencies
 │   └── package.json            # Site/assets builds, local serving & rating automation
 ├── scripts/
-│   ├── build.mjs               # Zero-dependency multi-target builder (Chrome + Firefox)
+│   ├── build.mjs               # esbuild multi-target builder (Chrome + Firefox)
 │   ├── devtools-relay.mjs      # Local DevTools capture relay
 │   ├── start-chrome-debug.ps1  # Windows Chrome debug profile launcher
 │   └── start-chrome-debug.sh   # Linux Chrome debug profile launcher
-├── src/                        # UNIFIED EXTENSION SOURCE CODE
+├── src/                        # UNIFIED EXTENSION SOURCE CODE (TypeScript)
 │   ├── _locales/               # 26 localized messages.json directories
 │   ├── assets/
 │   │   ├── app-icons/red/      # Extension icons (16, 32, 48, 120, 128)
 │   │   ├── fonts/              # WOFF2 font subsets (Inter & Manrope)
 │   │   └── styles/style.css    # YouTube injected styles (.saveToWatchLater, .wl-mount-relative)
 │   ├── js/
-│   │   └── saveto.js           # Content script (Watch page, Shorts, dynamic video cards)
+│   │   ├── saveto.ts           # Content script (Watch page, Shorts, dynamic video cards)
+│   │   └── youtube-bridge.ts   # MAIN-world YouTube playlist API bridge
 │   ├── pages/
 │   │   ├── pages.css           # Styling for welcome & update pages
-│   │   ├── pages.js            # Localization & interactive preview demo logic
+│   │   ├── pages.ts            # Localization & interactive preview demo logic
 │   │   ├── update.html         # Post-update announcement page
 │   │   └── welcome.html        # First-time installation onboarding page
 │   ├── popup/
 │   │   ├── popup.css           # Extension popup styling (dark/light mode, mobile width)
 │   │   ├── popup.html          # Extension popup markup (templated store links)
-│   │   └── popup.js            # Popup logic, color pickers, settings sync
-│   ├── background.js           # Cross-browser Service Worker / Background script
+│   │   └── popup.ts            # Popup logic, color pickers, settings sync
+│   ├── shared/                 # Shared TypeScript modules (excluded from build)
+│   │   ├── browser.ts          # Cross-browser API bridge (browser ?? chrome)
+│   │   ├── storage.ts          # Settings schema, defaults & storage helpers
+│   │   └── protocol.ts         # Cross-realm CustomEvent message contracts
+│   ├── background.ts           # Cross-browser Service Worker / Background script
 │   └── manifest.base.json      # Base MV3 manifest without browser-specific fields
 ├── dist/                       # GENERATED BUILD ARTIFACTS (.gitignore)
 │   ├── chrome/                 # Unpacked Chrome / Edge extension
@@ -358,6 +376,8 @@ Watch-Later-button/
 │   └── package.json            # Jest and Puppeteer dependencies
 ├── .gitignore                  # Git ignore rules (includes dist/ and *.zip)
 ├── package.json                # Root automation commands
+├── tsconfig.json               # TypeScript config (strict mode, noEmit)
+├── MIGRATION_PLAN.md           # JS → TypeScript migration plan
 ├── ROADMAP_V1_6_5.md           # v1.6.5 release roadmap & unified architecture spec
 ├── POPUP_REDESIGN_V1_6_5.md    # Popup redesign spec (350px, preset colors, screen slider)
 ├── README.md                   # Public extension documentation
