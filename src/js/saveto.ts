@@ -1,5 +1,13 @@
 /* Watch Later Button - Content Script */
 
+import type {
+  ButtonColorSettings,
+  ButtonSurfacesConfig,
+  ExtensionSettings,
+  ShortcutConfig
+} from "../shared/storage.js";
+import type { CrossRealmAction, CrossRealmRequest, CrossRealmResponse } from "../shared/protocol.js";
+
 const CARD_WL_INJECTED = "data-wl-injected";
 const CARD_RENDERER_SELECTOR = "ytd-rich-item-renderer, ytd-compact-video-renderer, ytd-video-renderer, yt-lockup-view-model, ytd-reel-item-renderer";
 const CARD_IMAGE_NOT_INJECTED_SELECTOR = ":is(.yt-lockup-view-model__content-image, yt-thumbnail-view-model, ytd-thumbnail):not([data-wl-injected])";
@@ -19,7 +27,7 @@ const WL_ADDED_CLASS = "is-added";
 const WL_UNDO_ACTIVE_CLASS = "is-undo-active";
 const WL_ERROR_CLASS = "is-error";
 const DEFAULT_UNDO_SECONDS = 10;
-const DEFAULT_SHORTCUT = {
+const DEFAULT_SHORTCUT: ShortcutConfig = {
   alt: true,
   ctrl: false,
   shift: false,
@@ -28,7 +36,14 @@ const DEFAULT_SHORTCUT = {
   code: "KeyW",
   display: "Alt + W"
 };
-const DEFAULT_SURFACES = {
+
+interface SurfaceFlags {
+  watch: boolean;
+  shorts: boolean;
+  cards: boolean;
+}
+
+const DEFAULT_SURFACES: SurfaceFlags = {
   watch: true,
   shorts: true,
   cards: true
@@ -37,16 +52,17 @@ const DEFAULT_SURFACES = {
 const SVG_ICON_ADD = `<svg class="wl-icon wl-icon-add" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><rect x="2" y="4" width="18" height="1.5" rx="0.75"/><rect x="2" y="8" width="18" height="1.5" rx="0.75"/><path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z"/><path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z"/><path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 16.850 13.050 H 18.150 V 14.850 H 19.950 V 16.150 H 18.150 V 17.950 H 16.850 V 16.150 H 15.050 V 14.850 H 16.850 Z"/></g></svg>`;
 const SVG_ICON_CHECK = `<svg class="wl-icon wl-icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><rect x="2" y="4" width="18" height="1.5" rx="0.75"/><rect x="2" y="8" width="18" height="1.5" rx="0.75"/><path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z"/><path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z"/><path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 15.788 15.212 A 0.620 0.620 0 0 0 14.912 16.088 L 16.412 17.588 A 0.620 0.620 0 0 0 17.303 17.574 L 20.203 14.474 A 0.620 0.620 0 0 0 19.297 13.626 L 16.835 16.258 Z"/></g></svg>`;
 
-function injectButtonIcons(btn) {
+function injectButtonIcons(btn: HTMLElement) {
   btn.insertAdjacentHTML("beforeend", SVG_ICON_ADD + SVG_ICON_CHECK);
 }
 
-let currentShortcut = { ...DEFAULT_SHORTCUT };
+let currentShortcut: ShortcutConfig = { ...DEFAULT_SHORTCUT };
 let currentUndoSeconds = DEFAULT_UNDO_SECONDS;
-let currentSurfaces = { ...DEFAULT_SURFACES };
+let currentSurfaces: SurfaceFlags = { ...DEFAULT_SURFACES };
 const WL_ERROR_FLASH_MS = 800;
 
-const getI18nMessage = (key, fallback) => chrome?.i18n?.getMessage?.(key) || fallback;
+const getI18nMessage = (key: string, fallback: string): string =>
+  chrome?.i18n?.getMessage?.(key) || fallback;
 
 const WL_TEXT = {
   defaultTitle: getI18nMessage("wlButtonDefaultTitle", "Watch Later"),
@@ -57,7 +73,7 @@ const WL_TEXT = {
   removed: getI18nMessage("wlButtonRemoved", "Removed from Watch Later")
 };
 
-function getDefaultButtonTitle() {
+function getDefaultButtonTitle(): string {
   if (currentShortcut && currentShortcut.display) {
     return `${WL_TEXT.defaultTitle} (${currentShortcut.display})`;
   }
@@ -68,13 +84,13 @@ function updateAllButtonsDefaultTitle() {
   const title = getDefaultButtonTitle();
   saveTo.dataset.defaultTitle = title;
   if (!buttonErrorState.has(saveTo)) restoreButtonTitle(saveTo);
-  document.querySelectorAll(".saveToWatchLater:not(#saveToPlaylist)").forEach((btn) => {
+  document.querySelectorAll<HTMLElement>(".saveToWatchLater:not(#saveToPlaylist)").forEach((btn) => {
     btn.dataset.defaultTitle = title;
     if (!buttonErrorState.has(btn)) restoreButtonTitle(btn);
   });
 }
 
-function applyButtonTheme(colorData) {
+function applyButtonTheme(colorData: ButtonColorSettings | undefined) {
   if (!colorData) return;
   const root = document.documentElement;
   if (colorData.rgba) root.style.setProperty("--wl-color-default", colorData.rgba);
@@ -82,7 +98,7 @@ function applyButtonTheme(colorData) {
   root.style.setProperty("--wl-icon-color", colorData.iconColor || "#ffffff");
 }
 
-function applyButtonSize(px) {
+function applyButtonSize(px: number) {
   const size = Math.max(28, Math.min(64, Number(px) || 40));
   const iconSize = Math.round(size * 0.6);
   const root = document.documentElement;
@@ -90,7 +106,7 @@ function applyButtonSize(px) {
   root.style.setProperty("--wl-icon-size", `${iconSize}px`);
 }
 
-function applySurfacesConfig(surfaces) {
+function applySurfacesConfig(surfaces: ButtonSurfacesConfig) {
   if (!surfaces) return;
   const prevCards = currentSurfaces.cards;
 
@@ -117,11 +133,11 @@ function applySurfacesConfig(surfaces) {
   }
 
   if (!currentSurfaces.cards && prevCards) {
-    document.querySelectorAll(".saveToWatchLater:not(#saveToPlaylist)").forEach((btn) => {
+    document.querySelectorAll<HTMLElement>(".saveToWatchLater:not(#saveToPlaylist)").forEach((btn) => {
       clearButtonTimers(btn);
       btn.remove();
     });
-    document.querySelectorAll(`[${CARD_WL_INJECTED}]`).forEach((el) => {
+    document.querySelectorAll<HTMLElement>(`[${CARD_WL_INJECTED}]`).forEach((el) => {
       el.removeAttribute(CARD_WL_INJECTED);
     });
   } else if (currentSurfaces.cards && !prevCards) {
@@ -129,7 +145,7 @@ function applySurfacesConfig(surfaces) {
   }
 }
 
-function applyStorageConfig(cfg) {
+function applyStorageConfig(cfg: ExtensionSettings) {
   if (!cfg) return;
   if (cfg.buttonColor) applyButtonTheme(cfg.buttonColor);
   if (cfg.buttonShortcut) {
@@ -150,17 +166,17 @@ function applyStorageConfig(cfg) {
 async function loadStorageConfig() {
   const keys = ["buttonColor", "buttonShortcut", "buttonUndoSeconds", "buttonSurfaces", "buttonSize"];
   const storageKeys = keys.flatMap(key => [key, `${key}UpdatedAt`]);
-  const storageData = { local: {}, sync: {} };
+  const storageData: { local: Record<string, unknown>; sync: Record<string, unknown> } = { local: {}, sync: {} };
   let ready = false;
 
   const applyCurrentConfig = () => {
-    const cfg = {};
+    const cfg: Partial<ExtensionSettings> = {};
     for (const key of keys) {
       const local = storageData.local;
       const sync = storageData.sync;
-      const localTime = local[`${key}UpdatedAt`] || 0;
-      const syncTime = sync[`${key}UpdatedAt`] || 0;
-      cfg[key] = local[key] !== undefined && (sync[key] === undefined || localTime >= syncTime)
+      const localTime = Number(local[`${key}UpdatedAt`]) || 0;
+      const syncTime = Number(sync[`${key}UpdatedAt`]) || 0;
+      (cfg as Record<string, unknown>)[key] = local[key] !== undefined && (sync[key] === undefined || localTime >= syncTime)
         ? local[key] : sync[key];
     }
     applyStorageConfig(cfg);
@@ -177,7 +193,7 @@ async function loadStorageConfig() {
     if (ready && changed) applyCurrentConfig();
   });
 
-  for (const area of ["local", "sync"]) {
+  for (const area of ["local", "sync"] as const) {
     try {
       const data = await chrome.storage[area].get(storageKeys);
       storageData[area] = { ...data, ...storageData[area] };
@@ -187,15 +203,15 @@ async function loadStorageConfig() {
   applyCurrentConfig();
 }
 
-function handleButtonKeyDown(e) {
+function handleButtonKeyDown(e: KeyboardEvent) {
   if (e.repeat || e.isComposing) return;
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
-    e.currentTarget.click();
+    (e.currentTarget as HTMLElement).click();
   }
 }
 
-function decorateButtonAccessibility(button) {
+function decorateButtonAccessibility(button: HTMLElement) {
   const defaultTitle = button.dataset.defaultTitle || WL_TEXT.defaultTitle;
   button.setAttribute("role", "button");
   button.setAttribute("aria-label", defaultTitle);
@@ -213,18 +229,32 @@ saveTo.dataset.defaultTitle = initialDefaultTitle;
 saveTo.title = initialDefaultTitle;
 decorateButtonAccessibility(saveTo);
 
-const buttonUndoState = new WeakMap();
-const buttonErrorState = new WeakMap();
+interface UndoState {
+  timerId: ReturnType<typeof setTimeout>;
+  videoId: string | null;
+}
 
-function isWatchPage() {
+interface PendingOperation {
+  videoId: string;
+}
+
+interface PendingRequest {
+  resolve: (value: boolean) => void;
+  timer: ReturnType<typeof setTimeout>;
+}
+
+const buttonUndoState = new WeakMap<HTMLElement, UndoState>();
+const buttonErrorState = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
+
+function isWatchPage(): boolean {
   return location.pathname === "/watch" && Boolean(new URLSearchParams(location.search).get("v"));
 }
 
-function isShortsPage() {
+function isShortsPage(): boolean {
   return location.pathname.startsWith("/shorts");
 }
 
-function resolveCurrentVideoId() {
+function resolveCurrentVideoId(): string | null {
   if (isWatchPage()) {
     return new URLSearchParams(location.search).get("v");
   }
@@ -232,7 +262,7 @@ function resolveCurrentVideoId() {
     const parts = location.pathname.split("/").filter(Boolean);
     if (parts[0] === "shorts" && parts[1]) return parts[1];
 
-    const activeShortsLink = document.querySelector(
+    const activeShortsLink = document.querySelector<HTMLAnchorElement>(
       'ytd-reel-video-renderer[is-active] a[href*="/shorts/"], ytd-reel-video-renderer a[href*="/shorts/"]'
     );
     if (activeShortsLink?.href) {
@@ -245,9 +275,9 @@ function resolveCurrentVideoId() {
   return null;
 }
 
-const pendingRequests = new Map();
-const buttonPendingState = new WeakMap();
-const pendingVideos = new Set();
+const pendingRequests = new Map<string, PendingRequest>();
+const buttonPendingState = new WeakMap<HTMLElement, PendingOperation>();
+const pendingVideos = new Set<string>();
 const actionStatus = document.createElement("span");
 actionStatus.className = "wl-action-status";
 actionStatus.setAttribute("role", "status");
@@ -255,9 +285,9 @@ actionStatus.setAttribute("aria-live", "polite");
 document.body.append(actionStatus);
 
 document.addEventListener("wl-playlist-response", (event) => {
-  let response;
+  let response: CrossRealmResponse;
   try {
-    response = JSON.parse(event.detail);
+    response = JSON.parse((event as CustomEvent<string>).detail);
   } catch {
     return;
   }
@@ -268,21 +298,22 @@ document.addEventListener("wl-playlist-response", (event) => {
   pending.resolve(response.ok === true);
 });
 
-function sendWatchLaterAction(action, videoId) {
+function sendWatchLaterAction(action: CrossRealmAction, videoId: string): Promise<boolean> {
   const requestId = crypto.randomUUID();
-  return new Promise((resolve) => {
+  return new Promise<boolean>((resolve) => {
     const timer = setTimeout(() => {
       pendingRequests.delete(requestId);
       resolve(false);
     }, 13000);
     pendingRequests.set(requestId, { resolve, timer });
+    const request: CrossRealmRequest = { requestId, action, videoId };
     document.dispatchEvent(new CustomEvent("wl-playlist-request", {
-      detail: JSON.stringify({ requestId, action, videoId })
+      detail: JSON.stringify(request)
     }));
   });
 }
 
-function restoreButtonTitle(button) {
+function restoreButtonTitle(button: HTMLElement) {
   const title = buttonPendingState.has(button) ? WL_TEXT.pending
     : buttonUndoState.get(button)?.videoId ? WL_TEXT.deleteTitle
     : button.dataset.defaultTitle || getDefaultButtonTitle();
@@ -290,7 +321,7 @@ function restoreButtonTitle(button) {
   button.setAttribute("aria-label", title);
 }
 
-function flashButtonErrorState(button) {
+function flashButtonErrorState(button: HTMLElement) {
   const existingTimer = buttonErrorState.get(button);
   if (existingTimer) clearTimeout(existingTimer);
 
@@ -310,7 +341,7 @@ function flashButtonErrorState(button) {
   buttonErrorState.set(button, timerId);
 }
 
-function clearButtonUndoState(button) {
+function clearButtonUndoState(button: HTMLElement) {
   const undoState = buttonUndoState.get(button);
   if (undoState?.timerId) clearTimeout(undoState.timerId);
 
@@ -319,7 +350,7 @@ function clearButtonUndoState(button) {
   restoreButtonTitle(button);
 }
 
-function setButtonUndoState(button, videoId) {
+function setButtonUndoState(button: HTMLElement, videoId: string | null) {
   clearButtonUndoState(button);
 
   if (currentUndoSeconds <= 0) {
@@ -347,7 +378,7 @@ function setButtonUndoState(button, videoId) {
   buttonUndoState.set(button, { timerId, videoId });
 }
 
-async function handleWatchLaterToggle(button, explicitVideoId = null) {
+async function handleWatchLaterToggle(button: HTMLElement, explicitVideoId: string | null = null) {
   const videoId = explicitVideoId || resolveCurrentVideoId();
   if (!videoId) {
     flashButtonErrorState(button);
@@ -356,8 +387,8 @@ async function handleWatchLaterToggle(button, explicitVideoId = null) {
   if (buttonPendingState.has(button) || pendingVideos.has(videoId)) return;
 
   const undoState = buttonUndoState.get(button);
-  const action = undoState?.videoId === videoId ? "remove" : "add";
-  const operation = { videoId };
+  const action: CrossRealmAction = undoState?.videoId === videoId ? "remove" : "add";
+  const operation: PendingOperation = { videoId };
   buttonPendingState.set(button, operation);
   pendingVideos.add(videoId);
   clearTimeout(buttonErrorState.get(button));
@@ -389,7 +420,7 @@ async function handleWatchLaterToggle(button, explicitVideoId = null) {
 
 saveTo.addEventListener("click", () => handleWatchLaterToggle(saveTo));
 
-function getShortsMount() {
+function getShortsMount(): Element | null {
   const shorts = document.querySelector("ytd-shorts:not([hidden])");
   if (!shorts) return null;
   const active = shorts.querySelector("ytd-reel-video-renderer[is-active]:not([hidden])");
@@ -443,7 +474,7 @@ function mountWatchButton() {
 }
 
 // P2: single persistent observer — never recreated, only re-targeted when needed
-let watchObserverTarget = null;
+let watchObserverTarget: Element | null = null;
 const watchObserver = new MutationObserver(() => {
   if (!isWatchPage() && !isShortsPage()) return;
   mountWatchButton();
@@ -469,11 +500,11 @@ function startWatchObserver() {
 
 /* ===== Card Injection ===== */
 
-function getVideoIdFromCard(elementInsideCard) {
+function getVideoIdFromCard(elementInsideCard: Element): string | null {
   const renderer = elementInsideCard.closest(CARD_RENDERER_SELECTOR);
   if (!renderer) return null;
 
-  const link = renderer.querySelector(CARD_LINK_SELECTOR);
+  const link = renderer.querySelector<HTMLAnchorElement>(CARD_LINK_SELECTOR);
   if (!link?.href) return null;
 
   try {
@@ -486,7 +517,7 @@ function getVideoIdFromCard(elementInsideCard) {
   return null;
 }
 
-function getStableCardMount(contentImageEl) {
+function getStableCardMount(contentImageEl: Element) {
   const renderer = contentImageEl.closest(CARD_RENDERER_SELECTOR);
   if (!renderer) return { renderer: null, mount: contentImageEl, isResults: false, isShorts: false };
 
@@ -506,7 +537,7 @@ function getStableCardMount(contentImageEl) {
   return { renderer, mount, isResults: false, isShorts: false };
 }
 
-function addWatchLaterToCard(contentImageEl) {
+function addWatchLaterToCard(contentImageEl: Element) {
   if (!currentSurfaces.cards) return;
   if (contentImageEl.hasAttribute(CARD_WL_INJECTED)) return;
 
@@ -552,7 +583,7 @@ function addWatchLaterToCard(contentImageEl) {
 }
 
 document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".saveToWatchLater:not(#saveToPlaylist)");
+  const btn = (e.target as Element).closest(".saveToWatchLater:not(#saveToPlaylist)");
   if (!btn) return;
 
   e.stopPropagation();
@@ -560,9 +591,9 @@ document.addEventListener("click", (e) => {
 
   const videoId = getVideoIdFromCard(btn);
   if (videoId) {
-    handleWatchLaterToggle(btn, videoId);
+    handleWatchLaterToggle(btn as HTMLElement, videoId);
   } else {
-    flashButtonErrorState(btn);
+    flashButtonErrorState(btn as HTMLElement);
   }
 }, true);
 
@@ -579,7 +610,7 @@ async function injectIntoAllCards() {
     for (let i = 0; i < els.length; i += BATCH) {
       els.slice(i, i + BATCH).forEach(addWatchLaterToCard);
       if (i + BATCH < els.length) {
-        await (globalThis.scheduler?.yield?.() ??
+        await ((globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler?.yield?.() ??
                new Promise(r => setTimeout(r, 0)));
       }
     }
@@ -588,10 +619,10 @@ async function injectIntoAllCards() {
   }
 }
 
-let cardObserver = null;
-let cardInjectTimer = null;
+let cardObserver: MutationObserver | null = null;
+let cardInjectTimer: ReturnType<typeof setTimeout> | null = null;
 
-function clearButtonTimers(btn) {
+function clearButtonTimers(btn: HTMLElement) {
   buttonPendingState.delete(btn);
   btn.classList.remove("is-pending", WL_ERROR_CLASS);
   btn.removeAttribute("aria-busy");
@@ -600,19 +631,20 @@ function clearButtonTimers(btn) {
   clearButtonUndoState(btn);
 }
 
-function cleanupRemovedButtons(mutations) {
+function cleanupRemovedButtons(mutations: MutationRecord[]): boolean {
   let needsInjection = false;
   for (const m of mutations) {
     let removedButtons = false;
     for (const node of m.removedNodes) {
       if (node.nodeType !== Node.ELEMENT_NODE || node.isConnected) continue;
-      const buttons = node.matches(".saveToWatchLater")
-        ? [node] : [...node.querySelectorAll(".saveToWatchLater")];
+      const el = node as Element;
+      const buttons: HTMLElement[] = el.matches(".saveToWatchLater")
+        ? [el as HTMLElement] : [...el.querySelectorAll<HTMLElement>(".saveToWatchLater")];
       buttons.forEach(clearButtonTimers);
       if (buttons.length) removedButtons = true;
     }
     if (!removedButtons) continue;
-    const renderer = m.target.closest(CARD_RENDERER_SELECTOR);
+    const renderer = (m.target as Element).closest(CARD_RENDERER_SELECTOR);
     if (!renderer?.isConnected) continue;
     renderer.removeAttribute(CARD_WL_INJECTED);
     renderer.querySelectorAll(`[${CARD_WL_INJECTED}]`).forEach(el => {
@@ -623,7 +655,7 @@ function cleanupRemovedButtons(mutations) {
   return needsInjection;
 }
 
-function refreshCardVideo(button) {
+function refreshCardVideo(button: HTMLElement) {
   const videoId = getVideoIdFromCard(button) || "";
   if (button.dataset.videoId === videoId) return;
   clearButtonTimers(button);
@@ -641,18 +673,19 @@ function startCardObserver() {
 
   cardObserver = new MutationObserver((mutations) => {
     const needsInjection = cleanupRemovedButtons(mutations);
-    const changedCards = new Set();
+    const changedCards = new Set<Element>();
     for (const mutation of mutations) {
-      const renderer = mutation.target.closest(CARD_RENDERER_SELECTOR);
+      const renderer = (mutation.target as Element).closest(CARD_RENDERER_SELECTOR);
       if (renderer) changedCards.add(renderer);
       for (const node of mutation.addedNodes) {
         if (node.nodeType !== Node.ELEMENT_NODE) continue;
-        if (node.matches(CARD_RENDERER_SELECTOR)) changedCards.add(node);
-        node.querySelectorAll(CARD_RENDERER_SELECTOR).forEach(card => changedCards.add(card));
+        const element = node as Element;
+        if (element.matches(CARD_RENDERER_SELECTOR)) changedCards.add(element);
+        element.querySelectorAll(CARD_RENDERER_SELECTOR).forEach(card => changedCards.add(card));
       }
     }
     changedCards.forEach(renderer => {
-      renderer.querySelectorAll(".saveToWatchLater").forEach(refreshCardVideo);
+      renderer.querySelectorAll<HTMLElement>(".saveToWatchLater").forEach(refreshCardVideo);
     });
 
     const hasNewElements = mutations.some(m =>
@@ -675,12 +708,12 @@ function startCardObserver() {
   });
 }
 
-function handleGlobalKeyDown(e) {
+function handleGlobalKeyDown(e: KeyboardEvent) {
   if (e.repeat || e.isComposing || !currentShortcut || !currentShortcut.key) return;
 
-  const activeEl = document.activeElement;
-  const target = e.target;
-  const isInputTarget = (el) =>
+  const activeEl = document.activeElement as HTMLElement | null;
+  const target = e.target as HTMLElement | null;
+  const isInputTarget = (el: HTMLElement | null) =>
     el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
 
   if (isInputTarget(activeEl) || isInputTarget(target)) {
@@ -722,7 +755,7 @@ function handleGlobalKeyDown(e) {
 
   const hoveredCard = document.querySelector(`:hover:is(${CARD_RENDERER_SELECTOR})`);
   if (hoveredCard) {
-    const cardBtn = hoveredCard.querySelector(".saveToWatchLater");
+    const cardBtn = hoveredCard.querySelector<HTMLElement>(".saveToWatchLater");
     if (cardBtn) {
       const videoId = getVideoIdFromCard(cardBtn);
       if (videoId) {
