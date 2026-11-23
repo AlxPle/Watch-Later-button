@@ -1,41 +1,53 @@
-const extApi = typeof browser !== "undefined" ? browser : chrome;
+import { extApi } from "../shared/browser.js";
+import {
+  DEFAULT_SHORTCUT,
+  DEFAULT_SIZE_PX,
+  DEFAULT_SURFACES,
+  DEFAULT_UNDO_SECONDS,
+  SETTINGS_KEYS,
+  type ButtonColorSettings,
+  type ButtonSurfacesConfig,
+  type ExtensionSettings,
+  type SettingsKey,
+  type ShortcutConfig
+} from "../shared/storage.js";
 
 const uiLang = extApi?.i18n?.getUILanguage?.();
 if (uiLang) {
   document.documentElement.lang = uiLang;
 }
 
-document.querySelectorAll("[data-i18n]").forEach((el) => {
-  const msg = extApi?.i18n?.getMessage?.(el.dataset.i18n);
+document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+  const msg = extApi?.i18n?.getMessage?.(el.dataset.i18n || "");
   if (msg) el.textContent = msg;
 });
 
-document.querySelectorAll("[data-i18n-title]").forEach((el) => {
-  const msg = extApi?.i18n?.getMessage?.(el.dataset.i18nTitle);
+document.querySelectorAll<HTMLElement>("[data-i18n-title]").forEach((el) => {
+  const msg = extApi?.i18n?.getMessage?.(el.dataset.i18nTitle || "");
   if (msg) el.title = msg;
 });
 
-document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
-  const msg = extApi?.i18n?.getMessage?.(el.dataset.i18nAriaLabel || el.getAttribute("data-i18n-aria-label"));
+document.querySelectorAll<HTMLElement>("[data-i18n-aria-label]").forEach((el) => {
+  const msg = extApi?.i18n?.getMessage?.(el.dataset.i18nAriaLabel || el.getAttribute("data-i18n-aria-label") || "");
   if (msg) el.setAttribute("aria-label", msg);
 });
 
 const version = extApi?.runtime?.getManifest?.()?.version;
 if (version) {
-  document.getElementById("ext-version").textContent = `v${version}`;
+  document.getElementById("ext-version")!.textContent = `v${version}`;
 }
 
 // Navigation & Dynamic Slider Height
 const viewsSlider = document.getElementById("views-slider");
-const mainView = document.getElementById("main-view");
-const settingsView = document.getElementById("settings-view");
+const mainView = document.getElementById("main-view")!;
+const settingsView = document.getElementById("settings-view")!;
 
-function syncSliderHeight(activeEl) {
+function syncSliderHeight(activeEl: HTMLElement | null): void {
   if (!viewsSlider || !activeEl) return;
   viewsSlider.style.height = `${activeEl.offsetHeight}px`;
 }
 
-const openSettings = () => {
+const openSettings = (): void => {
   mainView.classList.remove("is-active");
   mainView.classList.add("is-hidden-left");
   mainView.setAttribute("inert", "");
@@ -45,7 +57,7 @@ const openSettings = () => {
   syncSliderHeight(settingsView);
 };
 
-const closeSettings = () => {
+const closeSettings = (): void => {
   settingsView.classList.remove("is-active");
   settingsView.setAttribute("inert", "");
 
@@ -68,11 +80,11 @@ requestAnimationFrame(() => syncSliderHeight(settingsView.classList.contains("is
 
 document.getElementById("open-settings-row-btn")?.addEventListener("click", () => {
   openSettings();
-  document.getElementById("back-to-main-btn").focus({ preventScroll: true });
+  document.getElementById("back-to-main-btn")!.focus({ preventScroll: true });
 });
 document.getElementById("back-to-main-btn")?.addEventListener("click", () => {
   closeSettings();
-  document.getElementById("open-settings-row-btn").focus({ preventScroll: true });
+  document.getElementById("open-settings-row-btn")!.focus({ preventScroll: true });
 });
 
 // Возврат на главный экран по клавише Esc
@@ -80,7 +92,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !isRecordingShortcut && settingsView.classList.contains("is-active")) {
     e.preventDefault();
     closeSettings();
-    document.getElementById("open-settings-row-btn").focus({ preventScroll: true });
+    document.getElementById("open-settings-row-btn")!.focus({ preventScroll: true });
   }
 });
 
@@ -88,77 +100,66 @@ document.addEventListener("keydown", (e) => {
 const DEFAULT_COLOR = "#e50914";
 const DEFAULT_ALPHA = 100;
 const PRESET_COLORS = ["#e50914", "#ffffff", "#3ea6ff", "#2ba640"];
-const DEFAULT_SHORTCUT = {
-  alt: true,
-  ctrl: false,
-  shift: false,
-  meta: false,
-  key: "w",
-  code: "KeyW",
-  display: "Alt + W"
-};
-const DEFAULT_UNDO_SECONDS = 10;
-const DEFAULT_SURFACES = {
-  watch: true,
-  shorts: true,
-  cards: true
-};
-const DEFAULT_SIZE_PX = 40;
 const PRESET_SIZES = [40, 48];
 
+interface SurfaceFlags {
+  watch: boolean;
+  shorts: boolean;
+  cards: boolean;
+}
+
 // Color Settings Elements
-const colorPicker = document.getElementById("color-picker");
-const colorHex = document.getElementById("color-hex");
-const presetChips = document.querySelectorAll(".preset-chip[data-color]");
+const colorPicker = document.getElementById("color-picker") as HTMLInputElement;
+const colorHex = document.getElementById("color-hex") as HTMLInputElement;
+const presetChips = document.querySelectorAll<HTMLElement>(".preset-chip[data-color]");
 const customSwatchBtn = document.getElementById("custom-swatch-btn");
-const opacitySlider = document.getElementById("opacity-slider");
-const opacityVal = document.getElementById("opacity-val");
-const rgbaOutput = document.getElementById("rgba-output");
+const opacitySlider = document.getElementById("opacity-slider") as HTMLInputElement;
+const opacityVal = document.getElementById("opacity-val")!;
+const rgbaOutput = document.getElementById("rgba-output") as HTMLInputElement;
 const previewBtn = document.getElementById("btn-preview");
 const resetBtn = document.getElementById("reset-color-btn");
-const updateNotificationToggle = document.getElementById("update-notification-toggle");
+const updateNotificationToggle = document.getElementById("update-notification-toggle") as HTMLInputElement | null;
 
 // Surface Toggles Elements
-const surfaceWatchToggle = document.getElementById("surface-watch-toggle");
-const surfaceShortsToggle = document.getElementById("surface-shorts-toggle");
-const surfaceCardsToggle = document.getElementById("surface-cards-toggle");
+const surfaceWatchToggle = document.getElementById("surface-watch-toggle") as HTMLInputElement | null;
+const surfaceShortsToggle = document.getElementById("surface-shorts-toggle") as HTMLInputElement | null;
+const surfaceCardsToggle = document.getElementById("surface-cards-toggle") as HTMLInputElement | null;
 
 // Shortcut & Undo Elements
 const shortcutBtn = document.getElementById("shortcut-btn");
 const shortcutHint = document.getElementById("shortcut-hint");
-const undoPills = document.querySelectorAll(".undo-pill");
+const undoPills = document.querySelectorAll<HTMLElement>(".undo-pill");
 const undoActiveThumb = document.getElementById("undo-active-thumb");
 const customUndoContainer = document.getElementById("custom-undo-container");
-const customUndoInput = document.getElementById("custom-undo-input");
+const customUndoInput = document.getElementById("custom-undo-input") as HTMLInputElement | null;
 const undoActiveBadge = document.getElementById("undo-active-badge");
 const undoStepDown = document.getElementById("undo-step-down");
 const undoStepUp = document.getElementById("undo-step-up");
 
 // Button Size Elements
-const sizePills = document.querySelectorAll(".size-pill");
+const sizePills = document.querySelectorAll<HTMLElement>(".size-pill");
 const sizeActiveThumb = document.getElementById("size-active-thumb");
 const customSizeContainer = document.getElementById("custom-size-container");
-const customSizeInput = document.getElementById("custom-size-input");
+const customSizeInput = document.getElementById("custom-size-input") as HTMLInputElement | null;
 const sizeVal = document.getElementById("size-val");
 const sizeStepDown = document.getElementById("size-step-down");
 const sizeStepUp = document.getElementById("size-step-up");
 
-let saveTimer = null;
-let pendingSyncPayload = null;
-let currentShortcut = { ...DEFAULT_SHORTCUT };
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingSyncPayload: Record<string, unknown> | null = null;
+let currentShortcut: ShortcutConfig = { ...DEFAULT_SHORTCUT };
 let isRecordingShortcut = false;
-let currentUndoSeconds = DEFAULT_UNDO_SECONDS;
-let currentSurfaces = { ...DEFAULT_SURFACES };
-let currentSize = DEFAULT_SIZE_PX;
+let currentUndoSeconds: number = DEFAULT_UNDO_SECONDS;
+let currentSurfaces = { ...DEFAULT_SURFACES } as SurfaceFlags;
+let currentSize: number = DEFAULT_SIZE_PX;
 let settingsUpdatedAt = 0;
-const SETTINGS_KEYS = ["buttonColor", "showUpdateNotification", "buttonShortcut", "buttonUndoSeconds", "buttonSurfaces", "buttonSize"];
-const storageKeys = SETTINGS_KEYS.flatMap(key => [key, `${key}UpdatedAt`]);
-const storageData = { local: {}, sync: {} };
-const appliedSettings = new Map();
-const appliedRevisions = new Map();
+const storageKeys = SETTINGS_KEYS.flatMap((key) => [key, `${key}UpdatedAt`]);
+const storageData: { local: Record<string, unknown>; sync: Record<string, unknown> } = { local: {}, sync: {} };
+const appliedSettings = new Map<SettingsKey, unknown>();
+const appliedRevisions = new Map<SettingsKey, number>();
 let storageReady = false;
 
-function createSettingsPayload(key, value) {
+function createSettingsPayload(key: SettingsKey, value: unknown): Record<string, unknown> {
   settingsUpdatedAt = Math.max(Date.now(), settingsUpdatedAt + 1);
   const payload = { [key]: value, [`${key}UpdatedAt`]: settingsUpdatedAt };
   Object.assign(storageData.local, payload);
@@ -167,7 +168,7 @@ function createSettingsPayload(key, value) {
   return payload;
 }
 
-function persistSetting(key, value, immediate = false) {
+function persistSetting(key: SettingsKey, value: unknown, immediate = false): void {
   const payload = createSettingsPayload(key, value);
   safeStorageSet("local", payload);
   pendingSyncPayload = { ...pendingSyncPayload, ...payload };
@@ -176,7 +177,7 @@ function persistSetting(key, value, immediate = false) {
   else saveTimer = setTimeout(flushSync, 500);
 }
 
-async function safeStorageSet(area, data) {
+async function safeStorageSet(area: "local" | "sync", data: Record<string, unknown>): Promise<void> {
   try {
     await extApi.storage[area].set(data);
   } catch (error) {
@@ -184,7 +185,7 @@ async function safeStorageSet(area, data) {
   }
 }
 
-function flushSync() {
+function flushSync(): void {
   if (saveTimer) {
     clearTimeout(saveTimer);
     saveTimer = null;
@@ -201,7 +202,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) flushSync();
 });
 
-function hexToRgba(hex, alpha) {
+function hexToRgba(hex: string, alpha: number): string {
   const clean = hex.replace("#", "").slice(0, 6);
   const r = parseInt(clean.slice(0, 2), 16) || 0;
   const g = parseInt(clean.slice(2, 4), 16) || 0;
@@ -210,7 +211,7 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${a})`;
 }
 
-function hexToHoverRgba(hex, alpha) {
+function hexToHoverRgba(hex: string, alpha: number): string {
   const clean = hex.replace("#", "").slice(0, 6);
   const r = Math.round((parseInt(clean.slice(0, 2), 16) || 0) * 0.8);
   const g = Math.round((parseInt(clean.slice(2, 4), 16) || 0) * 0.8);
@@ -219,7 +220,7 @@ function hexToHoverRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${a})`;
 }
 
-function hexToHex8(hex, alpha) {
+function hexToHex8(hex: string, alpha: number): string {
   const clean = hex.replace("#", "").slice(0, 6).toUpperCase();
   if (alpha >= 100) return `#${clean}`;
   const aByte = Math.round((Math.max(0, Math.min(100, alpha)) / 100) * 255);
@@ -227,7 +228,7 @@ function hexToHex8(hex, alpha) {
   return `#${clean}${aHex}`;
 }
 
-function getRelativeLuminance(hex) {
+function getRelativeLuminance(hex: string): number {
   const clean = hex.replace("#", "").slice(0, 6);
   const channels = [
     parseInt(clean.slice(0, 2), 16) / 255,
@@ -237,7 +238,7 @@ function getRelativeLuminance(hex) {
   return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
 }
 
-function updatePresetSelection(normalizedHex) {
+function updatePresetSelection(normalizedHex: string): void {
   let matchedPreset = false;
   presetChips.forEach((chip) => {
     const isMatch = chip.dataset.color?.toLowerCase() === normalizedHex;
@@ -258,33 +259,33 @@ function updatePresetSelection(normalizedHex) {
   }
 }
 
-function persistUpdateNotification(enabled) {
+function persistUpdateNotification(enabled: boolean): void {
   persistSetting("showUpdateNotification", enabled);
 }
 
-function persistColor(color, immediate = false) {
+function persistColor(color: ButtonColorSettings, immediate = false): void {
   persistSetting("buttonColor", color, immediate);
 }
 
-function persistShortcut(shortcut) {
+function persistShortcut(shortcut: ShortcutConfig): void {
   persistSetting("buttonShortcut", shortcut);
 }
 
-function persistUndoSeconds(seconds) {
+function persistUndoSeconds(seconds: number): void {
   persistSetting("buttonUndoSeconds", seconds);
 }
 
-function persistSurfaces(surfaces) {
+function persistSurfaces(surfaces: SurfaceFlags): void {
   persistSetting("buttonSurfaces", surfaces);
 }
 
-function syncSwitchAria(inputEl) {
+function syncSwitchAria(inputEl: HTMLInputElement | null): void {
   if (inputEl) {
     inputEl.setAttribute("aria-checked", String(Boolean(inputEl.checked)));
   }
 }
 
-function applySurfaces(surfaces, save = true) {
+function applySurfaces(surfaces?: ButtonSurfacesConfig, save = true): void {
   currentSurfaces = {
     watch: surfaces?.watch !== false,
     shorts: surfaces?.shorts !== false,
@@ -307,7 +308,7 @@ function applySurfaces(surfaces, save = true) {
   if (save) persistSurfaces(currentSurfaces);
 }
 
-function applyColor(hex, alpha, save = true, immediate = false) {
+function applyColor(hex: string, alpha: number, save = true, immediate = false): void {
   const clampedAlpha = Math.max(0, Math.min(100, Math.round(Number(alpha))));
   const cleanHex = (hex.startsWith("#") ? hex.slice(0, 7) : `#${hex.slice(0, 6)}`).toLowerCase();
   const rgba = hexToRgba(cleanHex, clampedAlpha);
@@ -317,12 +318,12 @@ function applyColor(hex, alpha, save = true, immediate = false) {
 
   colorPicker.value = cleanHex;
   colorHex.value = hexToHex8(cleanHex, clampedAlpha);
-  opacitySlider.value = clampedAlpha;
+  opacitySlider.value = String(clampedAlpha);
   opacityVal.textContent = `${clampedAlpha}%`;
   rgbaOutput.value = rgba;
   updatePresetSelection(cleanHex);
 
-if (previewBtn) {
+  if (previewBtn) {
     previewBtn.style.setProperty("--wl-color-default", rgba);
     previewBtn.style.setProperty("--wl-color-default-hover", hoverRgba);
     previewBtn.style.setProperty("--wl-icon-color", iconColor);
@@ -333,7 +334,7 @@ if (previewBtn) {
   }
 }
 
-function applyShortcut(shortcut, save = true) {
+function applyShortcut(shortcut: ShortcutConfig | undefined, save = true): void {
   window.removeEventListener("keydown", handleKeyRecord, true);
   currentShortcut = shortcut || { ...DEFAULT_SHORTCUT };
   if (shortcutBtn) {
@@ -345,7 +346,7 @@ function applyShortcut(shortcut, save = true) {
   if (save) persistShortcut(currentShortcut);
 }
 
-function formatKeyDisplay(key, code) {
+function formatKeyDisplay(key: string, code: string): string {
   if (code && code.startsWith("Key")) return code.replace("Key", "");
   if (code && code.startsWith("Digit")) return code.replace("Digit", "");
   if (key === " ") return "Space";
@@ -353,14 +354,14 @@ function formatKeyDisplay(key, code) {
   return key;
 }
 
-function isReservedBrowserShortcut(e) {
+function isReservedBrowserShortcut(e: KeyboardEvent): boolean {
   const hasPrimaryModifier = (e.ctrlKey || e.metaKey) && !e.altKey;
   if (!hasPrimaryModifier) return false;
   const blockedCodes = ["KeyW", "KeyR", "KeyT", "KeyN", "KeyQ"];
   return blockedCodes.includes(e.code);
 }
 
-function handleKeyRecord(e) {
+function handleKeyRecord(e: KeyboardEvent): void {
   e.preventDefault();
   e.stopPropagation();
   if (e.repeat || e.isComposing) return;
@@ -377,7 +378,7 @@ function handleKeyRecord(e) {
   }
 
   const isMac = typeof navigator !== "undefined" && navigator.platform?.toUpperCase()?.includes("MAC");
-  const parts = [];
+  const parts: string[] = [];
   if (e.ctrlKey) parts.push("Ctrl");
   if (e.altKey) parts.push(isMac ? "Option" : "Alt");
   if (e.shiftKey) parts.push("Shift");
@@ -390,7 +391,7 @@ function handleKeyRecord(e) {
   const keyDisplay = formatKeyDisplay(e.key, e.code);
   parts.push(keyDisplay);
 
-  const shortcutData = {
+  const shortcutData: ShortcutConfig = {
     alt: Boolean(e.altKey),
     ctrl: Boolean(e.ctrlKey),
     shift: Boolean(e.shiftKey),
@@ -404,7 +405,7 @@ function handleKeyRecord(e) {
   applyShortcut(shortcutData, true);
 }
 
-function applyUndoSeconds(seconds, isCustom = false, save = true) {
+function applyUndoSeconds(seconds: number, isCustom = false, save = true): void {
   const val = Math.max(0, Math.min(60, Math.round(Number(seconds) || 0)));
   const changed = currentUndoSeconds !== val;
   if (changed) resetPreviewState();
@@ -429,7 +430,7 @@ function applyUndoSeconds(seconds, isCustom = false, save = true) {
     customPill?.classList.add("active");
     activeIndex = 3;
     if (customUndoContainer) customUndoContainer.hidden = false;
-    if (customUndoInput && document.activeElement !== customUndoInput) customUndoInput.value = val;
+    if (customUndoInput && document.activeElement !== customUndoInput) customUndoInput.value = String(val);
   } else {
     customPill?.classList.remove("active");
     if (customUndoContainer) customUndoContainer.hidden = true;
@@ -454,7 +455,7 @@ function applyUndoSeconds(seconds, isCustom = false, save = true) {
   if (save && changed) persistUndoSeconds(val);
 }
 
-function applySize(px, isCustom = false, save = true) {
+function applySize(px: number, isCustom = false, save = true): void {
   const val = Math.max(28, Math.min(64, Math.round(Number(px) || DEFAULT_SIZE_PX)));
   const iconSize = Math.round(val * 0.6);
   const changed = currentSize !== val;
@@ -487,7 +488,7 @@ function applySize(px, isCustom = false, save = true) {
     activeIndex = 2;
     if (customSizeContainer) customSizeContainer.hidden = false;
     if (customSizeInput && document.activeElement !== customSizeInput) {
-      customSizeInput.value = val;
+      customSizeInput.value = String(val);
     }
   } else {
     customPill?.classList.remove("active");
@@ -512,11 +513,11 @@ function applySize(px, isCustom = false, save = true) {
 }
 
 // Interactive button preview inside mini-player
-let previewTimer = null;
+let previewTimer: ReturnType<typeof setTimeout> | null = null;
 const defaultPreviewTitle = extApi?.i18n?.getMessage?.("wlButtonDefaultTitle") || "Watch Later";
 
-function resetPreviewState() {
-  clearTimeout(previewTimer);
+function resetPreviewState(): void {
+  clearTimeout(previewTimer ?? undefined);
   previewTimer = null;
   previewBtn?.classList.remove("is-added", "is-undo-active");
   if (previewBtn) {
@@ -529,13 +530,13 @@ if (previewBtn) {
   const deleteTitle = extApi?.i18n?.getMessage?.("wlButtonDeleteTitle") || "Delete from Watch Later";
   resetPreviewState();
 
-  const togglePreview = () => {
+  const togglePreview = (): void => {
     if (previewBtn.classList.contains("is-undo-active")) {
       resetPreviewState();
       return;
     }
 
-    clearTimeout(previewTimer);
+    clearTimeout(previewTimer ?? undefined);
     if (currentUndoSeconds <= 0) {
       previewBtn.classList.add("is-added");
       previewTimer = setTimeout(resetPreviewState, 800);
@@ -558,31 +559,33 @@ if (previewBtn) {
   });
 }
 
-function applyStoredSettings() {
+function applyStoredSettings(): void {
   if (!storageReady) return;
-  const cfg = {};
+  const cfg: Partial<ExtensionSettings> = {};
   for (const key of SETTINGS_KEYS) {
     const { local, sync } = storageData;
     const timestampKey = `${key}UpdatedAt`;
-    const localTime = local[timestampKey] || 0;
-    const syncTime = sync[timestampKey] || 0;
+    const localTime = (local[timestampKey] as number) || 0;
+    const syncTime = (sync[timestampKey] as number) || 0;
     settingsUpdatedAt = Math.max(settingsUpdatedAt, localTime, syncTime);
     const selected = local[key] !== undefined && (sync[key] === undefined || localTime >= syncTime) ? local : sync;
-    if (pendingSyncPayload?.[timestampKey] < (selected[timestampKey] || 0)) {
+    const selectedTime = (selected[timestampKey] as number) || 0;
+    const pendingTime = pendingSyncPayload ? Number(pendingSyncPayload[timestampKey]) : NaN;
+    if (pendingSyncPayload && pendingTime < selectedTime) {
       delete pendingSyncPayload[key];
       delete pendingSyncPayload[timestampKey];
     }
-    const editingColor = key === "buttonColor" && [colorPicker, colorHex, opacitySlider].includes(document.activeElement);
+    const editingColor = key === "buttonColor" && [colorPicker, colorHex, opacitySlider].includes(document.activeElement as HTMLInputElement);
     const editingUndo = key === "buttonUndoSeconds" && document.activeElement === customUndoInput;
     const editingSize = key === "buttonSize" && document.activeElement === customSizeInput;
     if (editingColor || editingUndo || editingSize || (key === "buttonShortcut" && isRecordingShortcut)) continue;
     const value = selected[key];
-    const revision = selected[timestampKey] || 0;
+    const revision = selectedTime;
     if (value !== undefined && revision < (appliedRevisions.get(key) || 0)) continue;
     appliedRevisions.set(key, revision);
     if (appliedSettings.has(key) && JSON.stringify(appliedSettings.get(key)) === JSON.stringify(value)) continue;
     appliedSettings.set(key, structuredClone(value));
-    cfg[key] = value;
+    (cfg as Record<string, unknown>)[key] = value;
   }
 
   if (Object.hasOwn(cfg, "buttonColor")) {
@@ -632,8 +635,8 @@ extApi.storage.onChanged.addListener((changes, area) => {
 
 document.addEventListener("focusout", () => queueMicrotask(applyStoredSettings));
 
-async function loadStoredSettings() {
-  for (const area of ["local", "sync"]) {
+async function loadStoredSettings(): Promise<void> {
+  for (const area of ["local", "sync"] as const) {
     try {
       const data = await extApi.storage[area].get(storageKeys);
       storageData[area] = { ...data, ...storageData[area] };
@@ -661,14 +664,17 @@ customSwatchBtn?.addEventListener("click", () => {
 
 // Color Picker & Slider Events
 colorPicker?.addEventListener("input", (e) => {
-  applyColor(e.target.value, Number(opacitySlider.value), true, false);
+  const target = e.target as HTMLInputElement;
+  applyColor(target.value, Number(opacitySlider.value), true, false);
 });
 colorPicker?.addEventListener("change", (e) => {
-  applyColor(e.target.value, Number(opacitySlider.value), true, true);
+  const target = e.target as HTMLInputElement;
+  applyColor(target.value, Number(opacitySlider.value), true, true);
 });
 
 colorHex?.addEventListener("change", (e) => {
-  let val = e.target.value.trim();
+  const target = e.target as HTMLInputElement;
+  let val = target.value.trim();
   if (!val.startsWith("#")) val = `#${val}`;
 
   if (/^#[0-9A-Fa-f]{8}$/.test(val)) {
@@ -686,14 +692,16 @@ colorHex?.addEventListener("change", (e) => {
 });
 
 opacitySlider?.addEventListener("input", (e) => {
-  applyColor(colorPicker.value, Number(e.target.value), true, false);
+  const target = e.target as HTMLInputElement;
+  applyColor(colorPicker.value, Number(target.value), true, false);
 });
 opacitySlider?.addEventListener("change", (e) => {
-  applyColor(colorPicker.value, Number(e.target.value), true, true);
+  const target = e.target as HTMLInputElement;
+  applyColor(colorPicker.value, Number(target.value), true, true);
 });
 
 const rgbaCopyWrap = document.getElementById("rgba-copy-wrap");
-let rgbaCopyTimer = null;
+let rgbaCopyTimer: ReturnType<typeof setTimeout> | null = null;
 
 rgbaOutput?.addEventListener("click", async () => {
   if (!rgbaOutput.value) return;
@@ -705,32 +713,36 @@ rgbaOutput?.addEventListener("click", async () => {
   }
 
   rgbaCopyWrap?.classList.add("is-copied");
-  clearTimeout(rgbaCopyTimer);
+  clearTimeout(rgbaCopyTimer ?? undefined);
   rgbaCopyTimer = setTimeout(() => {
     rgbaCopyWrap?.classList.remove("is-copied");
   }, 1000);
 });
 
 updateNotificationToggle?.addEventListener("change", (e) => {
-  syncSwitchAria(e.target);
-  persistUpdateNotification(e.target.checked);
+  const target = e.target as HTMLInputElement;
+  syncSwitchAria(target);
+  persistUpdateNotification(target.checked);
 });
 
 surfaceWatchToggle?.addEventListener("change", (e) => {
-  syncSwitchAria(e.target);
-  currentSurfaces.watch = e.target.checked;
+  const target = e.target as HTMLInputElement;
+  syncSwitchAria(target);
+  currentSurfaces.watch = target.checked;
   persistSurfaces(currentSurfaces);
 });
 
 surfaceShortsToggle?.addEventListener("change", (e) => {
-  syncSwitchAria(e.target);
-  currentSurfaces.shorts = e.target.checked;
+  const target = e.target as HTMLInputElement;
+  syncSwitchAria(target);
+  currentSurfaces.shorts = target.checked;
   persistSurfaces(currentSurfaces);
 });
 
 surfaceCardsToggle?.addEventListener("change", (e) => {
-  syncSwitchAria(e.target);
-  currentSurfaces.cards = e.target.checked;
+  const target = e.target as HTMLInputElement;
+  syncSwitchAria(target);
+  currentSurfaces.cards = target.checked;
   persistSurfaces(currentSurfaces);
 });
 
@@ -757,7 +769,7 @@ undoPills.forEach((pill) => {
     if (secAttr === "custom") {
       const customVal = Math.max(1, Math.min(60, Number(customUndoInput?.value) || 7));
       if (customUndoInput) {
-        customUndoInput.value = customVal;
+        customUndoInput.value = String(customVal);
       }
       applyUndoSeconds(customVal, true, true);
       customUndoInput?.focus();
@@ -769,7 +781,8 @@ undoPills.forEach((pill) => {
 });
 
 customUndoInput?.addEventListener("input", (e) => {
-  const raw = e.target.value.trim();
+  const target = e.target as HTMLInputElement;
+  const raw = target.value.trim();
   if (raw === "") return;
   const num = parseInt(raw, 10);
   if (!isNaN(num)) {
@@ -779,30 +792,32 @@ customUndoInput?.addEventListener("input", (e) => {
 });
 
 customUndoInput?.addEventListener("change", (e) => {
-  const num = parseInt(e.target.value.trim(), 10);
+  const target = e.target as HTMLInputElement;
+  const num = parseInt(target.value.trim(), 10);
   const clamped = isNaN(num) ? 7 : Math.max(1, Math.min(60, num));
-  e.target.value = clamped;
+  target.value = String(clamped);
   applyUndoSeconds(clamped, true, true);
 });
 
 customUndoInput?.addEventListener("blur", (e) => {
-  const num = parseInt(e.target.value.trim(), 10);
+  const target = e.target as HTMLInputElement;
+  const num = parseInt(target.value.trim(), 10);
   const clamped = isNaN(num) ? 7 : Math.max(1, Math.min(60, num));
-  e.target.value = clamped;
+  target.value = String(clamped);
   applyUndoSeconds(clamped, true, true);
 });
 
 undoStepDown?.addEventListener("click", () => {
   const currentVal = Math.max(1, Math.min(60, Number(customUndoInput?.value) || 7));
   const nextVal = Math.max(1, currentVal - 1);
-  if (customUndoInput) customUndoInput.value = nextVal;
+  if (customUndoInput) customUndoInput.value = String(nextVal);
   applyUndoSeconds(nextVal, true, true);
 });
 
 undoStepUp?.addEventListener("click", () => {
   const currentVal = Math.max(1, Math.min(60, Number(customUndoInput?.value) || 7));
   const nextVal = Math.min(60, currentVal + 1);
-  if (customUndoInput) customUndoInput.value = nextVal;
+  if (customUndoInput) customUndoInput.value = String(nextVal);
   applyUndoSeconds(nextVal, true, true);
 });
 
@@ -810,7 +825,7 @@ sizePills.forEach((pill) => {
   pill.addEventListener("click", () => {
     if (pill.dataset.size === "custom") {
       const cur = Math.max(28, Math.min(64, Number(customSizeInput?.value) || DEFAULT_SIZE_PX));
-      if (customSizeInput) customSizeInput.value = cur;
+      if (customSizeInput) customSizeInput.value = String(cur);
       applySize(cur, true, true);
       customSizeInput?.focus();
       customSizeInput?.select();
@@ -821,41 +836,44 @@ sizePills.forEach((pill) => {
 });
 
 customSizeInput?.addEventListener("input", (e) => {
-  const raw = e.target.value.trim();
+  const target = e.target as HTMLInputElement;
+  const raw = target.value.trim();
   if (raw === "") return;
   const num = parseInt(raw, 10);
   if (!isNaN(num)) applySize(Math.max(28, Math.min(64, num)), true, true);
 });
 
 customSizeInput?.addEventListener("change", (e) => {
-  const num = parseInt(e.target.value.trim(), 10);
+  const target = e.target as HTMLInputElement;
+  const num = parseInt(target.value.trim(), 10);
   const clamped = isNaN(num) ? DEFAULT_SIZE_PX : Math.max(28, Math.min(64, num));
-  e.target.value = clamped;
+  target.value = String(clamped);
   applySize(clamped, true, true);
 });
 
 customSizeInput?.addEventListener("blur", (e) => {
-  const num = parseInt(e.target.value.trim(), 10);
+  const target = e.target as HTMLInputElement;
+  const num = parseInt(target.value.trim(), 10);
   const clamped = isNaN(num) ? DEFAULT_SIZE_PX : Math.max(28, Math.min(64, num));
-  e.target.value = clamped;
+  target.value = String(clamped);
   applySize(clamped, true, true);
 });
 
 sizeStepDown?.addEventListener("click", () => {
   const cur = Math.max(28, Math.min(64, Number(customSizeInput?.value) || DEFAULT_SIZE_PX));
   const next = Math.max(28, cur - 2);
-  if (customSizeInput) customSizeInput.value = next;
+  if (customSizeInput) customSizeInput.value = String(next);
   applySize(next, true, true);
 });
 
 sizeStepUp?.addEventListener("click", () => {
   const cur = Math.max(28, Math.min(64, Number(customSizeInput?.value) || DEFAULT_SIZE_PX));
   const next = Math.min(64, cur + 2);
-  if (customSizeInput) customSizeInput.value = next;
+  if (customSizeInput) customSizeInput.value = String(next);
   applySize(next, true, true);
 });
 
-let resetFeedbackTimer = null;
+let resetFeedbackTimer: ReturnType<typeof setTimeout> | null = null;
 
 resetBtn?.addEventListener("click", () => {
   resetPreviewState();
@@ -872,8 +890,37 @@ resetBtn?.addEventListener("click", () => {
   flushSync();
 
   resetBtn.classList.add("is-reset");
-  clearTimeout(resetFeedbackTimer);
+  clearTimeout(resetFeedbackTimer ?? undefined);
   resetFeedbackTimer = setTimeout(() => {
     resetBtn.classList.remove("is-reset");
   }, 1000);
 });
+
+// ---------------------------------------------------------------------------
+// Runtime surface
+// esbuild wraps this entry point in an IIFE, so the top-level bindings are no
+// longer reachable as globals. Publish the documented symbols as live accessors
+// for the popup demo harness (docs/scripts/popup-demo-adapter.js) and the
+// popup integration tests.
+// ---------------------------------------------------------------------------
+const runtimeSurface: Record<string, () => unknown> = {
+  colorPicker: () => colorPicker,
+  colorHex: () => colorHex,
+  opacitySlider: () => opacitySlider,
+  previewBtn: () => previewBtn,
+  updateNotificationToggle: () => updateNotificationToggle,
+  customUndoInput: () => customUndoInput,
+  customSizeInput: () => customSizeInput,
+  currentShortcut: () => currentShortcut,
+  currentUndoSeconds: () => currentUndoSeconds,
+  currentSurfaces: () => currentSurfaces,
+  currentSize: () => currentSize,
+  isRecordingShortcut: () => isRecordingShortcut,
+  previewTimer: () => previewTimer,
+  storageReady: () => storageReady,
+  openSettings: () => openSettings
+};
+
+for (const [name, getter] of Object.entries(runtimeSurface)) {
+  Object.defineProperty(globalThis, name, { get: getter, configurable: true });
+}

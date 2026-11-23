@@ -1,3 +1,5 @@
+import esbuild from 'esbuild';
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,11 +32,12 @@ for (const [id, value] of Object.entries(links)) {
   }
 }
 const files = new Map();
+const popupScript = 'popup/popup.js';
 async function collect(relative) {
-  if (files.has(relative)) return;
+  if (files.has(relative) || relative === popupScript) return;
   const absolute = path.resolve(source, relative);
   if (!absolute.startsWith(source + path.sep) ||
-      !/\.(?:html|css|woff2|png|svg|webp)$/.test(relative) && relative !== 'popup/popup.js') {
+      !/\.(?:html|css|woff2|png|svg|webp)$/.test(relative)) {
     throw new Error(`Unexpected popup resource: ${relative}`);
   }
   const content = await fs.readFile(absolute);
@@ -64,6 +67,17 @@ if (!html.includes(script)) throw new Error('Popup script entry point is missing
 html = html.replace(script, '<script src="demo-data.js"></script>\n<script src="demo-adapter.js"></script>\n' + script);
 if (/\{\{[^}]+\}\}/.test(html)) throw new Error('Unresolved popup template links');
 files.set('popup/popup.html', html);
+const popupEntry = ['popup/popup.ts', 'popup/popup.js'].map(file => path.join(source, file)).find(existsSync);
+if (!popupEntry) throw new Error('Popup script source is missing');
+const bundle = await esbuild.build({
+  entryPoints: [popupEntry],
+  bundle: true,
+  format: 'iife',
+  minify: false,
+  target: 'es2022',
+  write: false
+});
+files.set(popupScript, bundle.outputFiles[0].text);
 files.set('popup/demo-data.js', `window.WL_DEMO_DATA = ${JSON.stringify({ version: manifest.version, locale, messages })};\n`);
 files.set('popup/demo-adapter.js', await read(path.join(docs, 'scripts/popup-demo-adapter.js')));
 files.set('host.js', await read(path.join(docs, 'scripts/popup-demo-host.js')));

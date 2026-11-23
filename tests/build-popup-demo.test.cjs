@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
 const { test } = require('node:test');
 
@@ -9,16 +10,23 @@ const root = path.resolve(__dirname, '..');
 test('demo generation follows popup sources and rejects broken dependencies', () => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-demo-build-'));
   try {
-    for (const relative of ['src/popup', 'src/assets', 'src/_locales', 'src/manifest.base.json',
+    for (const relative of ['src/popup', 'src/shared', 'src/assets', 'src/_locales', 'src/manifest.base.json',
       'docs/_config.yml', 'docs/_data/stores.yml', 'docs/node_modules/yaml',
-      'docs/scripts/build-popup-demo.mjs', 'docs/scripts/popup-demo-adapter.js', 'docs/scripts/popup-demo-host.js']) {
+      'docs/scripts/build-popup-demo.mjs', 'docs/scripts/popup-demo-adapter.js', 'docs/scripts/popup-demo-host.js',
+      'node_modules/esbuild', 'node_modules/@esbuild']) {
       fs.cpSync(path.join(root, relative), path.join(fixture, relative), { recursive: true });
     }
     const build = () => execFileSync(process.execPath, [path.join(fixture, 'docs/scripts/build-popup-demo.mjs')], { encoding: 'utf8', stdio: 'pipe' });
     const generated = relative => path.join(fixture, 'docs/assets/popup-demo', relative);
     build();
-    for (const file of ['popup.js', 'popup.css']) {
-      assert.equal(fs.readFileSync(generated(`popup/${file}`), 'utf8'), fs.readFileSync(path.join(root, 'src/popup', file), 'utf8'));
+    assert.equal(fs.readFileSync(generated('popup/popup.css'), 'utf8'), fs.readFileSync(path.join(root, 'src/popup/popup.css'), 'utf8'));
+    const compiled = fs.readFileSync(generated('popup/popup.js'), 'utf8');
+    assert.notEqual(compiled, fs.readFileSync(path.join(root, 'src/popup/popup.ts'), 'utf8'));
+    assert.ok(compiled.includes('src/popup/popup.ts'));
+    assert.ok(!/\bimport\s/.test(compiled));
+    new vm.Script(compiled);
+    for (const hook of ['openSettings', 'currentShortcut', 'currentSurfaces', 'storageReady', 'previewTimer', 'defineProperty']) {
+      assert.ok(compiled.includes(hook), `compiled popup is missing ${hook}`);
     }
     let html = fs.readFileSync(generated('popup/popup.html'), 'utf8');
     assert.ok(html.indexOf('demo-adapter.js') < html.indexOf('src="popup.js"'));
