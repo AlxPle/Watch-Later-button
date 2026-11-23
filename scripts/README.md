@@ -5,8 +5,8 @@ The `scripts` component package provides build automation, manifest generation, 
 
 ## Interface
 - Build & Packaging Automation (`build.mjs`):
-  - `resolveEntryPoint(subpath)`: Resolves an entry point path, preferring `src/<subpath>.ts` and falling back to `src/<subpath>.js`.
-  - `bundleScripts(targetDir)`: Compiles and bundles the TypeScript entry points (`background`, `js/saveto`, `js/youtube-bridge`, `popup/popup`, `pages/pages`) with esbuild (`bundle: true`, `format: "iife"`, `minify: false`, `target: "es2022"`), writing zero-drift outputs that keep the original `.js` filenames. Type-only imports from `src/shared/` are erased and the `shared/` directory is excluded from the packaged build.
+  - `resolveEntryPoint(sourceSubpath)`: Resolves a source entry point, preferring `src/<sourceSubpath>.ts` and falling back to `src/<sourceSubpath>.js`.
+  - `bundleScripts(targetDir)`: Compiles TypeScript sources with esbuild (`bundle: true`, `format: "iife"`, `minify: false`, `target: "es2022"`). The `src/ts/saveto.ts` and `src/ts/youtube-bridge.ts` sources map to output entry points `js/saveto` and `js/youtube-bridge`, preserving the filenames referenced by `manifest.base.json`. Type-only imports from `src/shared/` are erased; `shared/` and `ts/` are excluded from the packaged build.
   - `validateJsonFile(filePath)`: Parses and validates JSON files (`manifest.base.json` and all locale `messages.json` files).
   - `validateAllJsonFiles()`: Validates all locale files and extracts version information.
   - `copyDirectory(src, dest, target)`: Copies assets to `dist/chrome` and `dist/firefox`, substituting target store URLs (`{{STORE_URL}}`, `{{REVIEWS_URL}}`, `{{SUPPORT_URL}}`).
@@ -26,7 +26,7 @@ The `scripts` component package provides build automation, manifest generation, 
 
 ## Invariants
 - **Clean Dist Directory**: Prior to assembling builds, existing files in `dist/chrome`, `dist/firefox`, and `dist/*.zip` are completely removed.
-- **Zero Output Path Drift**: esbuild bundles the `.ts` entry points to IIFE output that retains the original `.js` filenames and locations referenced by `manifest.base.json`, so the generated extension never needs path rewrites.
+- **Zero Output Path Drift**: esbuild bundles the `.ts` entry points to IIFE output that retains the original `.js` filenames and locations referenced by `manifest.base.json`, so moving content-script sources under `src/ts/` does not change the packaged `js/` runtime paths.
 - **Strict Store Policy Linting**: The build process fails with an error and exit code 1 if any unreplaced template token is detected, or if a Chrome Web Store link is detected in the Firefox build output.
 - **Cross-Platform Archive Creation**: Archive generation automatically detects Windows vs POSIX and executes native compression tools without requiring external third-party Node dependencies.
 

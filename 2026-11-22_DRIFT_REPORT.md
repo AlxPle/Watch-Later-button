@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-This drift report evaluates the alignment between the newly authored Executable Graph Model (EGM) contracts (`SETUP.md`, `README.md`, `src/README.md`, `src/js/README.md`, `src/popup/README.md`, `src/pages/README.md`, `scripts/README.md`, `docs/README.md`, `docs/scripts/README.md`) and the underlying implementation across `src/`, `scripts/`, `docs/`, and `tests/`.
+This drift report evaluates the alignment between the newly authored Executable Graph Model (EGM) contracts (`SETUP.md`, `README.md`, `src/README.md`, `src/ts/README.md`, `src/popup/README.md`, `src/pages/README.md`, `scripts/README.md`, `docs/README.md`, `docs/scripts/README.md`) and the underlying implementation across `src/`, `scripts/`, `docs/`, and `tests/`.
 
 Overall architectural alignment is exceptionally high: the zero-background-fetch model, Manifest V3 multi-browser manifest synthesis, cross-realm event protocol, and standalone popup demo harness are fundamentally intact and accurately represented. However, this audit identified several concrete contract drift items, including version discrepancies, omitted subdirectories and data models, unspecified runtime parameters, and implicit state machine invariants.
 
@@ -23,10 +23,10 @@ No critical architectural regressions or false-positive defects were detected in
 | :--- | :--- | :--- | :--- |
 | **System Blueprint** | `SETUP.md` | `package.json`, `src/manifest.base.json` | **Divergence Detected** (Version & Directory Scope) |
 | **Root Blueprint** | `README.md` | Whole repository | **Aligned** |
-| **Extension Core** | `src/README.md` | `src/background.js`, `src/manifest.base.json` | **Divergence Detected** (Omitted subdirectories) |
-| **Content Scripts** | `src/js/README.md` | `src/js/saveto.js`, `src/js/youtube-bridge.js` | **Divergence Detected** (Omitted schemas & guards) |
-| **Action Popup** | `src/popup/README.md` | `src/popup/popup.js`, `popup.html`, `popup.css` | **Minor Gap** (Omitted update toggle interface) |
-| **Lifecycle Pages** | `src/pages/README.md` | `src/pages/pages.js`, `welcome.html`, `update.html` | **Aligned** (No drift detected) |
+| **Extension Core** | `src/README.md` | `src/background.ts`, `src/manifest.base.json` | **Divergence Detected** (Omitted subdirectories) |
+| **Content Scripts** | `src/ts/README.md` | `src/ts/saveto.ts`, `src/ts/youtube-bridge.ts` | **Divergence Detected** (Omitted schemas & guards) |
+| **Action Popup** | `src/popup/README.md` | `src/popup/popup.ts`, `popup.html`, `popup.css` | **Minor Gap** (Omitted update toggle interface) |
+| **Lifecycle Pages** | `src/pages/README.md` | `src/pages/pages.ts`, `welcome.html`, `update.html` | **Aligned** (No drift detected) |
 | **Tooling & Build** | `scripts/README.md` | `scripts/build.mjs`, `start-chrome-debug.*` | **Divergence Detected** (Launcher parameters & zip names) |
 | **Docs Website** | `docs/README.md` | `docs/_config.yml`, `docs/_data/`, `layouts/` | **Divergence Detected** (Missing schema & analytics nuance) |
 | **Docs Automation** | `docs/scripts/README.md` | `docs/scripts/*.mjs`, `popup-demo-*.js` | **Divergence Detected** (Incomplete runtime models) |
@@ -46,7 +46,7 @@ No critical architectural regressions or false-positive defects were detected in
 
 - **Finding 1.2 (Subdirectory Enumeration Scope - Medium Priority)**:
   - *Location*: `SETUP.md` lines 18–21 (`Subdirectories & System Boundaries`).
-  - *Current Contract*: Only details `src/js`, `src/popup`, and `src/pages`.
+  - *Current Contract*: Only details `src/ts`, `src/popup`, and `src/pages`.
   - *Actual Codebase*: `src/_locales` (26 locale translation sets) and `src/assets` (app icons, self-hosted web fonts, content script stylesheet) are vital top-level components of `src/`.
   - *Impact*: System architecture diagram fails to map localization assets and static styling resources.
   - *Remediation*: Add entries for `_locales` and `assets` under the `src` system boundary.
@@ -57,7 +57,7 @@ No critical architectural regressions or false-positive defects were detected in
 
 - **Finding 2.1 (Omitted Subdirectories in Interface Specification - Medium Priority)**:
   - *Location*: `src/README.md` lines 13–16 (`Subdirectories`).
-  - *Current Contract*: Lists only `[Content Scripts (./js)]`, `[Extension Popup (./popup)]`, and `[Information Pages (./pages)]`.
+  - *Current Contract*: Lists only `[Content Scripts (./ts)]`, `[Extension Popup (./popup)]`, and `[Information Pages (./pages)]`.
   - *Actual Codebase*:
     - `src/_locales/`: 26 localized string directories containing `messages.json` required for Manifest V3 localization.
     - `src/assets/`: Holds `app-icons/` (PNG and SVG icons), `fonts/` (self-hosted Inter and Manrope WOFF2 fonts), and `styles/style.css` (injected with `saveto.js`).
@@ -65,20 +65,20 @@ No critical architectural regressions or false-positive defects were detected in
 
 ---
 
-### 3.3. Content Scripts Component Package (`src/js/README.md`)
+### 3.3. Content Scripts Component Package (`src/ts/README.md`)
 
 - **Finding 3.1 (Omitted YouTube Action Payload Schemas - Medium Priority)**:
-  - *Location*: `src/js/README.md` lines 10–12 (`## Interface`).
+  - *Location*: `src/ts/README.md` lines 10–12 (`## Interface`).
   - *Current Contract*: Specifies `ytd-app.dispatchEvent` targeting `playlistEditEndpoint` with `playlistId: "WL"`, but does not define the internal YouTube action dictionary schemas.
-  - *Actual Codebase*: In `src/js/youtube-bridge.js` lines 19–21:
+  - *Actual Codebase*: In `src/ts/youtube-bridge.ts` lines 19–21:
     - Add Action: `{ action: "ACTION_ADD_VIDEO", addedVideoId: request.videoId }`
     - Remove Action: `{ action: "ACTION_REMOVE_VIDEO_BY_VIDEO_ID", removedVideoId: request.videoId }`
   - *Remediation*: Document the exact JSON structures dispatched to YouTube's in-page command processor.
 
 - **Finding 3.2 (Omitted Concurrency Invariant - Medium Priority)**:
-  - *Location*: `src/js/README.md` lines 23–30 (`## Invariants`).
+  - *Location*: `src/ts/README.md` lines 23–30 (`## Invariants`).
   - *Current Contract*: Lacks documentation on how rapid concurrent clicks on the same or multiple buttons are throttled.
-  - *Actual Codebase*: In `src/js/saveto.js` lines 250 and 356–362, the script maintains a module-level `pendingVideos` (`Set<string>`) alongside `buttonPendingState` (`WeakMap`) to prevent concurrent duplicate requests for the identical video ID while an asynchronous playlist edit request is in-flight.
+  - *Actual Codebase*: In `src/ts/saveto.ts` lines 250 and 356–362, the script maintains a module-level `pendingVideos` (`Set<string>`) alongside `buttonPendingState` (`WeakMap`) to prevent concurrent duplicate requests for the identical video ID while an asynchronous playlist edit request is in-flight.
   - *Remediation*: Add a "Concurrency & In-Flight Request Guard" invariant.
 
 ---
@@ -88,7 +88,7 @@ No critical architectural regressions or false-positive defects were detected in
 - **Finding 4.1 (Function Enumeration Gap - Low Priority)**:
   - *Location*: `src/popup/README.md` lines 21–24 (`Shortcut & Behavior Engine`).
   - *Current Contract*: Lists `applyShortcut`, `applyUndoSeconds`, and `applySurfaces`, but omits `persistUpdateNotification(enabled)` and toggle binding for `updateNotificationToggle`.
-  - *Actual Codebase*: `persistUpdateNotification(enabled)` is declared at line 261 of `src/popup/popup.js` and controls the `showUpdateNotification` key in `storage.local` and `storage.sync`.
+  - *Actual Codebase*: `persistUpdateNotification(enabled)` is declared at line 261 of `src/popup/popup.ts` and controls the `showUpdateNotification` key in `storage.local` and `storage.sync`.
   - *Remediation*: Add `persistUpdateNotification(enabled)` to the interface list.
 
 ---
@@ -97,7 +97,7 @@ No critical architectural regressions or false-positive defects were detected in
 
 - **Finding 5.1 (Alignment Check)**:
   - *Status*: **No drift detected**.
-  - All contracts, entry points (`initPages`, `setDemoState`, `applyCurrentSettings`), storage read-only invariants, and DOM markers match `src/pages/pages.js`, `welcome.html`, and `update.html`.
+  - All contracts, entry points (`initPages`, `setDemoState`, `applyCurrentSettings`), storage read-only invariants, and DOM markers match `src/pages/pages.ts`, `welcome.html`, and `update.html`.
 
 ---
 
@@ -181,7 +181,7 @@ No critical architectural regressions or false-positive defects were detected in
    - This was evaluated against the "Zero-Background-Fetch" invariant. It is **NOT** a conflict: the invariant applies strictly to the runtime browser extension (`src/`), whereas `update-store-rating.mjs` is an offline developer CLI maintenance script. The distinction has been clearly partitioned in the contracts.
 
 2. **`tabs.create` Permissions Non-Conflict**:
-   - `src/background.js` calls `extAPI.tabs.create(...)`.
+   - `src/background.ts` calls `extAPI.tabs.create(...)`.
    - This was checked against `src/manifest.base.json` lacking the `"tabs"` permission. In Chrome MV3, `chrome.tabs.create` requires **no special permission** when opening internal extension packaged URLs (`pages/welcome.html`, `pages/update.html`). The contract assertion of minimal privilege is 100% correct.
 
 ---
@@ -192,7 +192,7 @@ No critical architectural regressions or false-positive defects were detected in
 | :---: | :--- | :--- | :---: |
 | **1** | `SETUP.md` | Update line 5 version from `v1.6.5` to `v1.6.6`; add `_locales` and `assets` to Subdirectories. | **P0** |
 | **2** | `src/README.md` | Add `_locales/` and `assets/` to Subdirectories section. | **P1** |
-| **3** | `src/js/README.md` | Document `ACTION_ADD_VIDEO` / `ACTION_REMOVE_VIDEO_BY_VIDEO_ID` payloads; add `pendingVideos` concurrency guard. | **P1** |
+| **3** | `src/ts/README.md` | Document `ACTION_ADD_VIDEO` / `ACTION_REMOVE_VIDEO_BY_VIDEO_ID` payloads; add `pendingVideos` concurrency guard. | **P1** |
 | **4** | `src/popup/README.md` | Add `persistUpdateNotification(enabled)` to Interface section. | **P2** |
 | **5** | `scripts/README.md` | Document `start-chrome-debug.*` parameters (`Port`, `TargetUrl`, auto-build); specify `.zip` naming template. | **P2** |
 | **6** | `docs/README.md` | Add `navigation.yml` to Data Schemas; clarify self-hosted Umami analytics in privacy note; specify root context for `test:docs`. | **P2** |

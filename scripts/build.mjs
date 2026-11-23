@@ -33,32 +33,32 @@ const URL_CONFIG = {
 };
 
 const IGNORED_FILES = new Set(["manifest.base.json", "manifest.json", ".DS_Store", "Thumbs.db"]);
-const IGNORED_DIRS = new Set(["shared", ".git"]);
+const IGNORED_DIRS = new Set(["shared", "ts", ".git"]);
 
 const ENTRY_POINTS = [
-  { name: "background", subpath: "background" },
-  { name: "js/saveto", subpath: "js/saveto" },
-  { name: "js/youtube-bridge", subpath: "js/youtube-bridge" },
-  { name: "popup/popup", subpath: "popup/popup" },
-  { name: "pages/pages", subpath: "pages/pages" },
+  { name: "background", sourceSubpath: "background" },
+  { name: "js/saveto", sourceSubpath: "ts/saveto" },
+  { name: "js/youtube-bridge", sourceSubpath: "ts/youtube-bridge" },
+  { name: "popup/popup", sourceSubpath: "popup/popup" },
+  { name: "pages/pages", sourceSubpath: "pages/pages" },
 ];
 
-function resolveEntryPoint(subpath) {
-  const tsPath = path.join(SRC_DIR, `${subpath}.ts`);
+function resolveEntryPoint(sourceSubpath) {
+  const tsPath = path.join(SRC_DIR, `${sourceSubpath}.ts`);
   if (fs.existsSync(tsPath)) {
     return tsPath;
   }
-  const jsPath = path.join(SRC_DIR, `${subpath}.js`);
+  const jsPath = path.join(SRC_DIR, `${sourceSubpath}.js`);
   if (fs.existsSync(jsPath)) {
     return jsPath;
   }
-  throw new Error(`Entry point not found for ${subpath} (.ts or .js)`);
+  throw new Error(`Entry point not found for ${sourceSubpath} (.ts or .js)`);
 }
 
 async function bundleScripts(targetDir) {
   const entryPointsMap = {};
   for (const ep of ENTRY_POINTS) {
-    entryPointsMap[ep.name] = resolveEntryPoint(ep.subpath);
+    entryPointsMap[ep.name] = resolveEntryPoint(ep.sourceSubpath);
   }
 
   await esbuild.build({

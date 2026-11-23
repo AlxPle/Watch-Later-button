@@ -12,7 +12,7 @@ The `src` package contains the complete browser extension implementation for Wat
     - Base Manifest V3 specification declaring `"storage"` permission, in-page content scripts (`js/youtube-bridge.js` in `MAIN` world at `document_start`, `js/saveto.js` in `ISOLATED` world), default popup action (`popup/popup.html`), and icons.
 - Subdirectories:
   - Shared Modules (`./shared`): TypeScript-only modules imported across entry points (`browser.ts`, `storage.ts`, `protocol.ts`). Excluded from the build by the builder (`shared/` in `IGNORED_DIRS`) and erased by esbuild via type-only imports.
-  - [Content Scripts (`./js`)](./js/README.md): In-page YouTube API bridge (`youtube-bridge.ts`) and UI injector (`saveto.ts`).
+  - [Content Scripts (`./ts`)](./ts/README.md): In-page YouTube API bridge (`youtube-bridge.ts`) and UI injector (`saveto.ts`).
   - [Extension Popup (`./popup`)](./popup/README.md): Action popup UI and settings manager (`popup.ts`).
   - [Information Pages (`./pages`)](./pages/README.md): Welcome (`welcome.html`) and update (`update.html`) pages and shared controller (`pages.ts`).
   - Localization (`./_locales`): 26 language translation directories containing `messages.json` bundles for Manifest V3 localization.

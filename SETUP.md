@@ -3,7 +3,7 @@
 This repository contains two main parts:
 
 1. **Watch Later Button Extension (v1.6.6 unified architecture)**
-   - `src/` — unified TypeScript source codebase for both Chrome and Firefox (`background.ts`, `js/`, `popup/`, `pages/`, `shared/`).
+   - `src/` — unified TypeScript source codebase for both Chrome and Firefox (`background.ts`, `ts/`, `popup/`, `pages/`, `shared/`).
    - `dist/` — generated unpacked extensions (`dist/chrome`, `dist/firefox`) and release `.zip` archives.
    - `scripts/` — build and debug tooling (`build.mjs` bundled with esbuild, `start-chrome-debug.ps1`, `start-chrome-debug.sh`).
    - `tests/` — Puppeteer & Jest test suites (locale validations for all 26 languages and YouTube E2E flows).
@@ -16,7 +16,7 @@ This repository contains two main parts:
 
 ### Subdirectories & System Boundaries
 - [Extension Source (`src`)](./src/README.md): Core Manifest V3 browser extension source, background service worker, and subcomponents:
-  - [Content Scripts (`src/js`)](./src/js/README.md): In-page main-world YouTube API bridge (`youtube-bridge.ts`) and isolated-world UI injector (`saveto.ts`).
+  - [Content Scripts (`src/ts`)](./src/ts/README.md): In-page main-world YouTube API bridge (`youtube-bridge.ts`) and isolated-world UI injector (`saveto.ts`).
   - [Extension Popup (`src/popup`)](./src/popup/README.md): Two-view extension action popup and appearance settings manager.
   - [Information Pages (`src/pages`)](./src/pages/README.md): Onboarding (`welcome.html`) and update notes (`update.html`) pages.
   - Shared Modules (`src/shared`): TypeScript-only modules imported across entry points (`browser.ts` cross-browser API bridge, `storage.ts` settings schema, `protocol.ts` cross-realm message contracts). Excluded from the packaged build.
@@ -90,7 +90,7 @@ The build script automatically:
    - `dist/chrome/manifest.json` (with `service_worker: "background.js"`).
    - `dist/firefox/manifest.json` (with `gecko.id`, permissions, and `scripts: ["background.js"]`).
 3. Replaces store placeholders (`{{STORE_URL}}`, `{{REVIEWS_URL}}`, `{{SUPPORT_URL}}`) with platform-specific links.
-4. Bundles each TypeScript entry point (`background.ts`, `js/saveto.ts`, `js/youtube-bridge.ts`, `popup/popup.ts`, `pages/pages.ts`) with `esbuild` (`bundle: true`, `format: "iife"`, `minify: false`, `target: "es2022"`), preserving the original `.js` output filenames.
+4. Bundles each TypeScript entry point (`background.ts`, `ts/saveto.ts`, `ts/youtube-bridge.ts`, `popup/popup.ts`, `pages/pages.ts`) with `esbuild` (`bundle: true`, `format: "iife"`, `minify: false`, `target: "es2022"`), preserving the original `.js` output filenames and `js/` runtime directory for content scripts.
 5. Performs Post-Build Lint: verifies no `chromewebstore.google.com` links leak into the Firefox build and no unresolved `{{...}}` tokens remain.
 6. Packs production-ready zip files (`dist/watch-later-chrome-v*.zip` and `dist/watch-later-firefox-v*.zip`).
 
@@ -344,7 +344,7 @@ Watch-Later-button/
 │   │   ├── app-icons/red/      # Extension icons (16, 32, 48, 120, 128)
 │   │   ├── fonts/              # WOFF2 font subsets (Inter & Manrope)
 │   │   └── styles/style.css    # YouTube injected styles (.saveToWatchLater, .wl-mount-relative)
-│   ├── js/
+│   ├── ts/
 │   │   ├── saveto.ts           # Content script (Watch page, Shorts, dynamic video cards)
 │   │   └── youtube-bridge.ts   # MAIN-world YouTube playlist API bridge
 │   ├── pages/

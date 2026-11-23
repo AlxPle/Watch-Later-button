@@ -1,19 +1,19 @@
-# Content Scripts (`src/js`)
+# Content Scripts (`src/ts`)
 
 ## Overview
-The `src/js` component package encapsulates the client-side content scripts injected into `https://www.youtube.com/*`. It provides the core functionality of the Watch Later Button extension, operating across two isolated browser execution realms without requiring background service worker mediation. Both entry points are authored in TypeScript and bundle their cross-realm message contracts from the shared protocol module (`src/shared/protocol.ts`):
+The `src/ts` component package encapsulates the client-side content scripts injected into `https://www.youtube.com/*`. It provides the core functionality of the Watch Later Button extension, operating across two isolated browser execution realms without requiring background service worker mediation. Both entry points are authored in TypeScript and bundle their cross-realm message contracts from the shared protocol module (`src/shared/protocol.ts`):
 1. **Main Realm Bridge (`youtube-bridge.ts`)**: Runs in YouTube's `MAIN` execution realm at `document_start` to access YouTube's in-page Polymer/Lit framework and invoke native playlist mutations (`/youtubei/v1/browse/edit_playlist`).
 2. **Isolated Content Script (`saveto.ts`)**: Runs in the extension's `ISOLATED` realm to inject and manage buttons across watch pages, YouTube Shorts, and feed/search result cards, coordinate undo timers, record and handle custom keyboard shortcuts, and synchronize settings across browser storage.
 
 ## Interface
-- `src/js/youtube-bridge.ts`:
+- `src/ts/youtube-bridge.ts`:
   - `document.addEventListener("wl-playlist-request", handler)`: Inbound CustomEvent listener receiving `{ requestId, action, videoId }`.
   - `document.dispatchEvent(new CustomEvent("wl-playlist-response", detail))`: Outbound CustomEvent dispatcher returning `{ requestId, ok }`.
   - `ytd-app.dispatchEvent(new CustomEvent("yt-action", detail))`: Dispatches YouTube internal `yt-service-request` commands targeting `playlistEditEndpoint` (`playlistId: "WL"`) with action dictionary schemas:
     - Add Action: `{ action: "ACTION_ADD_VIDEO", addedVideoId: request.videoId }`
     - Remove Action: `{ action: "ACTION_REMOVE_VIDEO_BY_VIDEO_ID", removedVideoId: request.videoId }`
   - Shared types: `CrossRealmRequest`, `CrossRealmResponse`, `AddVideoAction`, `RemoveVideoAction`, `YouTubeActionDetail` imported from `src/shared/protocol.ts`.
-- `src/js/saveto.ts`:
+- `src/ts/saveto.ts`:
   - `sendWatchLaterAction(action, videoId)`: Dispatches `wl-playlist-request` and returns a `Promise<boolean>` with a 13-second safety timeout.
   - `handleWatchLaterToggle(button, explicitVideoId)`: State machine coordinator handling button toggle between `"add"` and `"remove"` actions, pending spinners, and error flashes.
   - `applyStorageConfig(cfg)` / `loadStorageConfig()`: Dual-tier storage reader querying `chrome.storage.local` and `chrome.storage.sync` with Last-Write-Wins (LWW) timestamp reconciliation (`localTime >= syncTime`).

@@ -53,8 +53,8 @@
      - `copyDirectory` copies only static assets (HTML, CSS, icons, `_locales`). Exclude `.js` entry points and `.ts` files.
    - Use `esbuild.build()` for the 5 entry points targeting `dist/chrome/` and `dist/firefox/`:
      - `background` (`src/background.ts` or fallback `src/background.js`) -> `dist/<target>/background.js`
-     - `saveto` (`src/js/saveto.ts` or fallback `src/js/saveto.js`) -> `dist/<target>/js/saveto.js`
-     - `youtube-bridge` (`src/js/youtube-bridge.ts` or fallback `src/js/youtube-bridge.js`) -> `dist/<target>/js/youtube-bridge.js`
+     - `saveto` (`src/ts/saveto.ts` or fallback `src/ts/saveto.js`) -> `dist/<target>/js/saveto.js`
+     - `youtube-bridge` (`src/ts/youtube-bridge.ts` or fallback `src/ts/youtube-bridge.js`) -> `dist/<target>/js/youtube-bridge.js`
      - `popup` (`src/popup/popup.ts` or fallback `src/popup/popup.js`) -> `dist/<target>/popup/popup.js`
      - `pages` (`src/pages/pages.ts` or fallback `src/pages/pages.js`) -> `dist/<target>/pages/pages.js`
    - Configure `esbuild` options:
@@ -174,12 +174,12 @@
 
 ---
 
-## Stage 5: YouTube Main World Bridge (`src/js/youtube-bridge.ts`)
+## Stage 5: YouTube Main World Bridge (`src/ts/youtube-bridge.ts`)
 
 **Objective:** Migrate the Main World page-context bridge script to TypeScript.
 
 ### Tasks
-1. Rename `src/js/youtube-bridge.js` -> `src/js/youtube-bridge.ts`.
+1. Rename `src/ts/youtube-bridge.js` -> `src/ts/youtube-bridge.ts`.
 2. Import action payload types (`AddVideoAction`, `RemoveVideoAction`, `CrossRealmRequest`, `CrossRealmResponse`) from `../shared/protocol.js`.
 3. Declare an interface for the custom YouTube polymer element (`YtdAppElement extends HTMLElement`) and its `dispatchEvent` command structure targeting `playlistEditEndpoint` with `playlistId: "WL"`.
 4. Verify zero `chrome.*` / `browser.*` runtime references exist in `youtube-bridge.ts` (enforce self-contained page realm isolation).
@@ -192,12 +192,12 @@
 
 ---
 
-## Stage 6: Content Script Migration (`src/js/saveto.ts`)
+## Stage 6: Content Script Migration (`src/ts/saveto.ts`)
 
 **Objective:** Migrate the primary content script to TypeScript as a strict 1:1 single-file migration, preserving all concurrency guards, state trackers, and test parity before any future decomposition.
 
 ### Tasks
-1. Rename `src/js/saveto.js` -> `src/js/saveto.ts` (maintain single-file structure to keep blast radius minimal).
+1. Rename `src/ts/saveto.js` -> `src/ts/saveto.ts` (maintain single-file structure to keep blast radius minimal).
 2. Import types from `../shared/storage.js` and `../shared/protocol.js`.
 3. Explicitly type concurrency & state-tracking structures:
    - `const pendingVideos = new Set<string>()` (in-flight request guard per `videoId`).
@@ -225,7 +225,7 @@
 2. **Update EGM Contracts:**
    - `SETUP.md`: Document `src/shared/`, TypeScript toolchain (`tsconfig.json`, `npm run typecheck`), and `esbuild` compilation step.
    - `src/README.md`: Add `shared/` to the Subdirectories table and update source file extensions to `.ts`.
-   - `src/js/README.md`: Reference shared protocol schemas from `src/shared/protocol.ts`.
+   - `src/ts/README.md`: Reference shared protocol schemas from `src/shared/protocol.ts`.
    - `scripts/README.md`: Document `esbuild` bundling step in `scripts/build.mjs` (`format: 'iife'`, `minify: false`).
    - `docs/scripts/README.md`: Document `esbuild` compilation of `src/popup/popup.ts` inside `build-popup-demo.mjs`.
 
