@@ -7,19 +7,21 @@ The `src/ts` component package encapsulates the client-side content scripts inje
 
 ## Interface
 - `src/ts/youtube-bridge.ts`:
-  - `document.addEventListener("wl-playlist-request", handler)`: Inbound CustomEvent listener receiving `{ requestId, action, videoId }`.
-  - `document.dispatchEvent(new CustomEvent("wl-playlist-response", detail))`: Outbound CustomEvent dispatcher returning `{ requestId, ok }`.
-  - `ytd-app.dispatchEvent(new CustomEvent("yt-action", detail))`: Dispatches YouTube internal `yt-service-request` commands targeting `playlistEditEndpoint` (`playlistId: "WL"`) with action dictionary schemas:
+  - `YtdAppElement`: Internal interface extending `HTMLElement` with typed `dispatchEvent(event: CustomEvent<YouTubeActionDetail>)`.
+  - `document.addEventListener("wl-playlist-request", handler)`: Inbound `CustomEvent` listener receiving JSON-serialized `CrossRealmRequest` (`{ requestId, action, videoId }`).
+  - `document.dispatchEvent(new CustomEvent("wl-playlist-response", detail))`: Outbound `CustomEvent` dispatcher returning JSON-serialized `CrossRealmResponse` (`{ requestId, ok }`).
+  - `ytd-app.dispatchEvent(new CustomEvent("yt-action", detail))`: Dispatches YouTube internal `yt-service-request` commands targeting `playlistEditEndpoint` (`playlistId: "WL"`, `apiUrl: "/youtubei/v1/browse/edit_playlist"`) with action schemas:
     - Add Action: `{ action: "ACTION_ADD_VIDEO", addedVideoId: request.videoId }`
     - Remove Action: `{ action: "ACTION_REMOVE_VIDEO_BY_VIDEO_ID", removedVideoId: request.videoId }`
-  - Shared types: `CrossRealmRequest`, `CrossRealmResponse`, `AddVideoAction`, `RemoveVideoAction`, `YouTubeActionDetail` imported from `src/shared/protocol.ts`.
+  - Shared types: `WL_REQUEST_EVENT`, `WL_RESPONSE_EVENT`, `CrossRealmRequest`, `CrossRealmResponse`, `AddVideoAction`, `RemoveVideoAction`, `YouTubeActionDetail` imported from `../shared/protocol`.
 - `src/ts/saveto.ts`:
-  - `sendWatchLaterAction(action, videoId)`: Dispatches `wl-playlist-request` and returns a `Promise<boolean>` with a 13-second safety timeout.
-  - `handleWatchLaterToggle(button, explicitVideoId)`: State machine coordinator handling button toggle between `"add"` and `"remove"` actions, pending spinners, and error flashes.
-  - `applyStorageConfig(cfg)` / `loadStorageConfig()`: Dual-tier storage reader querying `chrome.storage.local` and `chrome.storage.sync` with Last-Write-Wins (LWW) timestamp reconciliation (`localTime >= syncTime`).
-  - `mountWatchButton()`: Injects `#saveToPlaylist.saveToWatchLater` into watch page metadata (`ytd-menu-renderer`, `#top-level-buttons-computed`) or Shorts action bars (`reel-action-bar-view-model`, `#actions`).
-  - `injectIntoAllCards()` / `addWatchLaterToCard(contentImageEl)`: Batch-injects `.saveToWatchLater` buttons into thumbnail cards (`ytd-rich-item-renderer`, `yt-lockup-view-model`, etc.) in batches of 8 with cooperative scheduling (`scheduler.yield`).
-  - `handleGlobalKeyDown(e)`: Global keyboard shortcut handler matching `currentShortcut` while suppressing triggers inside input/editable elements.
+  - Internal interfaces: `SurfaceFlags`, `UndoState`, `PendingOperation`, `PendingRequest`.
+  - `sendWatchLaterAction(action, videoId)`: Dispatches `wl-playlist-request` and returns `Promise<boolean>` with a 13,000ms safety timeout.
+  - `handleWatchLaterToggle(button, explicitVideoId)`: State machine coordinator handling button toggle between `"add"` and `"remove"` actions, pending spinners, undo state (`setButtonUndoState`), and error flashes (`flashButtonErrorState`).
+  - `loadStorageConfig()` / `applyButtonTheme()` / `applyButtonSize(px)` / `applySurfacesConfig()`: Dual-tier storage reader querying `chrome.storage.local` and `chrome.storage.sync` with Last-Write-Wins (LWW) timestamp reconciliation (`localTime >= syncTime`), clamping `--wl-btn-size` to `[28, 64]` px (`--wl-icon-size` to `Math.round(size * 0.6)`).
+  - `mountWatchButton()` / `startWatchObserver()`: Injects `#saveToPlaylist.saveToWatchLater` into watch page metadata (`ytd-menu-renderer`, `#top-level-buttons-computed`) or Shorts action bars (`reel-action-bar-view-model`, `#actions`) and attaches `.wl-action-status` (`role="status"`, `aria-live="polite"`) to `document.body`.
+  - `injectIntoAllCards()` / `addWatchLaterToCard(contentImageEl)` / `startCardObserver()`: Batch-injects `.saveToWatchLater` buttons into thumbnail cards marked with `data-wl-injected="1"` (`CARD_WL_INJECTED`) in batches of 8 with cooperative scheduling (`scheduler.yield` or `setTimeout(0)`).
+  - `handleGlobalKeyDown(e)` / `handleButtonKeyDown(e)`: Global keyboard shortcut handler matching `currentShortcut` (ignoring repeat/composing events and editable elements) and per-button `Enter`/`Space` handler.
   - `document.addEventListener("wl-playlist-response", handler)`: Inbound listener resolving matching requests from `pendingRequests`.
   - `document.addEventListener("yt-navigate-finish", onNavigation)` / `window.addEventListener("popstate", onNavigation)`: YouTube SPA navigation listeners refreshing button mounts and observers.
 

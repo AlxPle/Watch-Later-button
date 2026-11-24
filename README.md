@@ -66,3 +66,32 @@ The extension runs in your browser and sends playlist changes to YouTube through
 This project is licensed under the GNU General Public License v3.0 - see the [LICENSE](LICENSE) file for details.
 
 Crafted with ❤️ in 🇩🇪 for YouTube lovers everywhere.
+
+
+---
+
+## System Overview
+Watch Later Button is a Manifest V3 browser extension for Chrome, Firefox, and Edge backed by an esbuild TypeScript build pipeline and a Jekyll + Tailwind CSS documentation/demo site. The extension uses a zero-background-fetch architecture: `background.ts` handles only install/update lifecycle tabs, while in-page content scripts (`src/ts/saveto.ts` in the `ISOLATED` world and `src/ts/youtube-bridge.ts` in the `MAIN` world) communicate over DOM `CustomEvent`s to dispatch YouTube `yt-action` playlist mutations directly within the user's authenticated session.
+
+## Subdirectories & System Boundaries
+- [Extension Source (`./src`)](./src/README.md) - Manifest V3 extension source: `background.ts`, `manifest.base.json`, [shared contracts (`./src/shared/README.md`)](./src/shared/README.md), [content scripts (`./src/ts/README.md`)](./src/ts/README.md), [popup UI (`./src/popup/README.md`)](./src/popup/README.md), and [info pages (`./src/pages/README.md`)](./src/pages/README.md).
+- [Build & Automation Tooling (`./scripts`)](./scripts/README.md) - esbuild bundler, Chrome/Firefox manifest generator, store-policy linter, ZIP packager (`build.mjs`), local telemetry relay (`devtools-relay.mjs`), and debug Chrome launchers.
+- [Documentation & Demo Site (`./docs`)](./docs/README.md) - Jekyll + Tailwind CSS site and [build/demo scripts (`./docs/scripts/README.md`)](./docs/scripts/README.md) that synchronize extension version/assets and host an in-browser popup demo.
+
+## Global Invariants
+- **Zero Background Message Passing & Remote Fetch**: `src/background.ts` registers no `runtime.onMessage` listeners; all YouTube playlist mutations occur in-page via `src/ts/youtube-bridge.ts` (`yt-action` / `/youtubei/v1/browse/edit_playlist`) within the active YouTube tab.
+- **Strict Cross-Realm Isolation**: `src/ts/saveto.ts` (`ISOLATED`) and `src/ts/youtube-bridge.ts` (`MAIN`) communicate exclusively via validated JSON-serialized `wl-playlist-request` / `wl-playlist-response` DOM `CustomEvent`s (`src/shared/protocol.ts`).
+- **Dual-Tier Last-Write-Wins Storage**: Settings across `src/shared/storage.ts`, `src/popup/popup.ts`, `src/pages/pages.ts`, `src/ts/saveto.ts`, and `src/background.ts` arbitrate `local` and `sync` storage using monotonic `<key>UpdatedAt` timestamps (`localTime >= syncTime`).
+- **Deterministic Store-Compliant Packaging**: `scripts/build.mjs` compiles TypeScript entry points to IIFE `.js` outputs, generates target-specific Chrome (`service_worker`) and Firefox (`scripts` + `browser_specific_settings.gecko`) manifests, and fails the build on unresolved `{{[A-Z_]+}}` tokens or `chromewebstore.google.com` references in Firefox builds.
+- **Offline Site & Demo Isolation**: `docs/` builds deterministically offline (network store-rating scraping is isolated to `rating:update` / `build:seo`), and `docs/scripts/popup-demo-adapter.js` sandboxes popup storage in-memory with `structuredClone` and validates `wl-popup-demo` `postMessage` frames.
+
+## Global Side Effects
+- Builds target extension bundles and release ZIP archives in `dist/` (`scripts/build.mjs`).
+- Injects Watch Later buttons and styles into `https://www.youtube.com/*` and dispatches YouTube `yt-action` POST requests (`src/ts/`).
+- Reads and writes browser `storage.local` and `storage.sync` and opens `pages/welcome.html` / `pages/update.html` tabs on install/update (`src/`).
+- Generates `docs/assets/popup-demo/`, `docs/_data/*.json`, `docs/assets/css/tailwind.css`, and static Jekyll output (`docs/`).
+
+## System Verification
+- Run: `npm run typecheck`
+- Run: `npm run ci`
+- Run: `npm run test:demo`

@@ -1,14 +1,14 @@
 # Extension Popup (`src/popup`)
 
 ## Overview
-The `src/popup` component package implements the browser action popup UI (`popup.html`, `popup.css`, `popup.js`). It provides a two-view sliding interface (Main Menu and Settings View) allowing users to open the Watch Later playlist, navigate to project resources, and configure extension preferences:
+The `src/popup` component package implements the browser action popup UI (`popup.html`, `popup.css`, `popup.ts`, bundled to `popup/popup.js` by `scripts/build.mjs`). It provides a two-view sliding interface (Main Menu and Settings View) allowing users to open the Watch Later playlist, navigate to project resources, and configure extension preferences:
 - Color selection via presets, color picker, or direct HEX/HEX8 entry with automatic hover darkening and luminance contrast calculations.
 - Button size configuration (28px to 64px) with automatic icon proportion scaling (60%).
 - Interactive preview player simulating video saving with circular countdown animations.
 - Custom keyboard shortcut recording with browser hotkey collision protection.
 - Configurable undo duration (Off, 10s default, 15s, or custom 1–60s).
 - Independent surface visibility toggles (watch pages, Shorts, video cards).
-- Dual-tier storage persistence (`chrome.storage.local` immediate writes and `chrome.storage.sync` debounced writes with Last-Write-Wins timestamp arbitration).
+- Dual-tier storage persistence (`extApi.storage.local` immediate writes and `extApi.storage.sync` debounced writes with Last-Write-Wins timestamp arbitration).
 
 ## Interface
 - UI Controllers & Navigation:
@@ -27,14 +27,14 @@ The `src/popup` component package implements the browser action popup UI (`popup
   - `persistSetting(key, value, immediate)`: Stores to `storage.local` with an updated `${key}UpdatedAt` timestamp and queues a debounced (500ms) sync to `storage.sync`.
   - `flushSync()`: Synchronously flushes queued pending payloads to `storage.sync` during debounce expiry, `pagehide`, or `visibilitychange`.
   - `applyStoredSettings()`: Reconciles local and sync data according to highest revision timestamp, preserving fields currently focused or being edited by the user.
-- Exported Top-Level Symbols (accessed by `docs/scripts/popup-demo-adapter.js`):
+- Exported Top-Level Symbols (published on `globalThis` via `runtimeSurface` and accessed by `docs/scripts/popup-demo-adapter.js`):
   - DOM References: `colorPicker`, `colorHex`, `opacitySlider`, `previewBtn`, `updateNotificationToggle`, `customUndoInput`, `customSizeInput`.
-  - State Variables: `currentShortcut`, `currentUndoSeconds`, `currentSurfaces`, `currentSize`, `isRecordingShortcut`.
+  - State Variables: `currentShortcut`, `currentUndoSeconds`, `currentSurfaces`, `currentSize`, `isRecordingShortcut`, `previewTimer`, `storageReady`.
   - Functions: `openSettings()`.
 
 ## Invariants
 - **Keyboard Shortcut Validation**: Shortcuts must include at least one modifier key (`Alt`, `Ctrl`, `Shift`, or `Meta`). Reserved browser hotkeys (`Ctrl/Cmd + W`, `R`, `T`, `N`, `Q`) are explicitly rejected by `isReservedBrowserShortcut`.
-- **Active Input Isolation**: Storage updates from `chrome.storage.onChanged` will not overwrite fields currently being edited or focused by the user (`colorPicker`, `colorHex`, `opacitySlider`, `customUndoInput`, `customSizeInput`, or active shortcut recording).
+- **Active Input Isolation**: Storage updates from `extApi.storage.onChanged` will not overwrite fields currently being edited or focused by the user (`colorPicker`, `colorHex`, `opacitySlider`, `customUndoInput`, `customSizeInput`, or active shortcut recording).
 - **Debounced Cloud Sync**: Changes write immediately to `storage.local`, while `storage.sync` writes are debounced by 500ms to respect Chrome extension storage quota rate limits. Unsaved sync state is flushed on `pagehide` or `visibilitychange`.
 - **Accessibility & Focus Trapping**: Hidden views are marked with `inert` and dynamic `ResizeObserver` tracking ensures slider container height matches visible view bounds.
 
