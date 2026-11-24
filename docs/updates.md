@@ -25,16 +25,16 @@ image: /assets/banner/social_poster.png
       {% when 'Firefox' %}{% assign category_class = 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20' %}
       {% when 'Privacy' %}{% assign category_class = 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20' %}
       {% when 'Announcement' %}{% assign category_class = 'bg-sky-500/10 text-sky-800 dark:text-sky-400 border border-sky-500/20' %}
-      {% else %}{% assign category_class = 'bg-[color:color-mix(in_srgb,var(--wl-link-color)_10%,transparent)] text-link border border-[color:color-mix(in_srgb,var(--wl-link-color)_20%,transparent)]' %}
+      {% else %}{% assign category_class = 'bg-[color:color-mix(in_srgb,var(--wl-accent)_10%,transparent)] text-primary border border-[color:color-mix(in_srgb,var(--wl-accent)_20%,transparent)]' %}
     {% endcase %}
     {% assign card_summary = post.summary | default: post.description | default: 'Read the full update for details.' %}
 
-    <article class="group rounded-xl border border-outline-variant bg-surface-container-lowest p-5 sm:p-6 transition-all hover:border-[color:color-mix(in_srgb,var(--wl-link-color)_40%,transparent)] hover:shadow-sm">
-      <a class="release-card block rounded-lg focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-lowest focus:outline-none"
+    <article class="group rounded-xl border border-outline-variant bg-surface-container-lowest p-5 sm:p-6 transition-all hover:border-[color:color-mix(in_srgb,var(--wl-accent)_40%,transparent)] hover:shadow-sm">
+      <a class="release-card focus-ring block rounded-lg"
          href="{{ post.url | relative_url }}">
         <div class="flex flex-wrap items-center gap-2 mb-2">
           {% if post.url == latest_post.url %}
-            <span class="inline-flex items-center rounded-full bg-red-700 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Latest</span>
+            <span class="inline-flex items-center rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-on-primary">Latest</span>
           {% endif %}
           <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold {{ category_class }}">{{ category_label }}</span>
         </div>
@@ -42,7 +42,7 @@ image: /assets/banner/social_poster.png
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
           <h3 class="text-base sm:text-lg font-bold tracking-tight text-on-surface group-hover:text-primary transition-colors m-0">{{ post.title }}</h3>
           <time class="w-fit self-start sm:self-auto shrink-0 whitespace-nowrap text-xs font-medium text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-md" datetime="{{ post.date | date_to_xmlschema }}">
-            {{ post.date | date: "%B %d, %Y" }}
+            {{ post.date | date: "%Y-%m-%d" }}
           </time>
         </div>
 

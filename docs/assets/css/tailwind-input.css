@@ -50,7 +50,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 8rem;
+  scroll-padding-top: 5rem;
 }
 
 body :is(a, button, input, summary, [tabindex]):focus-visible {
@@ -65,7 +65,13 @@ a:hover {
 :root {
   --wl-background: #ffffff;
   --wl-foreground: #0f0f0f;
-  --wl-primary: #ff0033;
+
+  /* Unified accent palette (single red, eliminates fragmented reds) */
+  --wl-accent: #e6002e;
+  --wl-accent-hover: #cc0029;
+  --wl-accent-subtle: rgba(230, 0, 46, 0.08);
+
+  --wl-primary: var(--wl-accent);
   --wl-on-primary: #ffffff;
   --wl-outline-soft: rgba(0, 0, 0, 0.08);
   color-scheme: light;
@@ -82,11 +88,16 @@ a:hover {
   --wl-surface-container-color: #e9e9ee;
   --wl-surface-high-color: #dedee4;
   --wl-outline-variant-color: rgba(0, 0, 0, 0.08);
-  --wl-link-color: #c20029;
+  --wl-link-color: var(--wl-accent);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+
+  /* Unified accent palette - Dark Mode (vibrant red on OLED black) */
+  --wl-accent: #ff3355;
+  --wl-accent-hover: #ff4d6d;
+  --wl-accent-subtle: rgba(255, 51, 85, 0.15);
 
   /* Tailwind mapped variables - Dark Mode (YouTube OLED Dark) */
   --wl-background-color: #0f0f0f;
@@ -100,7 +111,7 @@ a:hover {
   --wl-surface-container-color: #222222;
   --wl-surface-high-color: #2a2a2a;
   --wl-outline-variant-color: rgba(255, 255, 255, 0.09);
-  --wl-link-color: #ff7085;
+  --wl-link-color: var(--wl-accent);
 }
 
 /* Scoped transitions for theme toggling */
@@ -137,37 +148,35 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@layer components {
+  /* Centralized focus indicator for interactive elements */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Typography scale */
+  .display-lg {
+    @apply font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight;
+  }
+
+  .headline-lg {
+    @apply font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight;
+  }
+
+  .title-lg {
+    @apply font-semibold text-xl sm:text-2xl;
+  }
+
+  .body-lg {
+    @apply text-base sm:text-lg text-on-surface-variant leading-relaxed;
+  }
+}
+
 .headline-sm {
   font-size: 1.125rem;
   line-height: 1.75rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-}
-
-.headline-lg {
-  font-size: 2.75rem;
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-}
-
-@media (min-width: 640px) {
-  .headline-lg {
-    font-size: 3.5rem;
-  }
-}
-
-@media (min-width: 768px) {
-  .headline-lg {
-    font-size: 4rem;
-  }
-}
-
-.title-lg {
-  font-size: 1.25rem;
-  line-height: 1.6rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .label-md {
@@ -237,15 +246,17 @@ body {
 
 /* Primary CTA Button */
 .btn-primary-yt {
-  background-color: #e6002e;
+  background-color: var(--wl-accent);
   color: #ffffff;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-primary-yt:hover {
-  background-color: #cc0029;
+  background-color: var(--wl-accent-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 25px -5px rgba(255, 0, 51, 0.35);
+  box-shadow: 0 10px 25px -5px color-mix(in srgb, var(--wl-accent) 35%, transparent);
 }
 
 .btn-primary-yt:active {
@@ -307,7 +318,7 @@ body {
 
 .yt-scrubber-progress {
   height: 100%;
-  background: #ff0033;
+  background: var(--wl-accent);
   width: 38%;
 }
 
@@ -318,14 +329,14 @@ body {
   transform: translate(-50%, -50%);
   width: 13px;
   height: 13px;
-  background: #ff0033;
+  background: var(--wl-accent);
   border-radius: 50%;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
 }
 
 /* Interactive WL Button in Player Simulation */
 .demo-wl-btn {
-  --demo-color: #ff0033;
+  --demo-color: var(--wl-accent);
   --demo-opacity: 1;
   --demo-undo-angle: 360deg;
   --demo-size: 40px;
@@ -459,7 +470,7 @@ body {
 }
 
 .demo-hint-badge {
-  background-color: #e6002e;
+  background-color: var(--wl-accent);
   animation: demoHintPulse 2s ease-in-out infinite;
 }
 
@@ -478,7 +489,7 @@ details.faq-item {
   border: 1px solid var(--wl-outline-variant-color);
   border-radius: 0.75rem;
   background-color: var(--wl-surface-lowest-color);
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 details.faq-item[open] {

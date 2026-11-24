@@ -67,6 +67,15 @@ async function checkHome(page, viewport, label) {
     return badge.getBoundingClientRect().top >= navigation.getBoundingClientRect().bottom;
   });
   assert.ok(heroBelowNavigation, 'Hero badge obscured by fixed navigation');
+  const sectionOrder = await page.evaluate(() => {
+    const demo = document.querySelector('#demo');
+    const howItWorks = document.querySelector('#how-it-works');
+    return {
+      domOrder: Boolean(demo.compareDocumentPosition(howItWorks) & Node.DOCUMENT_POSITION_FOLLOWING),
+      visualOrder: demo.getBoundingClientRect().top < howItWorks.getBoundingClientRect().top
+    };
+  });
+  assert.ok(sectionOrder.domOrder && sectionOrder.visualOrder, '#demo must precede #how-it-works');
   const browserBadges = await page.$$eval('[id^="store-link-"]', elements => elements.map(element => {
     const rect = element.getBoundingClientRect();
     return { top: rect.top, left: rect.left, right: rect.right };
@@ -161,6 +170,23 @@ async function checkLegal(page, label) {
   await screenshot(page, `${label}-impressum`);
 }
 
+async function checkMobileGeometry(browser) {
+  const context = await browser.createBrowserContext();
+  const page = await context.newPage();
+  await page.setViewport({ width: 360, height: 640 });
+  await navigate(page, '/');
+  const headerHeight = await page.$eval('nav[aria-label="Main Navigation"]', element => element.getBoundingClientRect().height);
+  assert.ok(headerHeight <= 72, `Header height ${headerHeight}px exceeds 72px on 360px viewport`);
+  const themeToggle = await page.$eval('#theme-toggle', element => {
+    const rect = element.getBoundingClientRect();
+    return { width: rect.width, height: rect.height };
+  });
+  assert.ok(themeToggle.width >= 44 && themeToggle.height >= 44, `Theme toggle ${themeToggle.width}x${themeToggle.height} below 44x44`);
+  await screenshot(page, '360-mobile-geometry', 'nav[aria-label="Main Navigation"]');
+  await context.close();
+  console.log(`PASS 360: header ${Math.round(headerHeight)}px, theme toggle ${themeToggle.width}x${themeToggle.height}`);
+}
+
 async function main() {
   const browser = await puppeteer.launch({ headless: true, browser: process.env.TEST_BROWSER || 'chrome', executablePath: process.env.TEST_BROWSER_PATH || undefined });
   try {
@@ -188,6 +214,7 @@ async function main() {
         console.log(`PASS ${label}: layout, keyboard, isolated demo, archive, legal pages`);
       }
     }
+    await checkMobileGeometry(browser);
     const page = await browser.newPage();
     await page.setViewport({ width: 390, height: 844 });
     for (const url of releaseUrls) {

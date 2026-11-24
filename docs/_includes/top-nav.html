@@ -1,10 +1,14 @@
 {%- assign current_url = page.url | default: "" -%}
 <nav class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant/15 shadow-sm" aria-label="Main Navigation">
-    <div class="flex justify-between items-center px-4 sm:px-6 py-3.5 max-w-7xl mx-auto">
-        <div class="text-lg font-bold text-on-surface tracking-tight">
-            <a href="{{ '/' | relative_url }}" class="focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none rounded-md">Watch Later Button</a>
-        </div>
-        <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+    <div class="flex items-center gap-2 sm:gap-4 px-3 sm:px-6 h-14 sm:h-16 max-w-7xl mx-auto">
+        <a href="{{ '/' | relative_url }}" class="focus-ring inline-flex items-center gap-2 shrink-0 rounded-lg">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-on-primary shrink-0" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="text-base sm:text-lg font-bold text-on-surface tracking-tight" translate="no">Watch Later Button</span>
+        </a>
+
+        <div class="flex-1 min-w-0 flex items-center gap-1 md:gap-6 md:justify-end text-sm font-medium overflow-x-auto md:overflow-visible">
             {%- if page.layout == "home" -%}
             {%- for item in site.data.navigation.home_anchors -%}
             {%- if item.url -%}
@@ -12,7 +16,7 @@
             {%- else -%}
             {%- assign href = '#' | append: item.anchor -%}
             {%- endif -%}
-            <a class="text-on-surface-variant hover:text-on-surface transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none rounded-md px-1.5 py-1"
+            <a class="focus-ring inline-flex items-center shrink-0 px-3 min-h-[44px] rounded-lg text-on-surface-variant hover:text-on-surface transition-colors"
                 href="{{ href }}">{{ item.title }}</a>
             {%- endfor -%}
             {%- else -%}
@@ -23,42 +27,17 @@
             {%- elsif item.url != "/" and current_url contains item.url -%}
             {%- assign is_active = true -%}
             {%- endif -%}
-            <a class="{% if is_active %}text-link font-semibold{% else %}text-on-surface-variant hover:text-on-surface{% endif %} transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none rounded-md px-1.5 py-1"
+            <a class="focus-ring inline-flex items-center shrink-0 px-3 min-h-[44px] rounded-lg transition-colors {% if is_active %}text-link font-semibold{% else %}text-on-surface-variant hover:text-on-surface{% endif %}"
                 href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item.title }}</a>
             {%- endfor -%}
             {%- endif -%}
         </div>
-        <div class="flex items-center gap-3">
-            <button type="button"
-                class="theme-toggle inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-high focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus:outline-none transition-colors"
-                data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-                {% include icon.html name="dark_mode" class="text-base" theme="light" %}
-                {% include icon.html name="light_mode" class="text-base" theme="dark" %}
-            </button>
-        </div>
-    </div>
-    <div class="md:hidden px-4 pb-3 flex items-center justify-between mt-0 border-t border-outline-variant/10 pt-2 text-xs font-medium">
-        {%- if page.layout == "home" -%}
-        {%- for item in site.data.navigation.home_anchors -%}
-        {%- if item.url -%}
-        {%- assign href = item.url | relative_url -%}
-        {%- else -%}
-        {%- assign href = '#' | append: item.anchor -%}
-        {%- endif -%}
-        <a class="text-on-surface-variant hover:text-on-surface px-2 py-1 rounded transition-colors focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
-            href="{{ href }}">{{ item.title }}</a>
-        {%- endfor -%}
-        {%- else -%}
-        {%- for item in site.data.navigation.pages -%}
-        {%- assign is_active = false -%}
-        {%- if current_url == item.url -%}
-        {%- assign is_active = true -%}
-        {%- elsif item.url != "/" and current_url contains item.url -%}
-        {%- assign is_active = true -%}
-        {%- endif -%}
-        <a class="{% if is_active %}text-link font-semibold{% else %}text-on-surface-variant{% endif %} px-2 py-1 rounded transition-colors focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"
-            href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item.title }}</a>
-        {%- endfor -%}
-        {%- endif -%}
+
+        <button type="button" id="theme-toggle"
+            class="theme-toggle focus-ring inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-full border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-high transition-colors"
+            data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+            {% include icon.html name="dark_mode" class="text-base" theme="light" %}
+            {% include icon.html name="light_mode" class="text-base" theme="dark" %}
+        </button>
     </div>
 </nav>

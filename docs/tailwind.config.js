@@ -23,7 +23,7 @@ module.exports = {
         "surface-container": "var(--wl-surface-container-color)",
         "surface-container-high": "var(--wl-surface-high-color)",
         "outline-variant": "var(--wl-outline-variant-color)",
-        "primary": "var(--wl-primary, oklch(0.58 0.22 27))",
+        "primary": "var(--wl-accent)",
         "link": "var(--wl-link-color)"
       },
       fontFamily: {
