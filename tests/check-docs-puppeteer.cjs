@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const puppeteer = require('puppeteer');
+const { launchTestBrowser } = require('./helpers/browser.cjs');
 const { checkPopupDemo } = require('./check-popup-demo.cjs');
 
 const baseUrl = process.env.DOCS_URL || 'http://127.0.0.1:4000/';
@@ -18,7 +18,7 @@ const viewports = [
 ];
 
 async function navigate(page, route) {
-  const response = await page.goto(new URL(route, baseUrl).href, { waitUntil: 'networkidle2' });
+  const response = await page.goto(new URL(route, baseUrl).href, { waitUntil: 'networkidle' });
   assert.equal(response.status(), 200, route);
   await page.evaluate(() => document.fonts.ready);
   const dimensions = await page.evaluate(() => ({
@@ -39,7 +39,7 @@ async function screenshot(page, name, selector) {
 async function checkFocus(page, selector) {
   await page.keyboard.press('Tab');
   await page.focus(selector);
-  await page.waitForFunction(selector => parseFloat(getComputedStyle(document.querySelector(selector)).outlineWidth) >= 2, {}, selector);
+  await page.waitForFunction(selector => parseFloat(getComputedStyle(document.querySelector(selector)).outlineWidth) >= 2, selector);
   const focused = await page.$eval(selector, element => {
     const style = getComputedStyle(element);
     return {
@@ -104,7 +104,7 @@ async function checkHome(page, viewport, label) {
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.click('[data-theme-toggle]');
   assert.notEqual(await page.evaluate(() => document.documentElement.dataset.theme), theme);
-  await page.reload({ waitUntil: 'networkidle2' });
+  await page.reload({ waitUntil: 'networkidle' });
   assert.notEqual(await page.evaluate(() => document.documentElement.dataset.theme), theme);
 }
 
@@ -137,12 +137,10 @@ async function checkUpdates(page, viewport, label) {
   }
   await screenshot(page, `${label}-updates`);
   await checkFocus(page, '.release-card');
-  await Promise.all([
-    page.waitForNavigation({ waitUntil: 'networkidle2' }),
-    page.click('.release-card')
-  ]);
+  await page.click('.release-card');
+  await page.waitForLoadState('networkidle');
   assert.ok(await page.$('.h-entry'), 'Release card navigation');
-  await page.goBack({ waitUntil: 'networkidle2' });
+  await page.goBack({ waitUntil: 'networkidle' });
   return cards.map(card => card.href);
 }
 
@@ -171,9 +169,9 @@ async function checkLegal(page, label) {
 }
 
 async function checkMobileGeometry(browser) {
-  const context = await browser.createBrowserContext();
+  const context = await browser.newContext();
   const page = await context.newPage();
-  await page.setViewport({ width: 360, height: 640 });
+  await page.setViewportSize({ width: 360, height: 640 });
   await navigate(page, '/');
   const headerHeight = await page.$eval('nav[aria-label="Main Navigation"]', element => element.getBoundingClientRect().height);
   assert.ok(headerHeight <= 72, `Header height ${headerHeight}px exceeds 72px on 360px viewport`);
@@ -188,20 +186,20 @@ async function checkMobileGeometry(browser) {
 }
 
 async function main() {
-  const browser = await puppeteer.launch({ headless: true, browser: process.env.TEST_BROWSER || 'chrome', executablePath: process.env.TEST_BROWSER_PATH || undefined });
+  const browser = await launchTestBrowser();
   try {
     let releaseUrls;
     for (const viewport of viewports) {
       for (const theme of ['light', 'dark']) {
-        const context = await browser.createBrowserContext();
+        const context = await browser.newContext();
         const page = await context.newPage();
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         page.on('response', response => {
           if (response.url().startsWith(baseUrl) && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
         });
-        await page.setViewport(viewport);
-        await page.evaluateOnNewDocument(theme => {
+        await page.setViewportSize(viewport);
+        await page.addInitScript(theme => {
           if (!localStorage.getItem('wl-docs-theme')) localStorage.setItem('wl-docs-theme', theme);
         }, theme);
         const label = `${viewport.width}-${theme}`;
@@ -216,7 +214,7 @@ async function main() {
     }
     await checkMobileGeometry(browser);
     const page = await browser.newPage();
-    await page.setViewport({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 390, height: 844 });
     for (const url of releaseUrls) {
       await navigate(page, url);
       assert.ok(await page.$('.h-entry .p-name'), `${url}: post layout missing`);

@@ -42,7 +42,6 @@ exclude:
   - package.json
   - package-lock.json
   - scripts
-  - tailwind.config.js
   - assets/css/tailwind-input.css
   - _config_dev.yml
   - "**/*.tmp.*"

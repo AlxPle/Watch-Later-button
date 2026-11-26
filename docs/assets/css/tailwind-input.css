@@ -1,6 +1,32 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@source "../../_layouts/**/*.html";
+@source "../../_includes/**/*.html";
+@source "../../_posts/**/*.md";
+@source "../../*.md";
+@source "../../*.html";
+@source inline("rotate-180");
+
+@theme {
+  --color-background: var(--wl-background-color);
+  --color-on-background: var(--wl-foreground-color);
+  --color-surface: var(--wl-surface-color);
+  --color-on-surface: var(--wl-on-surface-color);
+  --color-on-surface-variant: var(--wl-on-surface-variant-color);
+  --color-on-primary: var(--wl-on-primary-color);
+  --color-surface-container-lowest: var(--wl-surface-lowest-color);
+  --color-surface-container-low: var(--wl-surface-low-color);
+  --color-surface-container: var(--wl-surface-container-color);
+  --color-surface-container-high: var(--wl-surface-high-color);
+  --color-outline-variant: var(--wl-outline-variant-color);
+  --color-primary: var(--wl-accent);
+  --color-link: var(--wl-link-color);
+
+  --font-headline: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-label: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
 
 /* Self-hosted Inter font — no Google Fonts, GDPR-safe */
 @font-face {

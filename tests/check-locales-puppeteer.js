@@ -1,10 +1,8 @@
-const puppeteer = require('puppeteer');
 const path = require('path');
 const fs = require('fs');
-const os = require('os');
+const { launchTestBrowser } = require('./helpers/browser.cjs');
 
 const extensionPath = process.env.EXTENSION_PATH || process.argv[2] || path.resolve(__dirname, '..', 'dist', 'chrome');
-const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-locales-'));
 
 (async () => {
     console.log(`\x1b[36m[TEST:LOCALES]\x1b[0m Checking locales on extension: ${extensionPath}`);
@@ -13,48 +11,6 @@ const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-locales-'));
         console.error(`\x1b[31m[ERROR]\x1b[0m Extension path does not exist: ${extensionPath}`);
         console.error('Make sure to run `npm run build` before running tests.');
         process.exit(1);
-    }
-
-    const launchOptions = {
-        headless: true,
-        args: [
-            `--disable-extensions-except=${extensionPath}`,
-            `--load-extension=${extensionPath}`,
-            '--no-sandbox',
-            '--disable-setuid-sandbox'
-        ],
-        userDataDir
-    };
-
-    function findChromeExecutable() {
-        if (process.env.CHROME_BIN && fs.existsSync(process.env.CHROME_BIN)) {
-            return process.env.CHROME_BIN;
-        }
-        try {
-            const pptrPath = puppeteer.executablePath();
-            if (fs.existsSync(pptrPath)) return pptrPath;
-        } catch {}
-
-        const candidates = [
-            'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-            'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-            path.join(os.homedir(), 'AppData', 'Local', 'Google', 'Chrome', 'Application', 'chrome.exe'),
-            '/usr/bin/google-chrome-stable',
-            '/usr/bin/google-chrome',
-            '/usr/bin/chromium-browser',
-            '/usr/bin/chromium',
-            '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-        ];
-        for (const c of candidates) {
-            if (fs.existsSync(c)) return c;
-        }
-        return undefined;
-    }
-
-    const chromePath = findChromeExecutable();
-    if (chromePath) {
-        launchOptions.executablePath = chromePath;
-        console.log(`Using Chrome binary: ${chromePath}`);
     }
 
     let failedLocales = 0;
@@ -72,7 +28,7 @@ const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-locales-'));
             process.exit(1);
         }
 
-        browser = await puppeteer.launch(launchOptions);
+        browser = await launchTestBrowser('chrome');
 
     console.log(`Found ${locales.length} locales to check.`);
 
@@ -136,7 +92,7 @@ const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-locales-'));
         const page = await browser.newPage();
         page.on('pageerror', err => console.error(`  [CONSOLE ERROR] ${locale}:`, err.message));
         page.on('console', msg => console.log(`  [CONSOLE LOG] ${locale}:`, msg.text()));
-        await page.setViewport({ width: 350, height: 600 });
+        await page.setViewportSize({ width: 350, height: 600 });
 
         let localeErrors = 0;
 
@@ -264,9 +220,6 @@ const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-locales-'));
         if (browser) {
             await browser.close().catch(() => {});
         }
-        try {
-            fs.rmSync(userDataDir, { recursive: true, force: true });
-        } catch {}
     }
 
     console.log('\n----------------------------------------');

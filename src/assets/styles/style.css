@@ -77,6 +77,19 @@
     margin-top: 2px;
 }
 
+.ytLockupMetadataViewModelMenuButton:has(> .saveToWatchLater),
+.yt-lockup-metadata-view-model__menu-button:has(> .saveToWatchLater) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+}
+
+.ytLockupMetadataViewModelMenuButton > .saveToWatchLater.results,
+.yt-lockup-metadata-view-model__menu-button > .saveToWatchLater.results {
+    margin-top: 0;
+}
+
 .saveToWatchLater.shortsPage {
     margin: 0 0 10px 0;
 }

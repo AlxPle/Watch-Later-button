@@ -7,8 +7,8 @@ The `docs` subsystem contains the source code, layouts, stylesheets, and automat
 - **Child Contract**: [Documentation & Interactive Demo Scripts (`docs/scripts`)](./scripts/README.md) — Asset generators, Chrome extension API mock harnesses (`popup-demo-adapter.js`), and interactive demo controllers (`popup-demo-host.js`).
 - **Build & Site Configuration**:
   - `package.json` (`watch-later-docs`): Defines asset and site build scripts (`build:assets`, `build:demo`, `build:icons`, `build:tailwind`, `build`, `build:seo`, `serve:dev`, `rating:update`, `rating:check`).
-  - `tailwind.config.js`: Configures Tailwind CSS `content` globs (`./_layouts/**/*.html`, `./_includes/**/*.html`, `./_posts/**/*.md`, `./*.md`, `./*.html`), `darkMode` (`["class", '[data-theme="dark"]']`), `safelist` (`["rotate-180"]`), and CSS custom property theme tokens (`--wl-*`).
-  - `_config.yml`: Configures Jekyll site metadata (`url: "https://watchlater.alxple.com"`, `lang: en`, `google_tag_manager_id`), plugins (`jekyll-seo-tag`, `jekyll-sitemap`, `jekyll-feed`), post permalink (`/updates/:year/:month/:day/:title/`), and build `exclude` patterns (including `scripts`, `tailwind.config.js`, `package.json`, `README.md`).
+  - `assets/css/tailwind-input.css`: Configures Tailwind CSS v4 via CSS-first directives (`@import "tailwindcss"`, `@custom-variant dark`, `@source` globs and `rotate-180` safelist, and `@theme` tokens mapped to `--wl-*` CSS custom properties).
+  - `_config.yml`: Configures Jekyll site metadata (`url: "https://watchlater.alxple.com"`, `lang: en`, `google_tag_manager_id`), plugins (`jekyll-seo-tag`, `jekyll-sitemap`, `jekyll-feed`), post permalink (`/updates/:year/:month/:day/:title/`), and build `exclude` patterns (including `scripts`, `package.json`, `README.md`).
   - `_config_dev.yml`: Overrides `url` to `"http://0.0.0.0:4000"` for local `serve:dev`.
 
 ## System Architecture & Data Flow
@@ -24,8 +24,8 @@ The `docs` subsystem contains the source code, layouts, stylesheets, and automat
 
 ## Invariants
 - **Source Alignment**: Extension version number (`docs/_data/extension.json`) and popup demo assets (`docs/assets/popup-demo/`) synchronize directly from `src/` via `npm run build:assets` prior to Jekyll site build.
-- **Dark Mode & Safelist Contract**: `tailwind.config.js` pairs class-based dark mode with `[data-theme="dark"]` and safelists `rotate-180` for inline script toggles.
-- **Jekyll Build Exclusions**: `_config.yml` excludes build tooling and source configs (`scripts`, `tailwind.config.js`, `package.json`, `assets/css/tailwind-input.css`, `_config_dev.yml`, `README.md`) from the published static site.
+- **Dark Mode & Safelist Contract**: `assets/css/tailwind-input.css` pairs class-based dark mode with `[data-theme="dark"]` via `@custom-variant dark` and safelists `rotate-180` via `@source inline("rotate-180")` for inline script toggles.
+- **Jekyll Build Exclusions**: `_config.yml` excludes build tooling and source configs (`scripts`, `package.json`, `assets/css/tailwind-input.css`, `_config_dev.yml`, `README.md`) from the published static site.
 - **Deterministic Offline Builds**: `npm run build` and `npm run build:assets` execute without network access; store rating network updates are isolated to `rating:update` / `build:seo`.
 
 ## Side Effects

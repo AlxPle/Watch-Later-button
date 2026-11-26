@@ -1,7 +1,7 @@
-const puppeteer = require('puppeteer');
 const path = require('node:path');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const { launchExtensionContext, getExtensionServiceWorker } = require('./helpers/browser.cjs');
 
 const extensionPath = process.env.EXTENSION_PATH || path.resolve(__dirname, '../dist/chrome');
 const videoId = 'PRgS7hBgR1k';
@@ -20,27 +20,29 @@ const fixture = `<!doctype html><html><body>
 jest.setTimeout(30000);
 
 describe('Watch Later interactions with isolated YouTube responses', () => {
-  let browser;
+  let context;
+  let closeExtension;
   let page;
   let errors;
   let popupUrl;
 
   beforeAll(async () => {
-    browser = await puppeteer.launch({ headless: true, pipe: true, enableExtensions: [extensionPath] });
-    const welcome = await browser.waitForTarget(target => target.url().endsWith('/pages/welcome.html'));
-    popupUrl = new URL('/popup/popup.html', welcome.url()).href;
-    await (await welcome.page()).close();
+    const launched = await launchExtensionContext(extensionPath, { prefix: 'wl-content-' });
+    context = launched.context;
+    closeExtension = launched.close;
+    const worker = await getExtensionServiceWorker(context);
+    popupUrl = new URL('/popup/popup.html', worker.url()).href;
   });
 
   async function openPopup() {
-    const popup = await browser.newPage();
+    const popup = await context.newPage();
     popup.on('pageerror', error => errors.push(error.message));
-    await popup.setViewport({ width: 350, height: 600 });
+    await popup.setViewportSize({ width: 350, height: 600 });
     await popup.goto(popupUrl);
     return popup;
   }
 
-  afterAll(async () => { await browser?.close(); });
+  afterAll(async () => { await closeExtension?.(); });
 
   beforeEach(async () => {
     errors = [];
@@ -53,17 +55,15 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
     } finally {
       await popup.close();
     }
-    page = await browser.newPage();
+    page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
-    await page.setRequestInterception(true);
-    page.on('request', request => {
-      if (request.isNavigationRequest()) {
-        void request.respond({ status: 200, contentType: 'text/html', body: fixture });
-      } else {
-        void request.abort();
+    await page.route('**/*', route => {
+      if (route.request().isNavigationRequest()) {
+        return route.fulfill({ status: 200, contentType: 'text/html', body: fixture });
       }
+      return route.abort();
     });
-    await page.evaluateOnNewDocument(() => {
+    await page.addInitScript(() => {
       window.actions = [];
       window.responseMode = 'success';
       document.addEventListener('yt-action', event => {
@@ -91,7 +91,7 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
   });
 
   async function waitForState(className) {
-    await page.waitForFunction(name => document.querySelector('#saveToPlaylist').classList.contains(name), {}, className);
+    await page.waitForFunction(name => document.querySelector('#saveToPlaylist').classList.contains(name), className);
   }
 
   test('waits for confirmation and prevents concurrent clicks across buttons', async () => {
@@ -275,7 +275,7 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
         await chrome.storage.sync.set(sync);
       }, { localTime, syncTime });
       await popup.reload();
-      await popup.waitForFunction(seconds => document.querySelector('#undo-active-badge').textContent === `${seconds}s`, {}, expectedSeconds);
+      await popup.waitForFunction(seconds => document.querySelector('#undo-active-badge').textContent === `${seconds}s`, expectedSeconds);
       await page.bringToFront();
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#saveToPlaylist');
@@ -470,7 +470,7 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
 
   test('selects the latest theme on extension pages and ignores stale changes', async () => {
     const popup = await openPopup();
-    const welcome = await browser.newPage();
+    const welcome = await context.newPage();
     welcome.on('pageerror', error => errors.push(error.message));
     try {
       await popup.evaluate(async () => {
@@ -567,15 +567,20 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
 
       // 1. Verify local+sync persistence for a preset size
       await popup.click('.size-pill[data-size="48"]');
-      await popup.waitForFunction(async () => {
-        const local = await chrome.storage.local.get('buttonSize');
-        const sync = await chrome.storage.sync.get('buttonSize');
-        return local.buttonSize === 48 && sync.buttonSize === 48;
+      // Poll + read in one evaluate to avoid a Playwright CDP round-trip between
+      // "sync storage resolved" and reading it (debounced write, fire-and-forget Promise).
+      const stored48 = await popup.evaluate(async () => {
+        const deadline = Date.now() + 3000;
+        while (Date.now() < deadline) {
+          const sync = await chrome.storage.sync.get('buttonSize');
+          if (sync.buttonSize === 48) break;
+          await new Promise(r => setTimeout(r, 50));
+        }
+        return {
+          local: await chrome.storage.local.get(['buttonSize', 'buttonSizeUpdatedAt']),
+          sync: await chrome.storage.sync.get(['buttonSize', 'buttonSizeUpdatedAt'])
+        };
       });
-      const stored48 = await popup.evaluate(async () => ({
-        local: await chrome.storage.local.get(['buttonSize', 'buttonSizeUpdatedAt']),
-        sync: await chrome.storage.sync.get(['buttonSize', 'buttonSizeUpdatedAt'])
-      }));
       expect(stored48.local.buttonSize).toBe(48);
       expect(stored48.sync.buttonSize).toBe(48);
       expect(stored48.local.buttonSizeUpdatedAt).toBeGreaterThan(0);
@@ -597,10 +602,13 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
         input.dispatchEvent(new Event('change', { bubbles: true }));
         input.blur();
       });
-      await popup.waitForFunction(async () => {
-        const local = await chrome.storage.local.get('buttonSize');
-        const sync = await chrome.storage.sync.get('buttonSize');
-        return local.buttonSize === 52 && sync.buttonSize === 52;
+      await popup.evaluate(async () => {
+        const deadline = Date.now() + 3000;
+        while (Date.now() < deadline) {
+          const sync = await chrome.storage.sync.get('buttonSize');
+          if (sync.buttonSize === 52) break;
+          await new Promise(r => setTimeout(r, 50));
+        }
       });
       await page.bringToFront();
       await page.waitForFunction(() => document.documentElement.style.getPropertyValue('--wl-btn-size') === '52px');
@@ -637,10 +645,13 @@ describe('Watch Later interactions with isolated YouTube responses', () => {
       await popup.bringToFront();
       await popup.$eval('#reset-color-btn', button => button.scrollIntoView());
       await popup.click('#reset-color-btn');
-      await popup.waitForFunction(async () => {
-        const local = await chrome.storage.local.get('buttonSize');
-        const sync = await chrome.storage.sync.get('buttonSize');
-        return local.buttonSize === 40 && sync.buttonSize === 40;
+      await popup.evaluate(async () => {
+        const deadline = Date.now() + 3000;
+        while (Date.now() < deadline) {
+          const sync = await chrome.storage.sync.get('buttonSize');
+          if (sync.buttonSize === 40) break;
+          await new Promise(r => setTimeout(r, 50));
+        }
       });
       expect(await popup.$eval('#size-val', el => el.textContent)).toBe('40px');
       expect(await popup.$eval('.size-pill[data-size="40"]', el => el.classList.contains('active'))).toBe(true);

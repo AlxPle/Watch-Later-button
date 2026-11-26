@@ -10,7 +10,7 @@ import type { CrossRealmAction, CrossRealmRequest, CrossRealmResponse } from "..
 
 const CARD_WL_INJECTED = "data-wl-injected";
 const CARD_RENDERER_SELECTOR = "ytd-rich-item-renderer, ytd-compact-video-renderer, ytd-video-renderer, yt-lockup-view-model, ytd-reel-item-renderer";
-const CARD_IMAGE_NOT_INJECTED_SELECTOR = ":is(.yt-lockup-view-model__content-image, yt-thumbnail-view-model, ytd-thumbnail):not([data-wl-injected])";
+const CARD_IMAGE_NOT_INJECTED_SELECTOR = ":is(.yt-lockup-view-model__content-image, .ytLockupViewModelContentImage, yt-thumbnail-view-model, ytd-thumbnail):not([data-wl-injected])";
 const CARD_LINK_SELECTOR = 'a[href*="/watch?v="], a[href*="/shorts/"]';
 const SHORTS_SHELF_SELECTOR = "ytd-rich-shelf-renderer[is-shorts], ytd-reel-shelf-renderer";
 const AD_SELECTORS = "ytd-ad-slot-renderer, ytd-promoted-video-renderer, ytd-display-ad-renderer, ytd-badge-supported-renderer.badge-style-type-ad";
@@ -529,7 +529,9 @@ function getStableCardMount(contentImageEl: Element) {
 
   const isResults = location.pathname === "/results";
   if (isResults) {
-    const resultsMenu = renderer.querySelector("ytd-menu-renderer, .yt-lockup-metadata-view-model__menu-button");
+    const resultsMenu = renderer.querySelector(
+      "ytd-menu-renderer, .yt-lockup-metadata-view-model__menu-button, .ytLockupMetadataViewModelMenuButton"
+    );
     return { renderer, mount: resultsMenu, isResults: true, isShorts: false };
   }
 

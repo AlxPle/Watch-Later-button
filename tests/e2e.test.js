@@ -1,37 +1,9 @@
-const puppeteer = require('puppeteer');
 const path = require('path');
-const fs = require('fs');
-const os = require('os');
 const { pathToFileURL } = require('node:url');
+const { launchExtensionContext, getExtensionServiceWorker } = require('./helpers/browser.cjs');
 
 // Path to the directory with your built Chrome extension
 const extensionPath = process.env.EXTENSION_PATH || path.join(__dirname, '..', 'dist', 'chrome');
-let userDataDir;
-
-function findChromeExecutable() {
-  if (process.env.CHROME_BIN && fs.existsSync(process.env.CHROME_BIN)) {
-    return process.env.CHROME_BIN;
-  }
-  try {
-    const pptrPath = puppeteer.executablePath();
-    if (fs.existsSync(pptrPath)) return pptrPath;
-  } catch {}
-
-  const candidates = [
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    path.join(os.homedir(), 'AppData', 'Local', 'Google', 'Chrome', 'Application', 'chrome.exe'),
-    '/usr/bin/google-chrome-stable',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium-browser',
-    '/usr/bin/chromium',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-  ];
-  for (const c of candidates) {
-    if (fs.existsSync(c)) return c;
-  }
-  return undefined;
-}
 
 // YouTube video URL for testing
 const YOUTUBE_VIDEO_URL = 'https://www.youtube.com/watch?v=PRgS7hBgR1k';
@@ -91,7 +63,7 @@ async function gotoWithConsent(page, url) {
           }
           return false;
         }),
-        page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }).catch(() => {})
+        page.waitForURL(u => !u.href.includes('consent.youtube.com'), { waitUntil: 'domcontentloaded', timeout: 15000 }).catch(() => {})
       ]);
     } catch (e) {
       console.warn('Error during cookie consent bypass:', e);
@@ -104,22 +76,16 @@ describe('Chrome action popup', () => {
   jest.setTimeout(30000);
 
   test('keeps its width when Chrome sizes the popup and switches views', async () => {
-    const browser = await puppeteer.launch({
-      headless: true,
-      pipe: true,
-      enableExtensions: [extensionPath],
-      defaultViewport: null,
-      executablePath: findChromeExecutable()
-    });
+    const { context, close } = await launchExtensionContext(extensionPath, { prefix: 'wl-popup-' });
     try {
-      const target = await browser.waitForTarget(t => t.type() === 'service_worker' && t.url().startsWith('chrome-extension://'));
-      const worker = await target.worker();
+      const worker = await getExtensionServiceWorker(context);
       for (let opening = 0; opening < 2; opening++) {
-        await worker.evaluate(() => chrome.action.openPopup());
-        const popupTarget = await browser.waitForTarget(t => t.url().endsWith('/popup/popup.html'));
-        const popup = await popupTarget.asPage();
+        const [popup] = await Promise.all([
+          context.waitForEvent('page'),
+          worker.evaluate(() => chrome.action.openPopup())
+        ]);
         await popup.waitForSelector('#ext-version');
-        await popup.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: opening === 0 ? 'light' : 'dark' }]);
+        await popup.emulateMedia({ colorScheme: opening === 0 ? 'light' : 'dark' });
         expect(await popup.evaluate(() => innerWidth)).toBe(350);
         expect(await popup.$eval('body', el => el.getBoundingClientRect().width)).toBe(350);
         await popup.click('#open-settings-row-btn');
@@ -148,30 +114,32 @@ describe('Chrome action popup', () => {
         await popup.close();
       }
     } finally {
-      await browser.close();
+      await close();
     }
   });
 });
 
 describe('Welcome and update pages', () => {
   jest.setTimeout(30000);
-  let browser;
+  let context;
+  let closeExtension;
   let page;
   let extensionOrigin;
   let errors;
 
   beforeAll(async () => {
-    browser = await puppeteer.launch({ headless: true, pipe: true, enableExtensions: [extensionPath] });
-    const target = await browser.waitForTarget(t => t.url().endsWith('/pages/welcome.html'));
-    extensionOrigin = target.url().replace(/\/pages\/welcome\.html$/, '');
-    await (await target.page()).close();
+    const launched = await launchExtensionContext(extensionPath, { prefix: 'wl-pages-' });
+    context = launched.context;
+    closeExtension = launched.close;
+    const worker = await getExtensionServiceWorker(context);
+    extensionOrigin = new URL(worker.url()).origin;
   });
 
-  afterAll(async () => { await browser?.close(); });
+  afterAll(async () => { await closeExtension?.(); });
 
   beforeEach(async () => {
     errors = [];
-    page = await browser.newPage();
+    page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`${extensionOrigin}/pages/welcome.html`);
     await page.evaluate(async () => {
@@ -251,22 +219,20 @@ describe('Welcome and update pages', () => {
     expect(await page.title()).toBe(expected.title);
     expect(await page.$eval('[data-i18n="updateVersionMessage"]', el => el.textContent)).toBe(expected.message);
     expect(await page.$eval('html', el => el.lang)).toBe(expected.lang);
-    await page.setRequestInterception(true);
-    page.on('request', request => {
-      if (request.isNavigationRequest() && request.url().startsWith('https://www.youtube.com')) {
-        void request.respond({ status: 200, contentType: 'text/html', body: '<!doctype html><title>YouTube fixture</title>' });
-      } else {
-        void request.continue();
+    await page.route('https://www.youtube.com/**', route => {
+      if (route.request().isNavigationRequest()) {
+        return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>YouTube fixture</title>' });
       }
+      return route.continue();
     });
     for (const name of ['welcome', 'update']) {
       for (const selector of ['.btn-primary', '.btn-secondary']) {
         await page.goto(`${extensionOrigin}/pages/${name}.html`);
         expect(await page.$eval(selector, el => el.target)).toBe('');
-        const pageCount = (await browser.pages()).length;
-        await Promise.all([page.waitForNavigation(), page.click(selector)]);
+        const pageCount = context.pages().length;
+        await Promise.all([page.waitForURL('https://www.youtube.com/**'), page.click(selector)]);
         expect(new URL(page.url()).hostname).toBe('www.youtube.com');
-        expect((await browser.pages()).length).toBe(pageCount);
+        expect(context.pages().length).toBe(pageCount);
       }
     }
   });
@@ -283,50 +249,29 @@ describe('Welcome and update pages', () => {
       } else {
         expect(await page.$eval('[data-i18n="updateVersionMessage"]', el => el.hidden)).toBe(true);
       }
-      await page.setViewport({ width: 350, height: 700 });
+      await page.setViewportSize({ width: 350, height: 700 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(350);
     }
   });
 });
 
 describe('Watch Later Button E2E Test', () => {
-  let browser;
+  let context;
+  let closeExtension;
   let page;
 
   // Includes extension startup and SPA navigation delays.
   jest.setTimeout(90000);
 
   beforeAll(async () => {
-    userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-e2e-'));
-    const launchOptions = {
-      headless: true,
-      args: [
-        `--disable-extensions-except=${extensionPath}`,
-        `--load-extension=${extensionPath}`,
-        '--no-sandbox',
-        '--disable-setuid-sandbox'
-      ],
-      userDataDir
-    };
-
-    const chromePath = findChromeExecutable();
-    if (chromePath) {
-      launchOptions.executablePath = chromePath;
-    }
-
-    browser = await puppeteer.launch(launchOptions);
-    page = await browser.newPage();
+    const launched = await launchExtensionContext(extensionPath, { prefix: 'wl-e2e-' });
+    context = launched.context;
+    closeExtension = launched.close;
+    page = await context.newPage();
   });
 
   afterAll(async () => {
-    if (browser) {
-      await browser.close().catch(() => {});
-    }
-    if (userDataDir) {
-      try {
-        fs.rmSync(userDataDir, { recursive: true, force: true });
-      } catch {}
-    }
+    await closeExtension?.();
   });
 
   test('should inject the "Watch Later" button on a YouTube video page', async () => {
@@ -378,8 +323,8 @@ describe('Watch Later Button E2E Test', () => {
     } else {
       await page.waitForFunction(
         (expectedVideoId) => new URL(window.location.href).searchParams.get('v') === expectedVideoId,
-        { timeout: 45000 },
         clickedVideoId,
+        { timeout: 45000 }
       );
     }
 
@@ -393,7 +338,8 @@ describe('Watch Later Button E2E Test', () => {
     const hasWatchLinkOnHome = await page
       .waitForFunction(
         () => document.querySelectorAll('a[href*="/watch?v="]').length > 0,
-        { timeout: 15000 },
+        undefined,
+        { timeout: 15000 }
       )
       .then(() => true)
       .catch(() => false);
@@ -408,8 +354,8 @@ describe('Watch Later Button E2E Test', () => {
 
     await page.waitForFunction(
       (expectedVideoId) => new URL(window.location.href).searchParams.get('v') === expectedVideoId,
-      { timeout: 45000 },
       clickedVideoId,
+      { timeout: 45000 }
     );
 
     const buttonAfterNavigation = await page.waitForSelector(WATCH_LATER_BUTTON_SELECTOR, { timeout: 45000 });
@@ -425,8 +371,8 @@ describe('Watch Later Button E2E Test', () => {
 
     await page.waitForFunction(
       (expectedVideoId) => new URL(window.location.href).searchParams.get('v') === expectedVideoId,
-      { timeout: 45000 },
       clickedVideoId,
+      { timeout: 45000 }
     );
 
     const buttonAfterNavigation = await page.waitForSelector(WATCH_LATER_BUTTON_SELECTOR, { timeout: 45000 });

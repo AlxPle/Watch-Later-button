@@ -40,7 +40,7 @@ async function checkPopupDemo(page, label, screenshot) {
   };
   const checkTheme = async () => {
     const dark = await page.evaluate(() => document.documentElement.dataset.theme === 'dark');
-    await frame.waitForFunction(dark => matchMedia('(prefers-color-scheme: dark)').matches === dark, {}, dark);
+    await frame.waitForFunction(dark => matchMedia('(prefers-color-scheme: dark)').matches === dark, dark);
     assert.equal(await frame.$eval('body', el => getComputedStyle(el).backgroundColor), dark ? 'rgb(15, 15, 15)' : 'rgb(255, 255, 255)');
   };
 
@@ -61,7 +61,7 @@ async function checkPopupDemo(page, label, screenshot) {
 
   const initialHeight = await frameHeight();
   await frame.click('[data-seconds="custom"]');
-  await page.waitForFunction(height => document.querySelector('#demo-popup-frame').clientHeight > height + 20, {}, initialHeight);
+  await page.waitForFunction(height => document.querySelector('#demo-popup-frame').clientHeight > height + 20, initialHeight);
   await settledHeight();
   assert.ok(await frameHeight() > initialHeight + 20, 'Custom duration must resize iframe');
   await change('#custom-undo-input', '60');
@@ -113,7 +113,7 @@ async function checkPopupDemo(page, label, screenshot) {
   assert.equal((await frame.evaluate(() => browser.storage.local.get('buttonColor'))).buttonColor.hex, '#abcdef');
 
   const chrome = process.env.TEST_BROWSER !== 'firefox';
-  if (chrome) await page.browserContext().overridePermissions(new URL(page.url()).origin, ['clipboard-read', 'clipboard-write']);
+  if (chrome) await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
   await frame.evaluate(() => {
     const writeText = navigator.clipboard.writeText.bind(navigator.clipboard);
     const copy = document.execCommand.bind(document);
@@ -129,7 +129,7 @@ async function checkPopupDemo(page, label, screenshot) {
   });
   const colorText = await frame.$eval('#rgba-output', el => el.value);
   await frame.click('#rgba-output');
-  await frame.waitForFunction(text => window.copiedColor === text, {}, colorText);
+  await frame.waitForFunction(text => window.copiedColor === text, colorText);
   assert.equal(await frame.$eval('#rgba-copy-wrap', el => el.classList.contains('is-copied')), true);
   if (chrome) assert.equal(await frame.evaluate(() => navigator.clipboard.readText()), colorText);
   await frame.evaluate(() => {
@@ -137,7 +137,7 @@ async function checkPopupDemo(page, label, screenshot) {
     navigator.clipboard.writeText = async () => { throw new Error('Clipboard API unavailable'); };
   });
   await frame.click('#rgba-output');
-  await frame.waitForFunction(text => window.copiedColor === text, {}, colorText);
+  await frame.waitForFunction(text => window.copiedColor === text, colorText);
   if (chrome) assert.equal(await frame.evaluate(() => navigator.clipboard.readText()), colorText);
 
   await frame.focus('#color-hex');
@@ -178,7 +178,7 @@ async function checkPopupDemo(page, label, screenshot) {
       const style = getComputedStyle(document.querySelector(selector));
       return parseFloat(style.outlineWidth) >= 2 ||
         (selector === '#btn-preview' && style.boxShadow.includes('0px 0px 0px 4px'));
-    }, {}, selector);
+    }, selector);
   }
   await frame.focus('#btn-preview');
   await keyboard.down('Enter');
@@ -215,7 +215,7 @@ async function checkPopupDemo(page, label, screenshot) {
   await reset();
   await page.waitForFunction(() => !document.querySelector('#demo-wl-btn').hidden);
   await frame.click('#back-to-main-btn');
-  await page.waitForFunction(height => document.querySelector('#demo-popup-frame').clientHeight < height - 100, {}, initialHeight);
+  await page.waitForFunction(height => document.querySelector('#demo-popup-frame').clientHeight < height - 100, initialHeight);
   await settledHeight();
   assert.ok(await frameHeight() < initialHeight - 100, 'Main view must shrink iframe');
   assert.equal(await frame.evaluate(() => document.activeElement.id), 'open-settings-row-btn');
@@ -282,7 +282,7 @@ async function checkPopupDemo(page, label, screenshot) {
   assert.equal(await frame.$eval('#btn-preview', el => el.classList.contains('is-added')), false);
   assert.equal(await frame.evaluate(() => previewTimer), null);
   await change('#opacity-slider', '42');
-  await page.reload({ waitUntil: 'networkidle2' });
+  await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('#demo-popup-frame[data-ready="true"]');
   frame = await (await page.$('#demo-popup-frame')).contentFrame();
   assert.equal(await frame.$eval('#opacity-slider', el => el.value), '100');
@@ -295,7 +295,7 @@ module.exports = { checkPopupDemo };
 if (require.main === module) {
   const http = require('node:http');
   const os = require('node:os');
-  const puppeteer = require('puppeteer');
+  const { launchTestBrowser } = require('./helpers/browser.cjs');
   const docs = path.resolve(__dirname, '../docs');
   const home = fs.readFileSync(path.join(docs, '_layouts/home.html'), 'utf8');
   const demo = home.match(/<section id="demo"[\s\S]*?<\/section>/)[0]
@@ -325,21 +325,21 @@ if (require.main === module) {
     const browserName = process.env.TEST_BROWSER || 'chrome';
     let browser;
     try {
-      browser = await puppeteer.launch({ headless: true, browser: browserName, executablePath: process.env.TEST_BROWSER_PATH || undefined });
+      browser = await launchTestBrowser(browserName);
       for (const width of [1440, 390, 320]) {
         for (const theme of ['light', 'dark']) {
-          const context = await browser.createBrowserContext();
+          const context = await browser.newContext();
           const page = await context.newPage();
           const errors = [];
           page.on('pageerror', error => errors.push(error.message));
           page.on('response', response => {
             if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) errors.push(`${response.status()} ${response.url()}`);
           });
-          await page.setViewport({ width, height: 900 });
-          await page.evaluateOnNewDocument(theme => {
+          await page.setViewportSize({ width, height: 900 });
+          await page.addInitScript(theme => {
             if (!localStorage.getItem('wl-docs-theme')) localStorage.setItem('wl-docs-theme', theme);
           }, theme);
-          await page.goto(url, { waitUntil: 'networkidle2' });
+          await page.goto(url, { waitUntil: 'networkidle' });
           await checkPopupDemo(page, `${width}-${theme}`, async (page, name, selector) => {
             await (await page.$(selector)).screenshot({ path: path.join(directory, `${name}.png`) });
           });

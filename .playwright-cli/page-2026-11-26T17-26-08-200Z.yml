@@ -1,0 +1,1392 @@
+- generic:
+  - generic [ref=e2]:
+    - banner [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "Гид" [active] [pressed] [ref=e9] [cursor=pointer]
+          - generic [ref=e13]:
+            - link "Главная страница YouTube" [ref=e14] [cursor=pointer]:
+              - /url: /
+            - generic [ref=e20]: DE
+          - button "Пропустить" [ref=e24] [cursor=pointer]
+        - generic [ref=e26]:
+          - search [ref=e27]:
+            - generic [ref=e29]:
+              - generic [ref=e30]:
+                - combobox "Поиск" [ref=e32]: lofi
+                - button [ref=e35] [cursor=pointer]
+                - button "Очистить поле поиска" [ref=e37] [cursor=pointer]
+              - button "Search" [ref=e44] [cursor=pointer]
+          - generic [ref=e49]:
+            - button "Голосовой поиск" [ref=e51] [cursor=pointer]
+            - tooltip "tooltip"
+        - generic [ref=e56]:
+          - button "Создать" [ref=e59] [cursor=pointer]
+          - generic [ref=e63]:
+            - button "Уведомления" [ref=e65] [cursor=pointer]
+            - tooltip "tooltip"
+          - button "Меню аккаунта" [ref=e73]:
+            - img "Фото профиля" [ref=e75] [cursor=pointer]
+    - navigation [ref=e76]:
+      - generic [ref=e82]:
+        - generic [ref=e83]:
+          - generic [ref=e85]:
+            - link [ref=e87] [cursor=pointer]:
+              - /url: /
+              - link "Главная" [ref=e88]
+            - link [ref=e94] [cursor=pointer]:
+              - link "Shorts" [ref=e95]
+          - generic [ref=e101]:
+            - link [ref=e105] [cursor=pointer]:
+              - /url: /feed/subscriptions
+              - link "Подписки" [ref=e106]
+            - link "На канале \"Константин Сёмин\" появился новый контент." [ref=e112] [cursor=pointer]:
+              - /url: /@Agit_Prop
+              - link "На канале \"Константин Сёмин\" появился новый контент." [ref=e113]:
+                - generic [ref=e115]: Константин Сёмин
+            - link "На канале \"UBA Russia\" появился новый контент." [ref=e118] [cursor=pointer]:
+              - /url: /@ubarussia
+              - link "На канале \"UBA Russia\" появился новый контент." [ref=e119]:
+                - generic [ref=e121]: UBA Russia
+            - link "На канале \"Linus Tech Tips\" появился новый контент." [ref=e124] [cursor=pointer]:
+              - /url: /@LinusTechTips
+              - link "На канале \"Linus Tech Tips\" появился новый контент." [ref=e125]:
+                - generic [ref=e127]: Linus Tech Tips
+            - link [ref=e130] [cursor=pointer]:
+              - /url: /@netstalkers
+              - link "netstalkers" [ref=e131]
+            - link "На канале \"Fireship\" появился новый контент." [ref=e135] [cursor=pointer]:
+              - /url: /@Fireship
+              - link "На канале \"Fireship\" появился новый контент." [ref=e136]:
+                - generic [ref=e138]: Fireship
+            - link "На канале \"stupidmadworld\" появился новый контент." [ref=e141] [cursor=pointer]:
+              - /url: /@stupidmadworld
+              - link "На канале \"stupidmadworld\" появился новый контент." [ref=e142]:
+                - generic [ref=e144]: stupidmadworld
+            - link [ref=e147] [cursor=pointer]:
+              - /url: /@googleantigravity
+              - link "Google Antigravity" [ref=e148]
+            - button [ref=e152]:
+              - link [ref=e153] [cursor=pointer]:
+                - link "Развернуть" [ref=e154]
+          - generic [ref=e161]:
+            - link [ref=e164] [cursor=pointer]:
+              - /url: /feed/you
+              - link "Вы" [ref=e165]
+            - generic [ref=e171]:
+              - link [ref=e173] [cursor=pointer]:
+                - /url: /@pletnov
+                - link "Мой канал" [ref=e174]
+              - link [ref=e180] [cursor=pointer]:
+                - /url: /feed/history
+                - link "История" [ref=e181]
+              - link [ref=e187] [cursor=pointer]:
+                - /url: /feed/playlists
+                - link "Плейлисты" [ref=e188]
+              - link [ref=e194] [cursor=pointer]:
+                - /url: /playlist?list=WL
+                - link "Смотреть позже" [ref=e195]
+              - link [ref=e201] [cursor=pointer]:
+                - /url: /playlist?list=LL
+                - link "Понравившиеся" [ref=e202]
+              - link [ref=e208] [cursor=pointer]:
+                - /url: https://studio.youtube.com/channel/UCP1x5fHn-vDnljOejtW-FvQ/content
+                - link "Ваши видео" [ref=e209]
+              - link [ref=e216] [cursor=pointer]:
+                - /url: /feed/downloads
+                - link "Скачанные" [ref=e217]
+              - button [ref=e223]:
+                - link [ref=e224] [cursor=pointer]:
+                  - link "Развернуть" [ref=e225]
+          - generic [ref=e230]:
+            - heading "Другие возможности" [level=3] [ref=e231]
+            - generic [ref=e233]:
+              - link [ref=e235] [cursor=pointer]:
+                - /url: /premium
+                - link "Premium бесплатно" [ref=e236]
+              - link [ref=e242] [cursor=pointer]:
+                - /url: https://music.youtube.com/
+                - link "YouTube Music" [ref=e243]
+              - link [ref=e249] [cursor=pointer]:
+                - /url: https://www.youtubekids.com/?source=youtube_web
+                - link "YouTube Детям" [ref=e250]
+              - link [ref=e256] [cursor=pointer]:
+                - /url: /labs
+                - link "YouTube Labs" [ref=e257]
+          - generic [ref=e262]:
+            - heading "Навигатор" [level=3] [ref=e263]
+            - generic [ref=e265]:
+              - link [ref=e267] [cursor=pointer]:
+                - /url: /channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ
+                - link "Музыка" [ref=e268]
+              - link [ref=e274] [cursor=pointer]:
+                - /url: /feed/storefront?bp=ogUCKAU%3D
+                - link "Фильмы и сериалы" [ref=e275]
+              - link [ref=e281] [cursor=pointer]:
+                - /url: /channel/UC4R8DWoMoI7CAwX8_LjQHig
+                - link "Трансляции" [ref=e282]
+              - button [ref=e288]:
+                - link [ref=e289] [cursor=pointer]:
+                  - link "Развернуть" [ref=e290]
+          - link [ref=e298] [cursor=pointer]:
+            - /url: /reporthistory
+            - link "Жалобы" [ref=e299]
+        - generic [ref=e304]:
+          - generic [ref=e305]:
+            - link "О сервисе" [ref=e306] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/
+            - link "Прессе" [ref=e307] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/press/
+            - link "Авторские права" [ref=e308] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/copyright/
+            - link "Связаться с нами" [ref=e309] [cursor=pointer]:
+              - /url: /t/contact_us/
+            - link "Авторам" [ref=e310] [cursor=pointer]:
+              - /url: https://www.youtube.com/creators/
+            - link "Рекламодателям" [ref=e311] [cursor=pointer]:
+              - /url: https://www.youtube.com/ads/
+            - link "Разработчикам" [ref=e312] [cursor=pointer]:
+              - /url: https://developers.google.com/youtube
+            - link "Impressum" [ref=e313] [cursor=pointer]:
+              - /url: https://www.youtube.com/t/impressum?hl=de&gl=DE
+            - link "Отменить подписку" [ref=e314] [cursor=pointer]:
+              - /url: https://support.google.com/youtube/contact/de_cancellation
+          - generic [ref=e315]:
+            - link "Условия использования" [ref=e316] [cursor=pointer]:
+              - /url: /t/terms
+            - link "Конфиденциальность" [ref=e317] [cursor=pointer]:
+              - /url: /t/privacy
+            - link "Правила и безопасность" [ref=e318] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/policies/
+            - link "Как работает YouTube" [ref=e319] [cursor=pointer]:
+              - /url: https://www.youtube.com/howyoutubeworks?utm_campaign=ytgen&utm_source=ythp&utm_medium=LeftNav&utm_content=txt&u=https%3A%2F%2Fwww.youtube.com%2Fhowyoutubeworks%3Futm_source%3Dythp%26utm_medium%3DLeftNav%26utm_campaign%3Dytgen
+            - link "Тестирование новых функций" [ref=e320] [cursor=pointer]:
+              - /url: /new
+          - generic [ref=e321]: © 2026 Google LLC
+    - generic [ref=e322]:
+      - main [ref=e323]:
+        - generic [ref=e324]:
+          - generic [ref=e326]:
+            - tablist [ref=e331]:
+              - tab "Все" [selected] [ref=e334] [cursor=pointer]
+              - tab "Shorts" [ref=e339] [cursor=pointer]
+              - tab "Не просмотрено" [ref=e344] [cursor=pointer]
+              - tab "Видео" [ref=e349] [cursor=pointer]
+              - tab "Недавно загружено" [ref=e354] [cursor=pointer]
+              - tab "В эфире" [ref=e359] [cursor=pointer]
+            - link "Об этих результатах" [ref=e365] [cursor=pointer]:
+              - /url: https://www.youtube.com/howyoutubeworks/product-features/search/
+            - generic [ref=e370]:
+              - button "Фильтры" [ref=e372] [cursor=pointer]
+              - tooltip "tooltip"
+          - generic [ref=e381]:
+            - generic [ref=e390] [cursor=pointer]:
+              - link [aria-hidden] [ref=e391]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CcwcS_moIa5PAFeGqxdQPvOKj0AWC4sabiwGH_pmmuhawkB8QASAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHh8IKfRakCa8b8rguQpz6oAwTIAwqqBK8CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3lXvN6Jsw4iBaSF3bkfN66O6pnyXtL8pQvFihoWPwTyTgQP6r8C2I88vZE4qgCAHU2_8ndXngqqufpP1Vu-fRzZO4D1475m6940V6odbllSIZvyr_1OLktYiAXd9vC5W5IFCAgTeNbTjasgoAahAYAH4ajT_h-IBwGQBwKoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAfVzhuoB77ZsQKoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxApIICzdMUzlhSjFyTTRBqAgB0gg9CIDAgBAQAhhaMgmggoCAgICAqAE6FYvQgICAgATAu4CAgJiAgAKqgIiYAUjZoNI1UBRYsKXelJOmmANgAZoJOGh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL2NoYW5uZWwvVUN4blpfUXlxb0E1Vm5vYXpEMW40c1VRsQlFStBZw8pyzMgJF8gJjwHICcIBmAsBugtZCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEIgAIBiAIFugMFdmlncnHQCxKiDEEgAUgBYhgKFmNvbS5nb29nbGUuaW9zLnlvdXR1YmVqHAoaY29tLmdvb2dsZS5hbmRyb2lkLnlvdXR1YmV4AYgBAdIMAhAB2gwmCgsQoMvOze6u09f6ARICAQMaDRjd9vC5WyCz2_-e_QVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDeG5aX1F5cW9BNVZub2F6RDFuNHNVUT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ1NDkwMTQzNjW4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHbNsGJSqidTftxcCl4sq4n4_hCTwZQCYWx3IXjldNXRu1ceEUEaRgxoCpykQAvD_BwE&num=1&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2sooq2Be4OUIHUAjgROA2h_uKNxA&ctype=110&video_id=7LS9aJ1rM4A&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - button [aria-hidden] [ref=e397]
+              - generic [ref=e401]:
+                - generic [ref=e402]:
+                  - generic [ref=e403]:
+                    - link "Winter Jazz Hip Hop — Old School Boom Bap Beats" [ref=e406]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CcwcS_moIa5PAFeGqxdQPvOKj0AWC4sabiwGH_pmmuhawkB8QASAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHh8IKfRakCa8b8rguQpz6oAwTIAwqqBK8CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3lXvN6Jsw4iBaSF3bkfN66O6pnyXtL8pQvFihoWPwTyTgQP6r8C2I88vZE4qgCAHU2_8ndXngqqufpP1Vu-fRzZO4D1475m6940V6odbllSIZvyr_1OLktYiAXd9vC5W5IFCAgTeNbTjasgoAahAYAH4ajT_h-IBwGQBwKoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAfVzhuoB77ZsQKoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxApIICzdMUzlhSjFyTTRBqAgB0gg9CIDAgBAQAhhaMgmggoCAgICAqAE6FYvQgICAgATAu4CAgJiAgAKqgIiYAUjZoNI1UBRYsKXelJOmmANgAZoJOGh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL2NoYW5uZWwvVUN4blpfUXlxb0E1Vm5vYXpEMW40c1VRsQlFStBZw8pyzMgJF8gJjwHICcIBmAsBugtZCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEIgAIBiAIFugMFdmlncnHQCxKiDEEgAUgBYhgKFmNvbS5nb29nbGUuaW9zLnlvdXR1YmVqHAoaY29tLmdvb2dsZS5hbmRyb2lkLnlvdXR1YmV4AYgBAdIMAhAB2gwmCgsQoMvOze6u09f6ARICAQMaDRjd9vC5WyCz2_-e_QVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDeG5aX1F5cW9BNVZub2F6RDFuNHNVUT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ1NDkwMTQzNjW4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHbNsGJSqidTftxcCl4sq4n4_hCTwZQCYWx3IXjldNXRu1ceEUEaRgxoCpykQAvD_BwE&num=1&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2sooq2Be4OUIHUAjgROA2h_uKNxA&ctype=110&video_id=7LS9aJ1rM4A&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - link "Soulful jazz samples, dusty drums and timeless boom bap." [ref=e409]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CcwcS_moIa5PAFeGqxdQPvOKj0AWC4sabiwGH_pmmuhawkB8QASAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHh8IKfRakCa8b8rguQpz6oAwTIAwqqBK8CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3lXvN6Jsw4iBaSF3bkfN66O6pnyXtL8pQvFihoWPwTyTgQP6r8C2I88vZE4qgCAHU2_8ndXngqqufpP1Vu-fRzZO4D1475m6940V6odbllSIZvyr_1OLktYiAXd9vC5W5IFCAgTeNbTjasgoAahAYAH4ajT_h-IBwGQBwKoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAfVzhuoB77ZsQKoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxApIICzdMUzlhSjFyTTRBqAgB0gg9CIDAgBAQAhhaMgmggoCAgICAqAE6FYvQgICAgATAu4CAgJiAgAKqgIiYAUjZoNI1UBRYsKXelJOmmANgAZoJOGh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL2NoYW5uZWwvVUN4blpfUXlxb0E1Vm5vYXpEMW40c1VRsQlFStBZw8pyzMgJF8gJjwHICcIBmAsBugtZCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEIgAIBiAIFugMFdmlncnHQCxKiDEEgAUgBYhgKFmNvbS5nb29nbGUuaW9zLnlvdXR1YmVqHAoaY29tLmdvb2dsZS5hbmRyb2lkLnlvdXR1YmV4AYgBAdIMAhAB2gwmCgsQoMvOze6u09f6ARICAQMaDRjd9vC5WyCz2_-e_QVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDeG5aX1F5cW9BNVZub2F6RDFuNHNVUT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ1NDkwMTQzNjW4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHbNsGJSqidTftxcCl4sq4n4_hCTwZQCYWx3IXjldNXRu1ceEUEaRgxoCpykQAvD_BwE&num=1&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2sooq2Be4OUIHUAjgROA2h_uKNxA&ctype=110&video_id=7LS9aJ1rM4A&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - generic [ref=e410]:
+                      - button "Iceshadow Records" [ref=e414]
+                      - generic [ref=e418]:
+                        - generic [ref=e419]: Реклама
+                        - text: ·
+                      - generic [ref=e420]: Iceshadow Records
+                  - button "Центр управления рекламой" [ref=e424]
+                - generic [ref=e430]:
+                  - link "Смотреть" [ref=e433]:
+                    - /url: /watch?v=7LS9aJ1rM4A
+                  - link "Открыть сайт" [ref=e437]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CcwcS_moIa5PAFeGqxdQPvOKj0AWC4sabiwGH_pmmuhawkB8QASAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHh8IKfRakCa8b8rguQpz6oAwTIAwqqBK8CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3lXvN6Jsw4iBaSF3bkfN66O6pnyXtL8pQvFihoWPwTyTgQP6r8C2I88vZE4qgCAHU2_8ndXngqqufpP1Vu-fRzZO4D1475m6940V6odbllSIZvyr_1OLktYiAXd9vC5W5IFCAgTeNbTjasgoAahAYAH4ajT_h-IBwGQBwKoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAfVzhuoB77ZsQKoB5zcG6gHt6GxAqgH1amxAqgH59qxAqgH3rWxAqgH6rGxAqgHvrexAqgHmbWxAqgHhcGxAqgH66WxAqgHyqmxApIICzdMUzlhSjFyTTRBqAgB0gg9CIDAgBAQAhhaMgmggoCAgICAqAE6FYvQgICAgATAu4CAgJiAgAKqgIiYAUjZoNI1UBRYsKXelJOmmANgAZoJOGh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL2NoYW5uZWwvVUN4blpfUXlxb0E1Vm5vYXpEMW40c1VRsQlFStBZw8pyzMgJF8gJjwHICcIBmAsBugtZCAMQBRgEIAcoATAcQAFIAFh9YABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEIgAIBiAIFugMFdmlncnHQCxKiDEEgAUgBYhgKFmNvbS5nb29nbGUuaW9zLnlvdXR1YmVqHAoaY29tLmdvb2dsZS5hbmRyb2lkLnlvdXR1YmV4AYgBAdIMAhAB2gwmCgsQoMvOze6u09f6ARICAQMaDRjd9vC5WyCz2_-e_QVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDeG5aX1F5cW9BNVZub2F6RDFuNHNVUT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ1NDkwMTQzNjW4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHbNsGJSqidTftxcCl4sq4n4_hCTwZQCYWx3IXjldNXRu1ceEUEaRgxoCpykQAvD_BwE&num=1&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2sooq2Be4OUIHUAjgROA2h_uKNxA&ctype=110&video_id=7LS9aJ1rM4A&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+            - generic [ref=e439]:
+              - generic [ref=e440] [cursor=pointer]:
+                - link "Lofi Girl @LofiGirl • 15,8 млн подписчиков 491 видео" [ref=e441]
+                - generic [ref=e447]:
+                  - link "Lofi Girl" [ref=e448]
+                  - generic [ref=e449]:
+                    - link [ref=e450]:
+                      - heading "Lofi Girl" [level=1] [ref=e451]
+                    - generic [ref=e458]:
+                      - group [ref=e459]:
+                        - generic [ref=e460]: "@LofiGirl"
+                      - generic [aria-hidden] [ref=e461]: •
+                      - group [ref=e462]:
+                        - generic [ref=e463]: 15,8 млн подписчиков
+                        - generic [aria-hidden] [ref=e464]: •
+                        - generic [ref=e465]: 491 видео
+                    - generic [ref=e466]: Lofi House is now available! 🌇
+                    - generic [ref=e469]:
+                      - button "Оформить подписку на канал \"Lofi Girl\"" [ref=e475]:
+                        - generic: Подписаться
+                      - link "Перейти на канал" [ref=e481]:
+                        - /url: /@LofiGirl
+              - generic [ref=e485]:
+                - generic [ref=e487]:
+                  - generic [ref=e490] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e491]:
+                      - /url: /watch?v=nx32Ue0AAA0&pp=ygUEbG9maQ%3D%3D
+                      - img [ref=e497]:
+                        - generic [aria-hidden] [ref=e501]: 8:00:00
+                    - generic [ref=e503]:
+                      - generic [ref=e504]:
+                        - heading [level=3] [ref=e505]:
+                          - link "a rainy night 🌧️ lofi rain for deep focus 8 часов" [ref=e506]:
+                            - /url: /watch?v=nx32Ue0AAA0&pp=ygUEbG9maQ%3D%3D
+                            - text: a rainy night 🌧️ lofi rain for deep focus
+                        - group [ref=e509]:
+                          - link "Lofi Girl" [ref=e512]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - generic "477 тысяч просмотров" [ref=e516]: 477 тыс.
+                          - generic "7 дней назад" [ref=e517]: 7 дн. назад
+                      - button "Ещё" [ref=e520]
+                  - generic [ref=e526] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e527]:
+                      - /url: /watch?v=4t4AQ15yj1M&pp=ygUEbG9maQ%3D%3D
+                      - generic [ref=e528]: В ЭФИРЕ
+                    - generic [ref=e539]:
+                      - generic [ref=e540]:
+                        - heading [level=3] [ref=e541]:
+                          - link "christmas lofi radio 🎄 cozy ambience to relax to" [ref=e542]:
+                            - /url: /watch?v=4t4AQ15yj1M&pp=ygUEbG9maQ%3D%3D
+                        - group [ref=e545]:
+                          - link "Lofi Girl" [ref=e548]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - 'generic "Зрителей: 4,7 тысячи" [ref=e549]': "Зрителей: 4,7 тыс."
+                      - button "Ещё" [ref=e552]
+                  - generic [ref=e558] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e559]:
+                      - /url: /watch?v=d3QQHqRmvH4&pp=ygUEbG9madIHCQkQCAGHKiGM7w%3D%3D
+                      - img [ref=e565]:
+                        - generic [aria-hidden] [ref=e566]: 1:13
+                    - generic [ref=e568]:
+                      - generic [ref=e569]:
+                        - heading [level=3] [ref=e570]:
+                          - link "The Christmas gift that started it all (animated clip) 1 минута 13 секунд" [ref=e571]:
+                            - /url: /watch?v=d3QQHqRmvH4&pp=ygUEbG9madIHCQkQCAGHKiGM7w%3D%3D
+                            - text: The Christmas gift that started it all (animated clip)
+                        - group [ref=e574]:
+                          - link "Lofi Girl" [ref=e577]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - generic "159 тысяч просмотров" [ref=e581]: 159 тыс.
+                          - generic "3 недели назад" [ref=e582]: 3 нед. назад
+                      - button "Ещё" [ref=e585]
+                  - generic [ref=e591] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e592]:
+                      - /url: /watch?v=SzXRVyrazYs&pp=ygUEbG9maQ%3D%3D
+                      - generic [ref=e594]: СТАНЦИЯ
+                    - generic [ref=e609]:
+                      - generic [ref=e610]:
+                        - heading [level=3] [ref=e611]:
+                          - link "24/7 deep sleep music 🌌 calm ambient to sleep & dream to" [ref=e612]:
+                            - /url: /watch?v=SzXRVyrazYs&pp=ygUEbG9maQ%3D%3D
+                        - group [ref=e615]:
+                          - link "Lofi Girl" [ref=e618]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - 'generic "Зрителей: 220" [ref=e619]'
+                      - button "Ещё" [ref=e622]
+                  - generic [ref=e628] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e629]:
+                      - /url: /watch?v=0sfDth4lMLc&pp=ygUEbG9maQ%3D%3D
+                      - generic [ref=e630]: В ЭФИРЕ
+                    - generic [ref=e641]:
+                      - generic [ref=e642]:
+                        - heading [level=3] [ref=e643]:
+                          - link "24/7 halloween ambience 🎃 spooky lofi to get chills to" [ref=e644]:
+                            - /url: /watch?v=0sfDth4lMLc&pp=ygUEbG9maQ%3D%3D
+                        - group [ref=e647]:
+                          - link "Lofi Girl" [ref=e650]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - 'generic "Зрителей: 174" [ref=e651]'
+                      - button "Ещё" [ref=e654]
+                  - generic [ref=e660] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e661]:
+                      - /url: /watch?v=PVSOJyG5WKU&pp=ygUEbG9maQ%3D%3D
+                      - img [ref=e667]:
+                        - generic [aria-hidden] [ref=e668]: 0:39
+                    - generic [ref=e670]:
+                      - generic [ref=e671]:
+                        - heading [level=3] [ref=e672]:
+                          - link "LOFI PRO Headphones - Yours Now (Launch trailer) 39 секунд" [ref=e673]:
+                            - /url: /watch?v=PVSOJyG5WKU&pp=ygUEbG9maQ%3D%3D
+                            - text: LOFI PRO Headphones - Yours Now (Launch trailer)
+                        - group [ref=e676]:
+                          - link "Lofi Girl" [ref=e679]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - generic "275 тысяч просмотров" [ref=e683]: 275 тыс.
+                          - generic "1 месяц назад" [ref=e684]: 1 мес. назад
+                      - button "Ещё" [ref=e687]
+                  - generic [ref=e693] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e694]:
+                      - /url: /watch?v=vadHXNBy4jQ&pp=ygUEbG9maQ%3D%3D
+                      - img [ref=e700]:
+                        - generic [aria-hidden] [ref=e704]: 8:00:00
+                    - generic [ref=e706]:
+                      - generic [ref=e707]:
+                        - heading [level=3] [ref=e708]:
+                          - link "8h of halloween lofi 🎃 spooky ambience to get chills to 8 часов" [ref=e709]:
+                            - /url: /watch?v=vadHXNBy4jQ&pp=ygUEbG9maQ%3D%3D
+                            - text: 8h of halloween lofi 🎃 spooky ambience to get chills to
+                        - group [ref=e712]:
+                          - link "Lofi Girl" [ref=e715]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - generic "593 тысячи просмотров" [ref=e719]: 593 тыс.
+                          - generic "1 месяц назад" [ref=e720]: 1 мес. назад
+                      - button "Ещё" [ref=e723]
+                  - generic [ref=e729] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e730]:
+                      - /url: /watch?v=_jH2oTNRe7g&pp=ygUEbG9maQ%3D%3D
+                      - img [ref=e736]:
+                        - generic [aria-hidden] [ref=e740]: 1:04:42
+                    - generic [ref=e742]:
+                      - generic [ref=e743]:
+                        - heading [level=3] [ref=e744]:
+                          - link "cozy autumn music 🍂 lofi beats to study / relax to 1 час 4 минуты" [ref=e745]:
+                            - /url: /watch?v=_jH2oTNRe7g&pp=ygUEbG9maQ%3D%3D
+                            - text: cozy autumn music 🍂 lofi beats to study / relax to
+                        - group [ref=e748]:
+                          - link "Lofi Girl" [ref=e751]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - generic "2,3 миллиона просмотров" [ref=e755]: 2,3 млн
+                          - generic "1 месяц назад" [ref=e756]: 1 мес. назад
+                      - button "Ещё" [ref=e759]
+                  - generic [ref=e765] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e766]:
+                      - /url: /watch?v=l9McIeQxwqY&pp=ygUEbG9maQ%3D%3D
+                      - img [ref=e772]:
+                        - generic [aria-hidden] [ref=e773]: 0:25
+                    - generic [ref=e775]:
+                      - generic [ref=e776]:
+                        - heading [level=3] [ref=e777]:
+                          - link "something spooky drops tomorrow 🎃 25 секунд" [ref=e778]:
+                            - /url: /watch?v=l9McIeQxwqY&pp=ygUEbG9maQ%3D%3D
+                            - text: something spooky drops tomorrow 🎃
+                        - group [ref=e781]:
+                          - link "Lofi Girl" [ref=e784]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - generic "178 тысяч просмотров" [ref=e788]: 178 тыс.
+                          - generic "1 месяц назад" [ref=e789]: 1 мес. назад
+                      - button "Ещё" [ref=e792]
+                  - generic [ref=e798] [cursor=pointer]:
+                    - link [aria-hidden] [ref=e799]:
+                      - /url: /watch?v=O_97HkFMhFk&pp=ygUEbG9maQ%3D%3D
+                      - img [ref=e805]:
+                        - generic [aria-hidden] [ref=e809]: 1:30:56
+                    - generic [ref=e811]:
+                      - generic [ref=e812]:
+                        - heading [level=3] [ref=e813]:
+                          - link "lofi house vol.1 🌆 chill music to vibe to 1 час 30 минут" [ref=e814]:
+                            - /url: /watch?v=O_97HkFMhFk&pp=ygUEbG9maQ%3D%3D
+                            - text: lofi house vol.1 🌆 chill music to vibe to
+                        - group [ref=e817]:
+                          - link "Lofi Girl" [ref=e820]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                          - generic "369 тысяч просмотров" [ref=e824]: 369 тыс.
+                          - generic "2 месяца назад" [ref=e825]: 2 мес. назад
+                      - button "Ещё" [ref=e828]
+                - button "Далее" [ref=e834] [cursor=pointer]
+            - generic [ref=e838]:
+              - heading "Новые Shorts на канале \"Lofi Girl\"" [level=2] [ref=e848]
+              - generic [ref=e850]:
+                - generic [ref=e853]:
+                  - link [aria-hidden] [ref=e854] [cursor=pointer]:
+                    - /url: /shorts/KkgJ34oNdeA
+                    - img [ref=e859]:
+                      - generic [aria-hidden] [ref=e860]: Новое
+                  - generic [ref=e861] [cursor=pointer]:
+                    - generic [ref=e862]:
+                      - heading [level=3] [ref=e863]:
+                        - 'link "ouch?? #ouch #turnyourphone #studygram" [ref=e864]':
+                          - /url: /shorts/KkgJ34oNdeA
+                      - generic [aria-hidden] [ref=e865]: 46 тыс. просмотров
+                    - button "Ещё" [ref=e867]
+                - generic [ref=e873]:
+                  - link [aria-hidden] [ref=e874] [cursor=pointer]:
+                    - /url: /shorts/W5FeihU43oc
+                  - generic [ref=e878] [cursor=pointer]:
+                    - generic [ref=e879]:
+                      - heading [level=3] [ref=e880]:
+                        - 'link "oh no... not the flu... i''m devastated... *cough cough* #gta6 #gtavi #lifehack" [ref=e881]':
+                          - /url: /shorts/W5FeihU43oc
+                      - generic [aria-hidden] [ref=e882]: 60 тыс. просмотров
+                    - button "Ещё" [ref=e884]
+                - generic [ref=e890]:
+                  - link [aria-hidden] [ref=e891] [cursor=pointer]:
+                    - /url: /shorts/zOmPF_Z8ZS8
+                  - generic [ref=e895] [cursor=pointer]:
+                    - generic [ref=e896]:
+                      - heading [level=3] [ref=e897]:
+                        - 'link "peak hibernation season #sleep #procrastination #studytube" [ref=e898]':
+                          - /url: /shorts/zOmPF_Z8ZS8
+                      - generic [aria-hidden] [ref=e899]: 46 тыс. просмотров
+                    - button "Ещё" [ref=e901]
+                - generic [ref=e907]:
+                  - link [aria-hidden] [ref=e908] [cursor=pointer]:
+                    - /url: /shorts/Po1uOfVLwO4
+                  - generic [ref=e912] [cursor=pointer]:
+                    - generic [ref=e913]:
+                      - heading [level=3] [ref=e914]:
+                        - link "what did you get? tell me in the comments 👇" [ref=e915]:
+                          - /url: /shorts/Po1uOfVLwO4
+                      - generic [aria-hidden] [ref=e916]: 23 тыс. просмотров
+                    - button "Ещё" [ref=e918]
+                - generic [ref=e924]:
+                  - link [aria-hidden] [ref=e925] [cursor=pointer]:
+                    - /url: /shorts/hCqTWYeahV8
+                  - generic [ref=e929] [cursor=pointer]:
+                    - generic [ref=e930]:
+                      - heading [level=3] [ref=e931]:
+                        - link "(the same people who say they failed a test but actually get a great grade.)" [ref=e932]:
+                          - /url: /shorts/hCqTWYeahV8
+                      - generic [aria-hidden] [ref=e933]: 61 тыс. просмотров
+                    - button "Ещё" [ref=e935]
+              - button "Ещё" [ref=e942] [cursor=pointer]
+            - generic [ref=e952] [cursor=pointer]:
+              - link [aria-hidden] [ref=e953]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=Ck9sM_moIa5PAFeGqxdQPvOKj0AW7gqjfiQHvup79nhawkB8QAiAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHd7Y3lAqkCOaagtuRssj6oAwTIAwqqBJ4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3l9m96Jvg4iA5yJ9bkfN-DH2aTTXtLLVprGihoWPwS-B-WUepY5KLE84kQLeBPVToekX4KiKPiVia-eXv-MVgRvkxzfdW-x2YgFgtTbo1qSBQgIE3iYmr6WAaAGoQGAB4WCoJYBiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAe_2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAttTlN2RlQwUG43UagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCRdodHRwczovL2hleWRhdGEuZXUvZGVtb7EJ-Ka-zrBf9ATICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAgW6AwV2aWdycdALEtIMAhAB2gwlCgoQ4MKB0aGK6LI4EgIBAxoNGILU26NaIOuk3qX-BUABSgIQH5oNARKqDQJERcgNAdINigFodHRwczovL2hleWRhdGEuZXUvZGVtbz91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWNwYyZ1dG1fY2FtcGFpZ249WW91K1R1YmUrRGVtYW5kK0dlbitDYW1wYWlnbiZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQyMzQwOTMwNTi4E____________wGwFAPAFYGAgEDQFQHYFQHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakX2phaqNKt2c26FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdfuv9gTpcfVwhZh2prJSYpwAB8bla6TcHWhtRSvpC9N895cymjSShoCb9EQAvD_BwE&num=2&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3tLHpDG7EGHL4pPSmoZfrNDS6d1g&ctype=110&video_id=mNSvFT0Pn7Q&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - button [aria-hidden] [ref=e959]
+              - generic [ref=e963]:
+                - generic [ref=e964]:
+                  - generic [ref=e965]:
+                    - link "KI-Compliance im Unternehmen umsetzen – praxisnah, rechtssicher, sofort startklar." [ref=e968]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=Ck9sM_moIa5PAFeGqxdQPvOKj0AW7gqjfiQHvup79nhawkB8QAiAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHd7Y3lAqkCOaagtuRssj6oAwTIAwqqBJ4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3l9m96Jvg4iA5yJ9bkfN-DH2aTTXtLLVprGihoWPwS-B-WUepY5KLE84kQLeBPVToekX4KiKPiVia-eXv-MVgRvkxzfdW-x2YgFgtTbo1qSBQgIE3iYmr6WAaAGoQGAB4WCoJYBiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAe_2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAttTlN2RlQwUG43UagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCRdodHRwczovL2hleWRhdGEuZXUvZGVtb7EJ-Ka-zrBf9ATICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAgW6AwV2aWdycdALEtIMAhAB2gwlCgoQ4MKB0aGK6LI4EgIBAxoNGILU26NaIOuk3qX-BUABSgIQH5oNARKqDQJERcgNAdINigFodHRwczovL2hleWRhdGEuZXUvZGVtbz91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWNwYyZ1dG1fY2FtcGFpZ249WW91K1R1YmUrRGVtYW5kK0dlbitDYW1wYWlnbiZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQyMzQwOTMwNTi4E____________wGwFAPAFYGAgEDQFQHYFQHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakX2phaqNKt2c26FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdfuv9gTpcfVwhZh2prJSYpwAB8bla6TcHWhtRSvpC9N895cymjSShoCb9EQAvD_BwE&num=2&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3tLHpDG7EGHL4pPSmoZfrNDS6d1g&ctype=110&video_id=mNSvFT0Pn7Q&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - link "Externer Datenschutzbeauftragter ab sofort verfügbar. Rechtssicher, schnell, planbar." [ref=e971]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=Ck9sM_moIa5PAFeGqxdQPvOKj0AW7gqjfiQHvup79nhawkB8QAiAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHd7Y3lAqkCOaagtuRssj6oAwTIAwqqBJ4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3l9m96Jvg4iA5yJ9bkfN-DH2aTTXtLLVprGihoWPwS-B-WUepY5KLE84kQLeBPVToekX4KiKPiVia-eXv-MVgRvkxzfdW-x2YgFgtTbo1qSBQgIE3iYmr6WAaAGoQGAB4WCoJYBiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAe_2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAttTlN2RlQwUG43UagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCRdodHRwczovL2hleWRhdGEuZXUvZGVtb7EJ-Ka-zrBf9ATICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAgW6AwV2aWdycdALEtIMAhAB2gwlCgoQ4MKB0aGK6LI4EgIBAxoNGILU26NaIOuk3qX-BUABSgIQH5oNARKqDQJERcgNAdINigFodHRwczovL2hleWRhdGEuZXUvZGVtbz91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWNwYyZ1dG1fY2FtcGFpZ249WW91K1R1YmUrRGVtYW5kK0dlbitDYW1wYWlnbiZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQyMzQwOTMwNTi4E____________wGwFAPAFYGAgEDQFQHYFQHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakX2phaqNKt2c26FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdfuv9gTpcfVwhZh2prJSYpwAB8bla6TcHWhtRSvpC9N895cymjSShoCb9EQAvD_BwE&num=2&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3tLHpDG7EGHL4pPSmoZfrNDS6d1g&ctype=110&video_id=mNSvFT0Pn7Q&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - generic [ref=e972]:
+                      - button "heyData" [ref=e976]
+                      - generic [ref=e980]:
+                        - generic [ref=e981]: Реклама
+                        - text: ·
+                      - generic [ref=e982]: heyData
+                  - button "Центр управления рекламой" [ref=e986]
+                - generic [ref=e992]:
+                  - link "Смотреть" [ref=e995]:
+                    - /url: /watch?v=mNSvFT0Pn7Q
+                  - link "Узнать цену" [ref=e999]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=Ck9sM_moIa5PAFeGqxdQPvOKj0AW7gqjfiQHvup79nhawkB8QAiAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHd7Y3lAqkCOaagtuRssj6oAwTIAwqqBJ4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3l9m96Jvg4iA5yJ9bkfN-DH2aTTXtLLVprGihoWPwS-B-WUepY5KLE84kQLeBPVToekX4KiKPiVia-eXv-MVgRvkxzfdW-x2YgFgtTbo1qSBQgIE3iYmr6WAaAGoQGAB4WCoJYBiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAe_2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAttTlN2RlQwUG43UagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCRdodHRwczovL2hleWRhdGEuZXUvZGVtb7EJ-Ka-zrBf9ATICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAgW6AwV2aWdycdALEtIMAhAB2gwlCgoQ4MKB0aGK6LI4EgIBAxoNGILU26NaIOuk3qX-BUABSgIQH5oNARKqDQJERcgNAdINigFodHRwczovL2hleWRhdGEuZXUvZGVtbz91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWNwYyZ1dG1fY2FtcGFpZ249WW91K1R1YmUrRGVtYW5kK0dlbitDYW1wYWlnbiZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQyMzQwOTMwNTi4E____________wGwFAPAFYGAgEDQFQHYFQHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakX2phaqNKt2c26FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdfuv9gTpcfVwhZh2prJSYpwAB8bla6TcHWhtRSvpC9N895cymjSShoCb9EQAvD_BwE&num=2&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3tLHpDG7EGHL4pPSmoZfrNDS6d1g&ctype=110&video_id=mNSvFT0Pn7Q&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+            - generic [ref=e1002]:
+              - 'heading "Lofi Girl: новые записи" [level=2] [ref=e1005]'
+              - generic [ref=e1009]:
+                - generic [ref=e1012]:
+                  - 'link "Lofi Girl • 1 час назад i''ll start: i''m so grateful for another year with all of you on this journey 🧡 🎨 rch.draws (IG) Поставить отметку \"Нравится\". Эта запись понравилась 263 пользователям. tooltip 263 отметки \"Нравится\" Поставить отметку \"Не нравится\" tooltip Поделиться tooltip 18 комментариев tooltip Меню действий" [ref=e1014] [cursor=pointer]':
+                    - generic [ref=e1015]:
+                      - link [aria-hidden] [ref=e1017]:
+                        - /url: /@LofiGirl
+                      - link "Lofi Girl" [ref=e1021]:
+                        - /url: /@LofiGirl
+                      - generic [ref=e1022]: •
+                      - link "1 час назад" [ref=e1024]:
+                        - /url: /post/Ugkx5g3BfDX-mwk99BzS5Kk33pDTNQ--_Xfw
+                    - generic [ref=e1025]:
+                      - generic [ref=e1026]: "i'll start: i'm so grateful for another year with all of you on this journey 🧡 🎨 rch.draws (IG)"
+                      - generic [ref=e1028]:
+                        - group
+                    - generic [ref=e1033]:
+                      - generic [ref=e1035]:
+                        - generic [ref=e1036]:
+                          - button "Поставить отметку \"Нравится\". Эта запись понравилась 263 пользователям." [ref=e1038]
+                          - tooltip "tooltip"
+                        - generic "263 отметки \"Нравится\"" [ref=e1042]: "263"
+                        - generic [ref=e1043]:
+                          - button "Поставить отметку \"Не нравится\"" [ref=e1045]
+                          - tooltip "tooltip"
+                        - generic [ref=e1050]:
+                          - button "Поделиться" [ref=e1052]
+                          - tooltip "tooltip"
+                        - generic [ref=e1057]:
+                          - link "18 комментариев" [ref=e1059]:
+                            - /url: /post/Ugkx5g3BfDX-mwk99BzS5Kk33pDTNQ--_Xfw
+                            - generic: "18"
+                          - tooltip "tooltip"
+                      - button "Меню действий" [ref=e1066]
+                  - link "Lofi Girl • 22 часа назад Am I old? Actually, don't answer please. 🎨 _st34k (IG) Поставить отметку \"Нравится\". Эта запись понравилась 3 299 пользователям. tooltip 3,2 тыс. отметок \"Нравится\" Поставить отметку \"Не нравится\" tooltip Поделиться tooltip 61 комментарий tooltip Меню действий" [ref=e1071] [cursor=pointer]:
+                    - generic [ref=e1072]:
+                      - link [aria-hidden] [ref=e1074]:
+                        - /url: /@LofiGirl
+                      - link "Lofi Girl" [ref=e1078]:
+                        - /url: /@LofiGirl
+                      - generic [ref=e1079]: •
+                      - link "22 часа назад" [ref=e1081]:
+                        - /url: /post/Ugkxh3yWXhc9mDB6BRG05qb3hp1OxITbOGpw
+                    - generic [ref=e1082]:
+                      - generic [ref=e1083]: Am I old? Actually, don't answer please. 🎨 _st34k (IG)
+                      - generic [ref=e1085]:
+                        - group
+                    - generic [ref=e1090]:
+                      - generic [ref=e1092]:
+                        - generic [ref=e1093]:
+                          - button "Поставить отметку \"Нравится\". Эта запись понравилась 3 299 пользователям." [ref=e1095]
+                          - tooltip "tooltip"
+                        - generic "3,2 тыс. отметок \"Нравится\"" [ref=e1099]: 3,2 тыс.
+                        - generic [ref=e1100]:
+                          - button "Поставить отметку \"Не нравится\"" [ref=e1102]
+                          - tooltip "tooltip"
+                        - generic [ref=e1107]:
+                          - button "Поделиться" [ref=e1109]
+                          - tooltip "tooltip"
+                        - generic [ref=e1114]:
+                          - link "61 комментарий" [ref=e1116]:
+                            - /url: /post/Ugkxh3yWXhc9mDB6BRG05qb3hp1OxITbOGpw
+                            - generic: "61"
+                          - tooltip "tooltip"
+                      - button "Меню действий" [ref=e1123]
+                  - link "Lofi Girl • 1 день назад does anyone else have a favorite mug and refuse to use the others? Поставить отметку \"Нравится\". Эта запись понравилась 594 пользователям. tooltip 594 отметки \"Нравится\" Поставить отметку \"Не нравится\" tooltip Поделиться tooltip 39 комментариев tooltip Меню действий" [ref=e1128] [cursor=pointer]:
+                    - generic [ref=e1129]:
+                      - link [aria-hidden] [ref=e1131]:
+                        - /url: /@LofiGirl
+                      - link "Lofi Girl" [ref=e1135]:
+                        - /url: /@LofiGirl
+                      - generic [ref=e1136]: •
+                      - link "1 день назад" [ref=e1138]:
+                        - /url: /post/Ugkx6x-iM2FgMTcW3a9lqg1lLT5KiNiEJvpo
+                    - generic [ref=e1139]:
+                      - generic [ref=e1140]: does anyone else have a favorite mug and refuse to use the others?
+                      - generic:
+                        - group
+                    - generic [ref=e1142]:
+                      - generic [ref=e1144]:
+                        - generic [ref=e1145]:
+                          - button "Поставить отметку \"Нравится\". Эта запись понравилась 594 пользователям." [ref=e1147]
+                          - tooltip "tooltip"
+                        - generic "594 отметки \"Нравится\"" [ref=e1151]: "594"
+                        - generic [ref=e1152]:
+                          - button "Поставить отметку \"Не нравится\"" [ref=e1154]
+                          - tooltip "tooltip"
+                        - generic [ref=e1159]:
+                          - button "Поделиться" [ref=e1161]
+                          - tooltip "tooltip"
+                        - generic [ref=e1166]:
+                          - link "39 комментариев" [ref=e1168]:
+                            - /url: /post/Ugkx6x-iM2FgMTcW3a9lqg1lLT5KiNiEJvpo
+                            - generic: "39"
+                          - tooltip "tooltip"
+                      - button "Меню действий" [ref=e1175]
+                  - link "Lofi Girl • 2 дня назад Black Friday has started on Lofi Girl Shop! From November 20 to 30, enjoy exclusive deals at lofigirlshop.com! - Unlock bigger discounts the more items you add to your cart - Buy a Lofi Pro now and get 25% off a selection of vinyl records - Free shipping when you buy 3 or more records Start shopping now at https://lofigirlshop.com Поставить отметку \"Нравится\". Эта запись понравилась 542 пользователям. tooltip 542 отметки \"Нравится\" Поставить отметку \"Не нравится\" tooltip Поделиться tooltip 5 комментариев tooltip Меню действий" [ref=e1180] [cursor=pointer]:
+                    - generic [ref=e1181]:
+                      - link [aria-hidden] [ref=e1183]:
+                        - /url: /@LofiGirl
+                      - link "Lofi Girl" [ref=e1186]:
+                        - /url: /@LofiGirl
+                      - generic [ref=e1187]: •
+                      - link "2 дня назад" [ref=e1189]:
+                        - /url: /post/UgkxS8Qn2Iq5mkwHeeZVnEFIQxOMs9GPs7u9
+                    - generic [ref=e1190]:
+                      - generic [ref=e1192]:
+                        - text: Black Friday has started on Lofi Girl Shop! From November 20 to 30, enjoy exclusive deals at lofigirlshop.com! - Unlock bigger discounts the more items you add to your cart - Buy a Lofi Pro now and get 25% off a selection of vinyl records - Free shipping when you buy 3 or more records Start shopping now at
+                        - link "https://lofigirlshop.com" [ref=e1193]:
+                          - /url: https://www.youtube.com/redirect?event=backstage_event&redir_token=QUlxb01IYmw5Y3Rjbk9IWldubzNwWFgwbGVGbXxBQnJ0NjltYkJlLUwxbnp5TkJGaVFJYjB2ZXBscFpYNmIxMXBpTmFXa05uRU1oVnMtV3Z1RDlrZDRSX2c2S3dselh3OXk3dUo2eEI0eXBQVnhPR0hCYkJwaEYxcEJ5UG1MNWFQ&q=https%3A%2F%2Flofigirlshop.com%2F
+                      - generic [ref=e1194]:
+                        - group
+                    - generic [ref=e1198]:
+                      - generic [ref=e1200]:
+                        - generic [ref=e1201]:
+                          - button "Поставить отметку \"Нравится\". Эта запись понравилась 542 пользователям." [ref=e1203]
+                          - tooltip "tooltip"
+                        - generic "542 отметки \"Нравится\"" [ref=e1207]: "542"
+                        - generic [ref=e1208]:
+                          - button "Поставить отметку \"Не нравится\"" [ref=e1210]
+                          - tooltip "tooltip"
+                        - generic [ref=e1215]:
+                          - button "Поделиться" [ref=e1217]
+                          - tooltip "tooltip"
+                        - generic [ref=e1222]:
+                          - link "5 комментариев" [ref=e1224]:
+                            - /url: /post/UgkxS8Qn2Iq5mkwHeeZVnEFIQxOMs9GPs7u9
+                            - generic: "5"
+                          - tooltip "tooltip"
+                      - button "Меню действий" [ref=e1231]
+                  - 'link "Lofi Girl • 3 дня назад me wanting to post about cold season, soft blankets, and hot drinks. my southern hemisphere followers: CAN YOU NOT?? Поставить отметку \"Нравится\". Эта запись понравилась 1 001 пользователю. tooltip 1 тыс. отметок \"Нравится\" Поставить отметку \"Не нравится\" tooltip Поделиться tooltip 37 комментариев tooltip Меню действий" [ref=e1236] [cursor=pointer]':
+                    - generic [ref=e1237]:
+                      - link [aria-hidden] [ref=e1239]:
+                        - /url: /@LofiGirl
+                      - link "Lofi Girl" [ref=e1242]:
+                        - /url: /@LofiGirl
+                      - generic [ref=e1243]: •
+                      - link "3 дня назад" [ref=e1245]:
+                        - /url: /post/UgkxYEe4yqsTM9klRGRs-A9RUZ1yYtrRT4D9
+                    - generic [ref=e1246]:
+                      - generic [ref=e1247]: "me wanting to post about cold season, soft blankets, and hot drinks. my southern hemisphere followers: CAN YOU NOT??"
+                      - generic:
+                        - group
+                    - generic [ref=e1249]:
+                      - generic [ref=e1251]:
+                        - generic [ref=e1252]:
+                          - button "Поставить отметку \"Нравится\". Эта запись понравилась 1 001 пользователю." [ref=e1254]
+                          - tooltip "tooltip"
+                        - generic "1 тыс. отметок \"Нравится\"" [ref=e1258]: 1 тыс.
+                        - generic [ref=e1259]:
+                          - button "Поставить отметку \"Не нравится\"" [ref=e1261]
+                          - tooltip "tooltip"
+                        - generic [ref=e1266]:
+                          - button "Поделиться" [ref=e1268]
+                          - tooltip "tooltip"
+                        - generic [ref=e1273]:
+                          - link "37 комментариев" [ref=e1275]:
+                            - /url: /post/UgkxYEe4yqsTM9klRGRs-A9RUZ1yYtrRT4D9
+                            - generic: "37"
+                          - tooltip "tooltip"
+                      - button "Меню действий" [ref=e1282]
+                  - link "Lofi Girl • 3 дня назад wanna duo? 🎨 shotatantan (IG) Поставить отметку \"Нравится\". Эта запись понравилась 2 381 пользователю. tooltip 2,3 тыс. отметок \"Нравится\" Поставить отметку \"Не нравится\" tooltip Поделиться tooltip 53 комментария tooltip Меню действий" [ref=e1287] [cursor=pointer]:
+                    - generic [ref=e1288]:
+                      - link [aria-hidden] [ref=e1290]:
+                        - /url: /@LofiGirl
+                      - link "Lofi Girl" [ref=e1293]:
+                        - /url: /@LofiGirl
+                      - generic [ref=e1294]: •
+                      - link "3 дня назад" [ref=e1296]:
+                        - /url: /post/UgkxI6_-pmTvLeTgy5hDXMJB1A4cane4eH80
+                    - generic [ref=e1297]:
+                      - generic [ref=e1298]: wanna duo? 🎨 shotatantan (IG)
+                      - generic [ref=e1300]:
+                        - group
+                    - generic [ref=e1304]:
+                      - generic [ref=e1306]:
+                        - generic [ref=e1307]:
+                          - button "Поставить отметку \"Нравится\". Эта запись понравилась 2 381 пользователю." [ref=e1309]
+                          - tooltip "tooltip"
+                        - generic "2,3 тыс. отметок \"Нравится\"" [ref=e1313]: 2,3 тыс.
+                        - generic [ref=e1314]:
+                          - button "Поставить отметку \"Не нравится\"" [ref=e1316]
+                          - tooltip "tooltip"
+                        - generic [ref=e1321]:
+                          - button "Поделиться" [ref=e1323]
+                          - tooltip "tooltip"
+                        - generic [ref=e1328]:
+                          - link "53 комментария" [ref=e1330]:
+                            - /url: /post/UgkxI6_-pmTvLeTgy5hDXMJB1A4cane4eH80
+                            - generic: "53"
+                          - tooltip "tooltip"
+                      - button "Меню действий" [ref=e1337]
+                - button "Далее" [ref=e1343] [cursor=pointer]
+            - generic [ref=e1348] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1349]:
+                - /url: /watch?v=rFZHOHl-L8A&pp=ygUEbG9maQ%3D%3D
+                - generic [ref=e1350]: В ЭФИРЕ
+              - generic [ref=e1361]:
+                - generic [ref=e1362]:
+                  - heading [level=3] [ref=e1363]:
+                    - link "lofi hip hop radio 📚 beats to relax/study to" [ref=e1364]:
+                      - /url: /watch?v=rFZHOHl-L8A&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e1366]:
+                    - group [ref=e1367]:
+                      - generic [ref=e1368]:
+                        - button "Перейти на канал \"Lofi Girl\"" [ref=e1374]
+                        - link "Lofi Girl" [ref=e1380]:
+                          - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                      - generic "Официальный канал исполнителя" [ref=e1381]
+                      - 'generic "Зрителей: 10 тысяч" [ref=e1384]': "Зрителей: 10 тыс."
+                    - group [ref=e1385]
+                    - group [ref=e1386]:
+                      - generic [ref=e1387]: "Holiday season is approaching 2026 Christmas playlist available now: https://lnk.to/Christmas_lofi02 | Listen on Spotify, ..."
+                    - group [ref=e1388]
+                    - group [ref=e1389]:
+                      - generic [ref=e1390]: 22 товара
+                - button "Ещё" [ref=e1399]
+            - generic [ref=e1411] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1412]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CUYZa_moIa5PAFeGqxdQPvOKj0AXn1YH0igGT7KmRwRawkB8QAyAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG8-eb5RKgDBMgDCqoErgJP0GUZ8hFW1JRzcVgynAlZz0KxoJB6ayC3fysugb6t1-KNYaIr_MwfwUg4URIURgx7Mi_80mUeHulS-cnlH-E68HKzxYdG10W8ZErMCBiI0SnA4QoBViv4E1T5vH0uLyfHH6eFERHdlu0C0VWayqkjpxH9-f7jPPfZxJPn0jwZi4qTvYGoZjgBlW3jfDa4ZolCoRgR-oARYrPRm4QGjPCHU6PIydPxTKHq6K-9G4euU6_okEGhJYfXy0Wy3hNO7wkwpp8TbSMd4nhXXDA5yZTBI4g4HAhHeUq13omzDiJe-bX5uR834dXctvJe0vzxCcaKGhY_BOlkYQnqvwPYii2j_DiqP-0LPr_ybyieI6q5VmT3W7dsjaQPjz7ynGbnyssAy3CvSHAhleRUowJfn4gFrs-ikFuSBQgIE3iZiLuEIKAGoQGAB7yxt9kfiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAt0VzczTF9mUmxrQagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQbEJWEuQ3CRUBIbICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKEIC4u7-Q1oHBMxICAQMaDRiuz6KQWyDOksCF_wVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NjE3NDgxNDK4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHd6nq8-t5Nq8c-y_FVKOFZ3cUG8diEIDc0oa5bWP7F2Xo9HqMBqxoRoCtgAQAvD_BwE&num=3&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2iXSSbpvGAZ_Cj28RXqbn_ClXt7g&ctype=110&video_id=tW73L_fRlkA&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - button [aria-hidden] [ref=e1418]
+              - generic [ref=e1422]:
+                - generic [ref=e1423]:
+                  - generic [ref=e1424]:
+                    - link "rest under the northern lights" [ref=e1427]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CUYZa_moIa5PAFeGqxdQPvOKj0AXn1YH0igGT7KmRwRawkB8QAyAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG8-eb5RKgDBMgDCqoErgJP0GUZ8hFW1JRzcVgynAlZz0KxoJB6ayC3fysugb6t1-KNYaIr_MwfwUg4URIURgx7Mi_80mUeHulS-cnlH-E68HKzxYdG10W8ZErMCBiI0SnA4QoBViv4E1T5vH0uLyfHH6eFERHdlu0C0VWayqkjpxH9-f7jPPfZxJPn0jwZi4qTvYGoZjgBlW3jfDa4ZolCoRgR-oARYrPRm4QGjPCHU6PIydPxTKHq6K-9G4euU6_okEGhJYfXy0Wy3hNO7wkwpp8TbSMd4nhXXDA5yZTBI4g4HAhHeUq13omzDiJe-bX5uR834dXctvJe0vzxCcaKGhY_BOlkYQnqvwPYii2j_DiqP-0LPr_ybyieI6q5VmT3W7dsjaQPjz7ynGbnyssAy3CvSHAhleRUowJfn4gFrs-ikFuSBQgIE3iZiLuEIKAGoQGAB7yxt9kfiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAt0VzczTF9mUmxrQagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQbEJWEuQ3CRUBIbICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKEIC4u7-Q1oHBMxICAQMaDRiuz6KQWyDOksCF_wVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NjE3NDgxNDK4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHd6nq8-t5Nq8c-y_FVKOFZ3cUG8diEIDc0oa5bWP7F2Xo9HqMBqxoRoCtgAQAvD_BwE&num=3&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2iXSSbpvGAZ_Cj28RXqbn_ClXt7g&ctype=110&video_id=tW73L_fRlkA&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - link "Calm dark fantasy music for sleep and study" [ref=e1430]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CUYZa_moIa5PAFeGqxdQPvOKj0AXn1YH0igGT7KmRwRawkB8QAyAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG8-eb5RKgDBMgDCqoErgJP0GUZ8hFW1JRzcVgynAlZz0KxoJB6ayC3fysugb6t1-KNYaIr_MwfwUg4URIURgx7Mi_80mUeHulS-cnlH-E68HKzxYdG10W8ZErMCBiI0SnA4QoBViv4E1T5vH0uLyfHH6eFERHdlu0C0VWayqkjpxH9-f7jPPfZxJPn0jwZi4qTvYGoZjgBlW3jfDa4ZolCoRgR-oARYrPRm4QGjPCHU6PIydPxTKHq6K-9G4euU6_okEGhJYfXy0Wy3hNO7wkwpp8TbSMd4nhXXDA5yZTBI4g4HAhHeUq13omzDiJe-bX5uR834dXctvJe0vzxCcaKGhY_BOlkYQnqvwPYii2j_DiqP-0LPr_ybyieI6q5VmT3W7dsjaQPjz7ynGbnyssAy3CvSHAhleRUowJfn4gFrs-ikFuSBQgIE3iZiLuEIKAGoQGAB7yxt9kfiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAt0VzczTF9mUmxrQagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQbEJWEuQ3CRUBIbICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKEIC4u7-Q1oHBMxICAQMaDRiuz6KQWyDOksCF_wVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NjE3NDgxNDK4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHd6nq8-t5Nq8c-y_FVKOFZ3cUG8diEIDc0oa5bWP7F2Xo9HqMBqxoRoCtgAQAvD_BwE&num=3&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2iXSSbpvGAZ_Cj28RXqbn_ClXt7g&ctype=110&video_id=tW73L_fRlkA&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - generic [ref=e1431]:
+                      - button "The Weary Knight Lofi" [ref=e1435]
+                      - generic [ref=e1439]:
+                        - generic [ref=e1440]: Реклама
+                        - text: ·
+                      - generic [ref=e1441]: The Weary Knight Lofi
+                  - button "Центр управления рекламой" [ref=e1445]
+                - generic [ref=e1451]:
+                  - link "Смотреть" [ref=e1454]:
+                    - /url: /watch?v=tW73L_fRlkA
+                  - link "Открыть сайт" [ref=e1458]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CUYZa_moIa5PAFeGqxdQPvOKj0AXn1YH0igGT7KmRwRawkB8QAyAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG8-eb5RKgDBMgDCqoErgJP0GUZ8hFW1JRzcVgynAlZz0KxoJB6ayC3fysugb6t1-KNYaIr_MwfwUg4URIURgx7Mi_80mUeHulS-cnlH-E68HKzxYdG10W8ZErMCBiI0SnA4QoBViv4E1T5vH0uLyfHH6eFERHdlu0C0VWayqkjpxH9-f7jPPfZxJPn0jwZi4qTvYGoZjgBlW3jfDa4ZolCoRgR-oARYrPRm4QGjPCHU6PIydPxTKHq6K-9G4euU6_okEGhJYfXy0Wy3hNO7wkwpp8TbSMd4nhXXDA5yZTBI4g4HAhHeUq13omzDiJe-bX5uR834dXctvJe0vzxCcaKGhY_BOlkYQnqvwPYii2j_DiqP-0LPr_ybyieI6q5VmT3W7dsjaQPjz7ynGbnyssAy3CvSHAhleRUowJfn4gFrs-ikFuSBQgIE3iZiLuEIKAGoQGAB7yxt9kfiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAt0VzczTF9mUmxrQagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQbEJWEuQ3CRUBIbICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKEIC4u7-Q1oHBMxICAQMaDRiuz6KQWyDOksCF_wVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDang0Uk9TcHdXWnMxQS13dUxxWkMyQT9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NjE3NDgxNDK4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHd6nq8-t5Nq8c-y_FVKOFZ3cUG8diEIDc0oa5bWP7F2Xo9HqMBqxoRoCtgAQAvD_BwE&num=3&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_2iXSSbpvGAZ_Cj28RXqbn_ClXt7g&ctype=110&video_id=tW73L_fRlkA&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+            - generic [ref=e1461] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1462]:
+                - /url: /watch?v=sF80I-TQiW0&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e1468]:
+                  - generic [aria-hidden] [ref=e1472]: 11:53:45
+              - generic [ref=e1474]:
+                - generic [ref=e1475]:
+                  - heading [level=3] [ref=e1476]:
+                    - link "90's Chill Lofi ☕️ Study Music Lofi Rain Chillhop Beats ☔️ Lofi Rain Playlist 11 часов 53 минуты" [ref=e1477]:
+                      - /url: /watch?v=sF80I-TQiW0&pp=ygUEbG9maQ%3D%3D
+                      - text: 90's Chill Lofi ☕️ Study Music Lofi Rain Chillhop Beats ☔️ Lofi Rain Playlist
+                  - generic [ref=e1479]:
+                    - group [ref=e1480]:
+                      - generic [ref=e1481]:
+                        - button "Перейти на канал \"The Japanese Town\"" [ref=e1487]
+                        - link "The Japanese Town" [ref=e1493]:
+                          - /url: /@TheJapaneseTown-jt6fy
+                      - generic "32 миллиона просмотров" [ref=e1497]: 32 млн
+                      - generic "Трансляция закончилась 2 года назад" [ref=e1498]: Трансляция закончилась 2 г. назад
+                    - group [ref=e1499]
+                    - group [ref=e1500]:
+                      - generic [ref=e1501]: The Japanese Town is dedicated for lofi beats & lofi rain music. We present relaxing rain Atmosphere and lofi ambience which is ...
+                    - group [ref=e1502]
+                    - group [ref=e1503]:
+                      - generic [ref=e1504]: 4K
+                - button "Ещё" [ref=e1510]
+            - generic [ref=e1515] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1516]:
+                - /url: /watch?v=TfWotiyXGfI&pp=ygUEbG9maQ%3D%3D
+                - generic [ref=e1517]: В ЭФИРЕ
+              - generic [ref=e1528]:
+                - generic [ref=e1529]:
+                  - heading [level=3] [ref=e1530]:
+                    - link "1990s Lofi City 🌂A Cozy Balcony Between Two Times 🎼 Lofi Rain Playlist" [ref=e1531]:
+                      - /url: /watch?v=TfWotiyXGfI&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e1533]:
+                    - group [ref=e1534]:
+                      - generic [ref=e1535]:
+                        - button "Перейти на канал \"Retro-Rhythm\"" [ref=e1541]
+                        - link "Retro-Rhythm" [ref=e1547]:
+                          - /url: /@retrorhythm-on
+                      - 'generic "Зрителей: 283" [ref=e1548]'
+                    - group [ref=e1549]
+                    - group [ref=e1550]:
+                      - generic [ref=e1551]: 1990s Lofi City A Cozy Balcony Between Two Times Lofi Rain Playlist Retro-Rhythm is dedicated for lofi beats & lofi rain ...
+                - button "Ещё" [ref=e1554]
+            - generic [ref=e1559] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1560]:
+                - /url: /watch?v=yf5NOyy1SXU&pp=ygUEbG9maQ%3D%3D
+                - generic [ref=e1561]: В ЭФИРЕ
+              - generic [ref=e1572]:
+                - generic [ref=e1573]:
+                  - heading [level=3] [ref=e1574]:
+                    - link "Soft Lofi Room 🎧 Уютное место для учебы и отдыха" [ref=e1575]:
+                      - /url: /watch?v=yf5NOyy1SXU&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e1577]:
+                    - group [ref=e1578]:
+                      - generic [ref=e1579]:
+                        - button "Перейти на канал \"Lofi Tone Art\"" [ref=e1585]
+                        - link "Lofi Tone Art" [ref=e1591]:
+                          - /url: /@Lo-fi_chill_mix
+                      - 'generic "Зрителей: 339" [ref=e1592]'
+                    - group [ref=e1593]
+                    - group [ref=e1594]:
+                      - generic [ref=e1595]: Это твой маленький уютный уголок — место, где можно расслабиться, подумать или просто перевести дух. Спокойные лоу-фай биты ...
+                - button "Ещё" [ref=e1598]
+            - generic [ref=e1603] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1604]:
+                - /url: /watch?v=82ujdQBjpDQ&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e1610]:
+                  - generic [aria-hidden] [ref=e1614]: 11:54:56
+              - generic [ref=e1616]:
+                - generic [ref=e1617]:
+                  - heading [level=3] [ref=e1618]:
+                    - link "Quiet Solitude - Lofi Song ~ Lofi hip hop mix ~ Stress Relief / Relaxing Music / Smoke & Chill 11 часов 54 минуты" [ref=e1619]:
+                      - /url: /watch?v=82ujdQBjpDQ&pp=ygUEbG9maQ%3D%3D
+                      - text: Quiet Solitude - Lofi Song ~ Lofi hip hop mix ~ Stress Relief / Relaxing Music / Smoke & Chill
+                  - generic [ref=e1621]:
+                    - group [ref=e1622]:
+                      - generic [ref=e1623]:
+                        - button "Перейти на канал \"Chilli High\"" [ref=e1629]
+                        - link "Chilli High" [ref=e1635]:
+                          - /url: /@chillimusic4402
+                      - generic "7,6 миллиона просмотров" [ref=e1639]: 7,6 млн
+                      - generic "Трансляция закончилась 2 года назад" [ref=e1640]: Трансляция закончилась 2 г. назад
+                    - group [ref=e1641]
+                    - group [ref=e1642]:
+                      - generic [ref=e1643]: "Quiet Solitude - Lofi Song ~ Lofi hip hop mix ~ Stress Relief / Relaxing Music / Smoke & Chill | Chilli High: ..."
+                    - group [ref=e1644]
+                    - group [ref=e1645]:
+                      - generic [ref=e1646]: 4K
+                - button "Ещё" [ref=e1652]
+            - generic [ref=e1657] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1658]:
+                - /url: /watch?v=JD-kMIpDfnY&pp=ygUEbG9maQ%3D%3D
+                - generic [ref=e1659]: В ЭФИРЕ
+              - generic [ref=e1670]:
+                - generic [ref=e1671]:
+                  - heading [level=3] [ref=e1672]:
+                    - link "lofi hip hop radio 💤 beats to sleep/chill to" [ref=e1673]:
+                      - /url: /watch?v=JD-kMIpDfnY&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e1675]:
+                    - group [ref=e1676]:
+                      - generic [ref=e1677]:
+                        - button "Перейти на канал \"Lofi Girl\"" [ref=e1683]
+                        - link "Lofi Girl" [ref=e1689]:
+                          - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                      - generic "Официальный канал исполнителя" [ref=e1690]
+                      - 'generic "Зрителей: 2,4 тысячи" [ref=e1693]': "Зрителей: 2,4 тыс."
+                    - group [ref=e1694]
+                    - group [ref=e1695]:
+                      - generic [ref=e1696]: Listen on Spotify, Apple music and more → https://fanlink.tv/Lofi-Sleep | Lofi Girl on all social media ...
+                    - group [ref=e1697]
+                    - group [ref=e1698]:
+                      - generic [ref=e1699]: 22 товара
+                - button "Ещё" [ref=e1708]
+            - generic [ref=e1720] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1721]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CaDgv_moIa5PAFeGqxdQPvOKj0AWO4NuPiwGS-uaQ5xVkEAQgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABnYWDg0WoAwTIAwqqBK4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3k4tN6Jow4ibpKR-7kfN5eJ4rzyXtIWTOHHihoWPwTOe76UeoY5NM45xUULEWnteoaMYAxKzMuxQVZk91u3bL-wVuc-8pxm58q-LLdPr0hwIZXkW7xLVp-IBdufp4xbkgUICBN479SFjiCgBqEBgAedvdPiH4gHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB9XOG6gHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLX0FsZjZsUklLMHeoCAHSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFiwpd6Uk6aYA2ABmgkfaHR0cHM6Ly9zbm93eC5jb20vZW4tVVMvc25vd3BvZLEJJEEA4LFx1zvICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAga6AwV2aWdycdALEtIMAhAB2gwlCgoQwNiTrJrOi7wWEgIBAxoNGNufp4xbIIG2vJXuBUABSgIQH5oNARKqDQJERcgNAdINYmh0dHBzOi8vc25vd3guY29tL2VuLVVTL3Nub3dwb2Q_dXRtX2NvbnRlbnQ9ZGlyZWN0X2RlcG9zaXQmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0NDUzNDM1MzU1uBP___________8BiBQDsBQDwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFzo7wsxdnO4NuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHaVRPG5__BHONPvQM5cjeli05Qk1J0GkO5huNQjPEMyIoIK1nJSCfhoCQIoQAvD_BwE&num=4&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_27-WIxUxWlSOAyKNTz0aSUnv3fbQ&ctype=110&video_id=_Alf6lRIK0w&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - button [aria-hidden] [ref=e1727]
+              - generic [ref=e1731]:
+                - generic [ref=e1732]:
+                  - generic [ref=e1733]:
+                    - link "Recover over 90% of unprinted powder with SnowPod. Sign up for early bird launch alerts." [ref=e1736]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CaDgv_moIa5PAFeGqxdQPvOKj0AWO4NuPiwGS-uaQ5xVkEAQgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABnYWDg0WoAwTIAwqqBK4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3k4tN6Jow4ibpKR-7kfN5eJ4rzyXtIWTOHHihoWPwTOe76UeoY5NM45xUULEWnteoaMYAxKzMuxQVZk91u3bL-wVuc-8pxm58q-LLdPr0hwIZXkW7xLVp-IBdufp4xbkgUICBN479SFjiCgBqEBgAedvdPiH4gHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB9XOG6gHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLX0FsZjZsUklLMHeoCAHSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFiwpd6Uk6aYA2ABmgkfaHR0cHM6Ly9zbm93eC5jb20vZW4tVVMvc25vd3BvZLEJJEEA4LFx1zvICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAga6AwV2aWdycdALEtIMAhAB2gwlCgoQwNiTrJrOi7wWEgIBAxoNGNufp4xbIIG2vJXuBUABSgIQH5oNARKqDQJERcgNAdINYmh0dHBzOi8vc25vd3guY29tL2VuLVVTL3Nub3dwb2Q_dXRtX2NvbnRlbnQ9ZGlyZWN0X2RlcG9zaXQmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0NDUzNDM1MzU1uBP___________8BiBQDsBQDwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFzo7wsxdnO4NuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHaVRPG5__BHONPvQM5cjeli05Qk1J0GkO5huNQjPEMyIoIK1nJSCfhoCQIoQAvD_BwE&num=4&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_27-WIxUxWlSOAyKNTz0aSUnv3fbQ&ctype=110&video_id=_Alf6lRIK0w&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - link "SnowPod features a 40μm laser spot and 0.05mm accuracy for intricate metal creations." [ref=e1739]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CaDgv_moIa5PAFeGqxdQPvOKj0AWO4NuPiwGS-uaQ5xVkEAQgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABnYWDg0WoAwTIAwqqBK4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3k4tN6Jow4ibpKR-7kfN5eJ4rzyXtIWTOHHihoWPwTOe76UeoY5NM45xUULEWnteoaMYAxKzMuxQVZk91u3bL-wVuc-8pxm58q-LLdPr0hwIZXkW7xLVp-IBdufp4xbkgUICBN479SFjiCgBqEBgAedvdPiH4gHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB9XOG6gHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLX0FsZjZsUklLMHeoCAHSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFiwpd6Uk6aYA2ABmgkfaHR0cHM6Ly9zbm93eC5jb20vZW4tVVMvc25vd3BvZLEJJEEA4LFx1zvICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAga6AwV2aWdycdALEtIMAhAB2gwlCgoQwNiTrJrOi7wWEgIBAxoNGNufp4xbIIG2vJXuBUABSgIQH5oNARKqDQJERcgNAdINYmh0dHBzOi8vc25vd3guY29tL2VuLVVTL3Nub3dwb2Q_dXRtX2NvbnRlbnQ9ZGlyZWN0X2RlcG9zaXQmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0NDUzNDM1MzU1uBP___________8BiBQDsBQDwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFzo7wsxdnO4NuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHaVRPG5__BHONPvQM5cjeli05Qk1J0GkO5huNQjPEMyIoIK1nJSCfhoCQIoQAvD_BwE&num=4&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_27-WIxUxWlSOAyKNTz0aSUnv3fbQ&ctype=110&video_id=_Alf6lRIK0w&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - generic [ref=e1740]:
+                      - button "The Real Sam Prentice" [ref=e1744]
+                      - generic [ref=e1748]:
+                        - generic [ref=e1749]: Реклама
+                        - text: ·
+                      - generic [ref=e1750]: SnowX
+                  - button "Центр управления рекламой" [ref=e1754]
+                - generic [ref=e1760]:
+                  - link "Смотреть" [ref=e1763]:
+                    - /url: /watch?v=_Alf6lRIK0w
+                  - link "Подробнее" [ref=e1767]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CaDgv_moIa5PAFeGqxdQPvOKj0AWO4NuPiwGS-uaQ5xVkEAQgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABnYWDg0WoAwTIAwqqBK4CT9BlGfIRVtSUc3FYMpwJWc9CsaCQemsgt38rLoG-rdfijWGiK_zMH8FIOFESFEYMezIv_NJlHh7pUvnJ5R_hOvBys8WHRtdFvGRKzAgYiNEpwOEKAVYr-BNU-bx9Li8nxx-nhRER3ZbtAtFVmsqpI6cR_fn-4zz32cST59I8GYuKk72BqGY4AZVt43w2uGaJQqEYEfqAEWKz0ZuEBozwh1OjyMnT8Uyh6uivvRuHrlOv6JBBoSWH18tFst4TTu8JMKafE20jHeJ4V1wwOcmUwSOIOBwIR3k4tN6Jow4ibpKR-7kfN5eJ4rzyXtIWTOHHihoWPwTOe76UeoY5NM45xUULEWnteoaMYAxKzMuxQVZk91u3bL-wVuc-8pxm58q-LLdPr0hwIZXkW7xLVp-IBdufp4xbkgUICBN479SFjiCgBqEBgAedvdPiH4gHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB9XOG6gHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLX0FsZjZsUklLMHeoCAHSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFiwpd6Uk6aYA2ABmgkfaHR0cHM6Ly9zbm93eC5jb20vZW4tVVMvc25vd3BvZLEJJEEA4LFx1zvICRfICY8ByAnCAcgJlwKYCwG6C1kIAxAFGAQgBygBMBxAAUgAWH1gAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAga6AwV2aWdycdALEtIMAhAB2gwlCgoQwNiTrJrOi7wWEgIBAxoNGNufp4xbIIG2vJXuBUABSgIQH5oNARKqDQJERcgNAdINYmh0dHBzOi8vc25vd3guY29tL2VuLVVTL3Nub3dwb2Q_dXRtX2NvbnRlbnQ9ZGlyZWN0X2RlcG9zaXQmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0NDUzNDM1MzU1uBP___________8BiBQDsBQDwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFzo7wsxdnO4NuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHaVRPG5__BHONPvQM5cjeli05Qk1J0GkO5huNQjPEMyIoIK1nJSCfhoCQIoQAvD_BwE&num=4&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_27-WIxUxWlSOAyKNTz0aSUnv3fbQ&ctype=110&video_id=_Alf6lRIK0w&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+            - generic [ref=e1770] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1771]:
+                - /url: /watch?v=09K79_bD6w0&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e1777]:
+                  - generic [aria-hidden] [ref=e1781]: 3:02:30
+              - generic [ref=e1782]:
+                - generic [ref=e1783]:
+                  - generic [ref=e1784]:
+                    - heading [level=3] [ref=e1785]:
+                      - link "The silence of the night makes you stronger.｜Japanese Lo-fi Night 📼 Chill Beats for Study & Focus 3 часа 2 минуты" [ref=e1786]:
+                        - /url: /watch?v=09K79_bD6w0&pp=ygUEbG9maQ%3D%3D
+                        - text: The silence of the night makes you stronger.｜Japanese Lo-fi Night 📼 Chill Beats for Study & Focus
+                    - generic [ref=e1788]:
+                      - group [ref=e1789]:
+                        - generic [ref=e1790]:
+                          - button "Перейти на канал \"LoFi Tokyo\"" [ref=e1796]
+                          - link "LoFi Tokyo" [ref=e1802]:
+                            - /url: /channel/UCkK2B6D3imy6EnpqfrYm-5A
+                        - generic "Официальный канал исполнителя" [ref=e1803]
+                        - generic "3,7 миллиона просмотров" [ref=e1809]: 3,7 млн
+                        - generic "1 год назад" [ref=e1810]: 1 г. назад
+                      - group [ref=e1811]
+                      - group [ref=e1812]:
+                        - generic [ref=e1813]: We're bringing you another soothing mix to help you relax, study, or just enjoy. Don't forget to like, share, and subscribe for more ...
+                  - button "Ещё" [ref=e1816]
+                - generic [ref=e1824]:
+                  - generic [ref=e1825]:
+                    - generic [ref=e1827]: Эпизоды (32)
+                    - generic [ref=e1829]: Tokyo Dawn | Silent Veins | Tokyo Drift | Fading Lanterns | Tokyo Bloom | Hollow Steps | Tokyo Mirage | Vanished Glow | Tokyo Shadows | Broken Path | Tokyo Spectrum | Crimson Haze | Tokyo Memory | Shattered Lines | Tokyo Solitude | Blurred Horizon | Tokyo Lights | Withered Echo | Tokyo Waves | Static Bloom | Tokyo Reverie | Faint Signal | Tokyo Silence | Ashen Frame | Tokyo Currents | Distant Glow | Tokyo Trace | Phantom Lull | Tokyo Mosaic | Drift Horizon | Tokyo Whisper | Hollow Pulse
+                  - button "Ещё" [ref=e1832]
+            - generic [ref=e1837] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1838]:
+                - /url: /watch?v=4xDzrJKXOOY&pp=ygUEbG9maQ%3D%3D
+                - generic [ref=e1839]: В ЭФИРЕ
+              - generic [ref=e1850]:
+                - generic [ref=e1851]:
+                  - heading [level=3] [ref=e1852]:
+                    - link "synthwave radio 🌌 beats to chill/game to" [ref=e1853]:
+                      - /url: /watch?v=4xDzrJKXOOY&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e1855]:
+                    - group [ref=e1856]:
+                      - generic [ref=e1857]:
+                        - button "Перейти на канал \"Lofi Girl\"" [ref=e1863]
+                        - link "Lofi Girl" [ref=e1869]:
+                          - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                      - generic "Официальный канал исполнителя" [ref=e1870]
+                      - 'generic "Зрителей: 1,3 тысячи" [ref=e1873]': "Зрителей: 1,3 тыс."
+                    - group [ref=e1874]
+                    - group [ref=e1875]:
+                      - generic [ref=e1876]: Listen on Spotify, Apple music and more → https://fanlink.tv/ChillSynthwave | Subscribe to this channel for more synthwave ...
+                    - group [ref=e1877]
+                    - group [ref=e1878]:
+                      - generic [ref=e1879]: 22 товара
+                - button "Ещё" [ref=e1888]
+            - generic [ref=e1893] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1894]:
+                - /url: /watch?v=XbmvRfaufeE&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e1900]:
+                  - generic [aria-hidden] [ref=e1904]: 2:49:05
+              - generic [ref=e1906]:
+                - generic [ref=e1907]:
+                  - heading [level=3] [ref=e1908]:
+                    - link "Enjoy the quiet ☕🍃November coffee vibes & soft lofi beats to heal 2 часа 49 минут" [ref=e1909]:
+                      - /url: /watch?v=XbmvRfaufeE&pp=ygUEbG9maQ%3D%3D
+                      - text: Enjoy the quiet ☕🍃November coffee vibes & soft lofi beats to heal
+                  - generic [ref=e1911]:
+                    - group [ref=e1912]:
+                      - generic [ref=e1913]:
+                        - button "Перейти на канал \"Warm Melody\"" [ref=e1919]
+                        - link "Warm Melody" [ref=e1925]:
+                          - /url: /@zunzunmelody
+                      - generic "1,2 миллиона просмотров" [ref=e1929]: 1,2 млн
+                      - generic "6 месяцев назад" [ref=e1930]: 6 мес. назад
+                    - group [ref=e1931]
+                    - group [ref=e1932]:
+                      - generic [ref=e1933]: "Warm Melody: https://open.spotify.com/playlist/6mVDetC258pW59fI7mWDPZ?si=_2jzVOldTGqOrkWQkguiNw Hello my name is ..."
+                - button "Ещё" [ref=e1936]
+            - generic [ref=e1941] [cursor=pointer]:
+              - link [aria-hidden] [ref=e1942]:
+                - /url: /watch?v=UJs6__K7gSY&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e1948]:
+                  - generic [aria-hidden] [ref=e1952]: 8:00:28
+              - generic [ref=e1954]:
+                - generic [ref=e1955]:
+                  - heading [level=3] [ref=e1956]:
+                    - link "Bedtime Lofi 💤 8 hours of relaxing beats to sleep to 8 часов" [ref=e1957]:
+                      - /url: /watch?v=UJs6__K7gSY&pp=ygUEbG9maQ%3D%3D
+                      - text: Bedtime Lofi 💤 8 hours of relaxing beats to sleep to
+                  - generic [ref=e1959]:
+                    - group [ref=e1960]:
+                      - generic [ref=e1961]:
+                        - button "Перейти на канал \"Lofi Girl\"" [ref=e1967]
+                        - link "Lofi Girl" [ref=e1973]:
+                          - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                      - generic "Официальный канал исполнителя" [ref=e1974]
+                      - generic "8,5 миллиона просмотров" [ref=e1980]: 8,5 млн
+                      - generic "1 год назад" [ref=e1981]: 1 г. назад
+                    - group [ref=e1982]
+                    - group [ref=e1983]:
+                      - generic [ref=e1984]: Time to catch some z's with our brand-new 8hr sleep mix, perfect to help you unwind and guide you into deep sleep | Listen ...
+                    - group [ref=e1985]
+                    - group [ref=e1986]:
+                      - generic [ref=e1987]: 6 товаров
+                - button "Ещё" [ref=e1996]
+            - generic [ref=e2001] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2002]:
+                - /url: /watch?v=0sfDth4lMLc&pp=ygUEbG9maQ%3D%3D
+              - generic [ref=e2006]:
+                - generic [ref=e2007]:
+                  - heading [level=3] [ref=e2008]:
+                    - link "24/7 halloween ambience 🎃 spooky lofi to get chills to" [ref=e2009]:
+                      - /url: /watch?v=0sfDth4lMLc&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e2011]:
+                    - group [ref=e2012]:
+                      - generic [ref=e2013]:
+                        - button "Перейти на канал \"Lofi Girl\"" [ref=e2019]
+                        - link "Lofi Girl" [ref=e2025]:
+                          - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                      - generic "Официальный канал исполнителя" [ref=e2026]
+                      - generic "1,6 миллиона просмотров" [ref=e2032]: 1,6 млн
+                      - generic "1 месяц назад" [ref=e2033]: 1 мес. назад
+                    - group [ref=e2034]
+                    - group [ref=e2035]:
+                      - generic [ref=e2036]: Pumpkins carved and jack-o'-lanterns aglow, the spookiest night of the year is here! Tune into Lofi Girl's 24/7 radio for an ...
+                - button "Ещё" [ref=e2039]
+            - generic [ref=e2051] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2052]:
+                - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=C7wYd_moIa5PAFeGqxdQPvOKj0AX1jf33igHyj4iGwxZkEAUgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABy8r4zgGpAnKPd5NiH7Q-qAMEyAMKqgSvAk_QZRnyEVbUlHNxWDKcCVnPQrGgkHprILd_Ky6Bvq3X4o1hoiv8zB_BSDhREhRGDHsyL_zSZR4e6VL5yeUf4TrwcrPFh0bXRbxkSswIGIjRKcDhCgFWK_gTVPm8fS4vJ8cfp4UREd2W7QLRVZrKqSOnEf35_uM899nEk-fSPBmLipO9gahmOAGVbeN8NrhmiUKhGBH6gBFis9GbhAaM8IdTo8jJ0_FMoeror70bh65Tr-iQQaElh9fLRbLeE07vCTCmnxNtIx3ieFdcMDnJlMEjiDgcCEd5f7LeiaMOIiqzus-BHze-wcqD0F7SAJ1ixYoaFj8EqxAdD-q_Atj7K9nUGqpr0GBqtvIKed0oqrmETNVbvn0csmv90uq-ZuveNCqEXkxZUiGb8q-JWUoOeogFtcKKjVuSBQgIE3jGnK2xAqAGoQGAB521h7ECiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtFNXVpQlJKdDZJSagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLd7EJ7BLdS8lv7QnICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKENCwiLeUtabLcRICAQMaDRi1woqNWyCb3cen_AVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLdz9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NTUwNjE4MTO4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdbcKhzVuCRr-tkdBSEzsth5QPE4nUS7OpTu7I1ihkw3_TTnBWbaHhoCBGIQAvD_BwE&num=5&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3w-Cvq_wejLrLJsjZgzrJRMhyC9Q&ctype=110&video_id=E5uiBRJt6II&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - button [aria-hidden] [ref=e2058]
+              - generic [ref=e2062]:
+                - generic [ref=e2063]:
+                  - generic [ref=e2064]:
+                    - link "Inside a Moon Lounge | Relaxing Classical Music for Sleep Relaxation (4k) | Ad Free" [ref=e2067]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=C7wYd_moIa5PAFeGqxdQPvOKj0AX1jf33igHyj4iGwxZkEAUgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABy8r4zgGpAnKPd5NiH7Q-qAMEyAMKqgSvAk_QZRnyEVbUlHNxWDKcCVnPQrGgkHprILd_Ky6Bvq3X4o1hoiv8zB_BSDhREhRGDHsyL_zSZR4e6VL5yeUf4TrwcrPFh0bXRbxkSswIGIjRKcDhCgFWK_gTVPm8fS4vJ8cfp4UREd2W7QLRVZrKqSOnEf35_uM899nEk-fSPBmLipO9gahmOAGVbeN8NrhmiUKhGBH6gBFis9GbhAaM8IdTo8jJ0_FMoeror70bh65Tr-iQQaElh9fLRbLeE07vCTCmnxNtIx3ieFdcMDnJlMEjiDgcCEd5f7LeiaMOIiqzus-BHze-wcqD0F7SAJ1ixYoaFj8EqxAdD-q_Atj7K9nUGqpr0GBqtvIKed0oqrmETNVbvn0csmv90uq-ZuveNCqEXkxZUiGb8q-JWUoOeogFtcKKjVuSBQgIE3jGnK2xAqAGoQGAB521h7ECiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtFNXVpQlJKdDZJSagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLd7EJ7BLdS8lv7QnICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKENCwiLeUtabLcRICAQMaDRi1woqNWyCb3cen_AVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLdz9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NTUwNjE4MTO4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdbcKhzVuCRr-tkdBSEzsth5QPE4nUS7OpTu7I1ihkw3_TTnBWbaHhoCBGIQAvD_BwE&num=5&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3w-Cvq_wejLrLJsjZgzrJRMhyC9Q&ctype=110&video_id=E5uiBRJt6II&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - link "Settle into a quiet lounge on the Moon. A fireplace flickers beside …" [ref=e2070]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=C7wYd_moIa5PAFeGqxdQPvOKj0AX1jf33igHyj4iGwxZkEAUgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABy8r4zgGpAnKPd5NiH7Q-qAMEyAMKqgSvAk_QZRnyEVbUlHNxWDKcCVnPQrGgkHprILd_Ky6Bvq3X4o1hoiv8zB_BSDhREhRGDHsyL_zSZR4e6VL5yeUf4TrwcrPFh0bXRbxkSswIGIjRKcDhCgFWK_gTVPm8fS4vJ8cfp4UREd2W7QLRVZrKqSOnEf35_uM899nEk-fSPBmLipO9gahmOAGVbeN8NrhmiUKhGBH6gBFis9GbhAaM8IdTo8jJ0_FMoeror70bh65Tr-iQQaElh9fLRbLeE07vCTCmnxNtIx3ieFdcMDnJlMEjiDgcCEd5f7LeiaMOIiqzus-BHze-wcqD0F7SAJ1ixYoaFj8EqxAdD-q_Atj7K9nUGqpr0GBqtvIKed0oqrmETNVbvn0csmv90uq-ZuveNCqEXkxZUiGb8q-JWUoOeogFtcKKjVuSBQgIE3jGnK2xAqAGoQGAB521h7ECiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtFNXVpQlJKdDZJSagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLd7EJ7BLdS8lv7QnICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKENCwiLeUtabLcRICAQMaDRi1woqNWyCb3cen_AVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLdz9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NTUwNjE4MTO4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdbcKhzVuCRr-tkdBSEzsth5QPE4nUS7OpTu7I1ihkw3_TTnBWbaHhoCBGIQAvD_BwE&num=5&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3w-Cvq_wejLrLJsjZgzrJRMhyC9Q&ctype=110&video_id=E5uiBRJt6II&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                    - generic [ref=e2071]:
+                      - button "DreamNook" [ref=e2075]
+                      - generic [ref=e2079]:
+                        - generic [ref=e2080]: Реклама
+                        - text: ·
+                      - generic [ref=e2081]: DreamNook
+                  - button "Центр управления рекламой" [ref=e2085]
+                - generic [ref=e2091]:
+                  - link "Смотреть" [ref=e2094]:
+                    - /url: /watch?v=E5uiBRJt6II
+                  - link "Открыть сайт" [ref=e2098]:
+                    - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=C7wYd_moIa5PAFeGqxdQPvOKj0AX1jf33igHyj4iGwxZkEAUgAGCVyp6CsAeCARdjYS1wdWItNjIxOTgxMTc0NzA0OTM3MaABy8r4zgGpAnKPd5NiH7Q-qAMEyAMKqgSvAk_QZRnyEVbUlHNxWDKcCVnPQrGgkHprILd_Ky6Bvq3X4o1hoiv8zB_BSDhREhRGDHsyL_zSZR4e6VL5yeUf4TrwcrPFh0bXRbxkSswIGIjRKcDhCgFWK_gTVPm8fS4vJ8cfp4UREd2W7QLRVZrKqSOnEf35_uM899nEk-fSPBmLipO9gahmOAGVbeN8NrhmiUKhGBH6gBFis9GbhAaM8IdTo8jJ0_FMoeror70bh65Tr-iQQaElh9fLRbLeE07vCTCmnxNtIx3ieFdcMDnJlMEjiDgcCEd5f7LeiaMOIiqzus-BHze-wcqD0F7SAJ1ixYoaFj8EqxAdD-q_Atj7K9nUGqpr0GBqtvIKed0oqrmETNVbvn0csmv90uq-ZuveNCqEXkxZUiGb8q-JWUoOeogFtcKKjVuSBQgIE3jGnK2xAqAGoQGAB521h7ECiAcBkAcCqAelz7ECqAfnnbECqAfonbECqAeD9rECqAf507ECqAfJ2rECqAep4LECqAeo0huoB7HcG6gHsJuxAqgH_bKxAqgHyM-xAqgHyc-xAqgH_NWxAqgH-9WxAqgHjNaxAqgHi9axAqgHmuKxAqgHm-KxAqgHnuqxAqgHn-qxAqgH-OuxAqgHvOqxAqgH7_GxAqgH_K-xAqgH1c4bqAe-2bECqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtFNXVpQlJKdDZJSagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWLCl3pSTppgDYAGaCThodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLd7EJ7BLdS8lv7QnICRfICY8ByAnCAZgLAboLWQgDEAUYBCAHKAEwHEABSABYfWAAaABwAYgBAJgBAaIBJwocCAAgASgD2rgEEjIQOg4KDCgwSLu__4aAD5gZAdABAagCBcACAtgBCIACAYgCBboDBXZpZ3Jx0AsSogxBIAFIAWIYChZjb20uZ29vZ2xlLmlvcy55b3V0dWJlahwKGmNvbS5nb29nbGUuYW5kcm9pZC55b3V0dWJleAGIAQHSDAIQAdoMJQoKENCwiLeUtabLcRICAQMaDRi1woqNWyCb3cen_AVAAUoCEB-aDQESqg0CREXIDQHSDWBodHRwczovL3d3dy55b3V0dWJlLmNvbS9jaGFubmVsL1VDWkNTSzV3UGZDWngzQ2RoQ09ydGNLdz9nYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NTUwNjE4MTO4E____________wGwFAPAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAboXBigAMAA4AdAYAfAYAcIZAggB&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHdbcKhzVuCRr-tkdBSEzsth5QPE4nUS7OpTu7I1ihkw3_TTnBWbaHhoCBGIQAvD_BwE&num=5&cid=CAESvAHg9mUqEn4acifaciI4lr6LOr0uzgImpqpJjhGiR234ftkYDnDeGl3proXtZ_bVUSYfWSsXE-Cw218Yym0TgsWW77mZESPZrLmEh_UxS3UPx60bK6gTxDXEYL9c3gKZXC3586yTEl-GD4hcqoIKf9Um6eKOd-QaJen6yCeeVo26kV8MxJJ4dhB72EWz_8s2PIv1tb6m4ikQXutZW3Gl4nOeGqONKnuo6Pcfb25SoK1MmBKSxbDfSDulCqGMHQ&ad_cpn=%5BCPN%5D&sig=AOD64_3w-Cvq_wejLrLJsjZgzrJRMhyC9Q&ctype=110&video_id=E5uiBRJt6II&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+            - generic [ref=e2101] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2102]:
+                - /url: /watch?v=_jH2oTNRe7g&pp=ygUEbG9madIHCQkQCAGHKiGM7w%3D%3D
+                - img [ref=e2108]:
+                  - generic [aria-hidden] [ref=e2112]: 1:04:42
+              - generic [ref=e2113]:
+                - generic [ref=e2114]:
+                  - generic [ref=e2115]:
+                    - heading [level=3] [ref=e2116]:
+                      - link "cozy autumn music 🍂 lofi beats to study / relax to 1 час 4 минуты" [ref=e2117]:
+                        - /url: /watch?v=_jH2oTNRe7g&pp=ygUEbG9madIHCQkQCAGHKiGM7w%3D%3D
+                        - text: cozy autumn music 🍂 lofi beats to study / relax to
+                    - generic [ref=e2119]:
+                      - group [ref=e2120]:
+                        - generic [ref=e2121]:
+                          - button "Перейти на канал \"Lofi Girl\"" [ref=e2127]
+                          - link "Lofi Girl" [ref=e2133]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                        - generic "Официальный канал исполнителя" [ref=e2134]
+                        - generic "2,3 миллиона просмотров" [ref=e2140]: 2,3 млн
+                        - generic "1 месяц назад" [ref=e2141]: 1 мес. назад
+                      - group [ref=e2142]
+                      - group [ref=e2143]:
+                        - generic [ref=e2144]: Crisp air, warm drinks, and gentle beats. Wrap yourself in the soft warmth of autumn lofi. | Listen on Spotify, Apple music and ...
+                  - button "Ещё" [ref=e2147]
+                - generic [ref=e2155]:
+                  - generic [ref=e2156]:
+                    - generic [ref=e2158]: Эпизоды (28)
+                    - generic [ref=e2160]: Odd Panda, Nadav Cohen, Jfab - hidden highlands | Dosi, tulki - sinking in thoughts | ZENDR, Comodo - Falling Leaves | Casiio, No Spirit - Leaves let go | anbuu - lurelin village | dennisivnvc, Dcat - Sunday in Kyoto | early garden, foli - amber glow | lucid keys, towerz - looking back | Swink - Momiji | meadowy - overcast | xander., Lazlow - bluebells | flowray - echoes of summer | Gatz2gatz, ØDYSSEE - all I want | amies - Blurred | Buttersweet, Alto - changes | softy, Slo Loris - Strudel | Hoogway - Seasons | Sleepermane - passing | Klemsis, Nothingtosay - Amber static | Screen Jazzmaster - Silent Leaves | Blue Wednesday - Iowa | hotpotatoes, Sheath - Late August | bashful, deja blue - closer to you | Enluv, Dom Lawrence, Homson - mahogany | Laffey, Aso - where did the time go | sepia tones, hubie - horsin around | lov sum, Beach Pomodoros - sienna | morningtime - scree
+                  - button "Ещё" [ref=e2163]
+            - generic [ref=e2168] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2169]:
+                - /url: /watch?v=6ThvF81lMBI&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e2175]:
+                  - generic [aria-hidden] [ref=e2179]: 11:55:00
+              - generic [ref=e2181]:
+                - generic [ref=e2182]:
+                  - heading [level=3] [ref=e2183]:
+                    - link "Autumn Park Café ☕ Soft Lofi Coffee Glow 🍂 Calm Beats For Study, Work & Stress Relief. 11 часов 55 минут" [ref=e2184]:
+                      - /url: /watch?v=6ThvF81lMBI&pp=ygUEbG9maQ%3D%3D
+                      - text: Autumn Park Café ☕ Soft Lofi Coffee Glow 🍂 Calm Beats For Study, Work & Stress Relief.
+                  - generic [ref=e2186]:
+                    - group [ref=e2187]:
+                      - generic [ref=e2188]:
+                        - button "Перейти на канал \"W I N D\"" [ref=e2194]
+                        - link "W I N D" [ref=e2200]:
+                          - /url: /@windlofi.
+                      - generic "179 тысяч просмотров" [ref=e2204]: 179 тыс.
+                      - generic "Трансляция закончилась 3 месяца назад" [ref=e2205]: Трансляция закончилась 3 мес. назад
+                    - group [ref=e2206]
+                    - group [ref=e2207]:
+                      - generic [ref=e2208]: "W I N D: https://open.spotify.com/playlist/42osoxBtcCiqNFv0lXTKKC Autumn Park Café ☕ Soft Lofi Coffee Glow Calm Beats For ..."
+                - button "Ещё" [ref=e2211]
+            - generic [ref=e2216] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2217]:
+                - /url: /watch?v=fsPRybb-xXg&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e2223]:
+                  - generic [aria-hidden] [ref=e2227]: 1:04:28
+              - generic [ref=e2228]:
+                - generic [ref=e2229]:
+                  - generic [ref=e2230]:
+                    - heading [level=3] [ref=e2231]:
+                      - link "cozy spring lofi 🌸 chill music to study & relax to 1 час 4 минуты" [ref=e2232]:
+                        - /url: /watch?v=fsPRybb-xXg&pp=ygUEbG9maQ%3D%3D
+                        - text: cozy spring lofi 🌸 chill music to study & relax to
+                    - generic [ref=e2234]:
+                      - group [ref=e2235]:
+                        - generic [ref=e2236]:
+                          - button "Перейти на канал \"Lofi Girl\"" [ref=e2242]
+                          - link "Lofi Girl" [ref=e2248]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                        - generic "Официальный канал исполнителя" [ref=e2249]
+                        - generic "735 тысяч просмотров" [ref=e2255]: 735 тыс.
+                        - generic "7 месяцев назад" [ref=e2256]: 7 мес. назад
+                      - group [ref=e2257]
+                      - group [ref=e2258]:
+                        - generic [ref=e2259]: Turn over a new leaf with our spring compilation, part one of our 2026 Seasons Collection. The opening chapter features hours of ...
+                      - group [ref=e2260]
+                      - group [ref=e2261]:
+                        - generic [ref=e2262]: 2 товара
+                  - button "Ещё" [ref=e2271]
+                - generic [ref=e2279]:
+                  - generic [ref=e2280]:
+                    - generic [ref=e2282]: Эпизоды (28)
+                    - generic [ref=e2284]: Blue Wednesday - Anther | No Spirit, marsquake - blue skies | xander., lucid keys - home in spring | aimless, G Mills - New Leaf | Deauxnuts, Nokiaa - Nine Leaves | softy, eehou - woodnotes | Lazlow - Honeycomb | Takeo, after noon - morning sun | Laffey, azayaka - April Showers | ZENDR, Comodo - Brighter Days | Aboueb, Klemsis - Horizon | Swink - Back Home | Solar Body, marsquake - Hummingbird | Casiio, Slo Loris - Wildflowers | Dennisivnvc, Banks - here again | Grisp, tibeauthetraveler - picnicdate | Mondo Loops - Acorn Falls | morningtime - clover | Saint Rumi, Towerz - Eggs and Toast | WYS - fresh start | fnonose - everything grows again | Quist, lov sum - Dewdrops | Hoogway - Sunny Days Are Back | MyceliumBug, marie - Allium | Nadav Cohen, Odd Panda - komorebi | amies, Hoffy Beats - Lavender | blurred figures, another silent weekend - nakama | Kainbeats, after noon - sunmist
+                  - button "Ещё" [ref=e2287]
+            - generic [ref=e2292] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2293]:
+                - /url: /watch?v=ap89zgtWr_I&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e2299]:
+                  - generic [aria-hidden] [ref=e2303]: 48:07
+              - generic [ref=e2304]:
+                - generic [ref=e2305]:
+                  - generic [ref=e2306]:
+                    - heading [level=3] [ref=e2307]:
+                      - link "Lineage 2 Best Soundtrack, Relaxing Music 4K - ➰ BreakTime 48 минут" [ref=e2308]:
+                        - /url: /watch?v=ap89zgtWr_I&pp=ygUEbG9maQ%3D%3D
+                        - text: Lineage 2 Best Soundtrack, Relaxing Music 4K - ➰ BreakTime
+                    - generic [ref=e2310]:
+                      - group [ref=e2311]:
+                        - generic [ref=e2312]:
+                          - button "Перейти на канал \"ElevateBeats\"" [ref=e2318]
+                          - link "ElevateBeats" [ref=e2324]:
+                            - /url: /@ElevateBeatsLab
+                        - generic "396 тысяч просмотров" [ref=e2328]: 396 тыс.
+                        - generic "6 лет назад" [ref=e2329]: 6 л. назад
+                      - group [ref=e2330]
+                      - group [ref=e2331]:
+                        - generic [ref=e2332]: Lineage 2 Best Soundtrack, Relaxing Music- ➰ BreakTime Lineage 2 was extremely popular and still is, kind of... the playerbase ...
+                      - group [ref=e2333]
+                      - group [ref=e2334]:
+                        - generic [ref=e2335]: 4K
+                        - img "Субтитры" [ref=e2341]:
+                          - generic [aria-hidden] [ref=e2342]: Субтитры
+                  - button "Ещё" [ref=e2345]
+                - generic [ref=e2353]:
+                  - generic [ref=e2354]:
+                    - generic [ref=e2356]: Эпизоды (43)
+                    - generic [ref=e2358]: Shepard's Flute | Town of Dion | Unicorns Rest | Elven Village | Caravans Crossing | Gludin Village | Forest Calling | Hunter's Village | Southern Vineyard | Floran Village | Crossroad at Dawn | Town of Gludio | Island Village | Talking Island Village | Deep Shadows | Dark Elven Village | Dance At The Festival | Dwarf Village | Gathering Armies | Orc Village | Expedition March | Town of Oren | Lovers Reunited | Heine | Knighting Ceremony | Town of Aden | Merchant Ships From The East | Town of Giran | Ivory Tower | Magic Shop (1) | Blacksmith (1) | Gludin Harbor | Weapons and Armor Shop (1) | Blacksmith (2) | Sad Flute | Fishing | Grocery Store (1) | Warehouse (1) | Weapons and Armor Shop (2) | Weapons and Armor Shop (3) | Snowfield Dawn | Rainbow Hot Springs Chateau | Grocery Store (2) | Grocery Store (3) | Land of Fairies | Sea Of Silence | Magic Shop (2) | Hunter's Feast | Hunting Zones (1) | Giran Luxury Shop (1) | Giran Luxury Shop (2) | Priest Of The Abyss | Church | Song Of The Bird | Hunting Zones (2) | Reunion | Iris Lake | Elven Forest | Battlefield At Daybreak | Human Character Creation | Arias Theme | Dark Elf Character Creation | Ceriel's Theme | Elf Character Creation | Harvest Celebration | Dwarf Character Creation | Shakdun's Theme | Orc Character Creation | Lineage 2 Tragic Love | Freya | Lineage 2 C1/C4 Login | The Call of Destiny
+                  - button "Ещё" [ref=e2361]
+            - generic [ref=e2365]:
+              - heading "Shorts" [level=2] [ref=e2375]
+              - generic [ref=e2377]:
+                - generic [ref=e2380]:
+                  - link [aria-hidden] [ref=e2381] [cursor=pointer]:
+                    - /url: /shorts/qvGdBE0BwMM
+                    - img [ref=e2386]:
+                      - generic [aria-hidden] [ref=e2387]: Новое
+                  - generic [ref=e2388] [cursor=pointer]:
+                    - generic [ref=e2389]:
+                      - heading [level=3] [ref=e2390]:
+                        - 'link "Hitch a Ride, Take a Chill Pill | Lofi for Focus, Study & Sleep #lofimix #lofivibes" [ref=e2391]':
+                          - /url: /shorts/qvGdBE0BwMM
+                      - generic [aria-hidden] [ref=e2392]: 315 тыс. просмотров
+                    - button "Ещё" [ref=e2394]
+                - generic [ref=e2400]:
+                  - link [aria-hidden] [ref=e2401] [cursor=pointer]:
+                    - /url: /shorts/OCVI3n-iR_0
+                  - generic [ref=e2405] [cursor=pointer]:
+                    - generic [ref=e2406]:
+                      - heading [level=3] [ref=e2407]:
+                        - link "Девочка из Lo-Fi наконец-то закончила учиться" [ref=e2408]:
+                          - /url: /shorts/OCVI3n-iR_0
+                      - generic [aria-hidden] [ref=e2409]: 1,4 млн просмотров
+                    - button "Ещё" [ref=e2411]
+                - generic [ref=e2417]:
+                  - link [aria-hidden] [ref=e2418] [cursor=pointer]:
+                    - /url: /shorts/H3ONg7SPSWU
+                  - generic [ref=e2422] [cursor=pointer]:
+                    - generic [ref=e2423]:
+                      - heading [level=3] [ref=e2424]:
+                        - link "Chill Lofi Coffee Vibes | Relaxing Lofi Hip Hop Beats to Study/Work to" [ref=e2425]:
+                          - /url: /shorts/H3ONg7SPSWU
+                      - generic [aria-hidden] [ref=e2426]: 230 тыс. просмотров
+                    - button "Ещё" [ref=e2428]
+                - generic [ref=e2434]:
+                  - link [aria-hidden] [ref=e2435] [cursor=pointer]:
+                    - /url: /shorts/RNxaSkzKXQw
+                  - generic [ref=e2439] [cursor=pointer]:
+                    - generic [ref=e2440]:
+                      - heading [level=3] [ref=e2441]:
+                        - 'link "chills all day long, doesn''t pay the rent, eats when he wants, sleeps 16 hours a day #lofigirl" [ref=e2442]':
+                          - /url: /shorts/RNxaSkzKXQw
+                      - generic [aria-hidden] [ref=e2443]: 115 тыс. просмотров
+                    - button "Ещё" [ref=e2445]
+                - generic [ref=e2451]:
+                  - link [aria-hidden] [ref=e2452] [cursor=pointer]:
+                    - /url: /shorts/6IKElvalvCc
+                    - img [ref=e2457]:
+                      - generic [aria-hidden] [ref=e2458]: Новое
+                  - generic [ref=e2459] [cursor=pointer]:
+                    - generic [ref=e2460]:
+                      - heading [level=3] [ref=e2461]:
+                        - link "tea hills mist lofi 🍵🌫️" [ref=e2462]:
+                          - /url: /shorts/6IKElvalvCc
+                      - generic [aria-hidden] [ref=e2463]: 141 просмотр
+                    - button "Ещё" [ref=e2465]
+            - generic [ref=e2470] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2471]:
+                - /url: /watch?v=vYIYIVmOo3Q&pp=ygUEbG9maQ%3D%3D
+                - generic [ref=e2472]: В ЭФИРЕ
+              - generic [ref=e2483]:
+                - generic [ref=e2484]:
+                  - heading [level=3] [ref=e2485]:
+                    - link "Calming Lofi Rain 🌧️ Чилловые биты для концентрации, учебы и сна" [ref=e2486]:
+                      - /url: /watch?v=vYIYIVmOo3Q&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e2488]:
+                    - group [ref=e2489]:
+                      - generic [ref=e2490]:
+                        - button "Перейти на канал \"Lofi Tone Art\"" [ref=e2496]
+                        - link "Lofi Tone Art" [ref=e2502]:
+                          - /url: /@Lo-fi_chill_mix
+                      - 'generic "Зрителей: 506" [ref=e2503]'
+                    - group [ref=e2504]
+                    - group [ref=e2505]:
+                      - generic [ref=e2506]: Расслабьтесь и сосредоточьтесь под успокаивающие звуки дождя, сочетающиеся с мягкими Lofi битами Pluviophile. Идеально ...
+                - button "Ещё" [ref=e2509]
+            - generic [ref=e2514] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2515]:
+                - /url: /watch?v=S-4hwfyK-XQ&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e2521]:
+                  - generic [aria-hidden] [ref=e2525]: 3:04:25
+              - generic [ref=e2526]:
+                - generic [ref=e2527]:
+                  - generic [ref=e2528]:
+                    - heading [level=3] [ref=e2529]:
+                      - link "winter lofi mix [3 hours] ❄️ relaxing music to chill/study to 3 часа 4 минуты" [ref=e2530]:
+                        - /url: /watch?v=S-4hwfyK-XQ&pp=ygUEbG9maQ%3D%3D
+                        - text: winter lofi mix [3 hours] ❄️ relaxing music to chill/study to
+                    - generic [ref=e2532]:
+                      - group [ref=e2533]:
+                        - generic [ref=e2534]:
+                          - button "Перейти на канал \"Lofi Girl\"" [ref=e2540]
+                          - link "Lofi Girl" [ref=e2546]:
+                            - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                        - generic "Официальный канал исполнителя" [ref=e2547]
+                        - generic "1,5 миллиона просмотров" [ref=e2553]: 1,5 млн
+                        - generic "10 месяцев назад" [ref=e2554]: 10 мес. назад
+                      - group [ref=e2555]
+                      - group [ref=e2556]:
+                        - generic [ref=e2557]: It's a quiet winter afternoon, snow falling softly outside. While the world slows down, a few of us are curled up inside, headphones ...
+                  - button "Ещё" [ref=e2560]
+                - generic [ref=e2568]:
+                  - generic [ref=e2569]:
+                    - generic [ref=e2570]: Эпизоды (73)
+                    - generic [ref=e2572]: WYS - When It Feels Right | S N U G, Enluv - Circadian | Ambulo - Polar | WYS - Trying To Sleep | Yasumu - Afloat | S N U G, Kainbeats - Puddles | Bcalm, Purrple Cat - Together | Blurred Figures, another silent weekend - beige palette | WYS - Epiphany | cxlt. - Above The Quiet City | S N U G - Equinox | Blurred Figures, another silent weekend - kermode | xander., No Spirit - Letting Go | S N U G, Nuver - Alaska | amies - Come Find Me | Ambulo - Child | Kainbeats, idylla - We All Feel Darkness | Yasumu, No Spirit - Voice Of The Forest | WYS - Shelter | Towerz, Hoogway - Distant Thoughts | stream_error - takeoff | S N U G - Lucidity | S N U G, Nuver - Frost | Bhxa - ayla | Ambulo, squeeda - Noctilucent | S N U G, Spencer Hunt - Balcony Nights | Hoogway - Everything (You Are) | Pointy Features, Kanisan, softy - Afloat | Tibeauthetraveler, Theo Aabel, Nadav Cohen - Travel Buddies | stream_error - polaris | softy - August, Now Again | Mondo Loops, Aiguille - Dancing in the Dark | Tibeauthetraveler, Juliàn - Forever | Bcalm, Purrple Cat - hope | Tibeauthetraveler, Trix. - Distant | A[way] - Frozen Snow | S N U G, Mondo Loops - Night Coffee | Hevi, Paper Ocean - Morning Brew | Mondo Loops, Aiguille - Imperfect Dust | Mondo Loops, Aiguille - Lost Touch | Ambulo, mell-ø - Spindrift | Sleepermane, Sling Dilly - Inside Out | Lawrence Walther, Less Gravity - Floating, Drifting | Bert, Jhove - fuji | Blurred Figures, another silent weekend - i'm with you | Blurred Figures, another silent weekend - when you go | amies - Above the Clouds | Sleepermane, Dontcry - Feathers | HM Surf - A Little Help | Hevi, H.1 - Feel the Same | Plant Guy - Towards The Mountains | Blurred Figures, another silent weekend - new start | Hevi, H.1 - Amore | xander. - Night Stroll | another silent weekend, Blurred Figures, Bitter Blossom - lookout | Blurred Figures, another silent weekend - slowly, surely | amies, cxlt. - Fireflies | takeo, Spencer Hunt - Dawn | softy, No Spirit - Frozen Lands | softy, no one's perfect - Lakeview | HoKø, Hoogway - Open Mind | A[way] - A While | Team Astro - Over The Moon | softy - Sleep no more | anbuu, Blue Wednesday - Sixth Station | Blurred Figures, another silent weekend - snowfall | softy, Kanisan - Another Path | So.Lo, Goson - Sentiero | Hevi, H.1 - Forever and Ever | Bcalm, Mondo Loops - Lotus | Kainbeats, Wishes and Dreams - Glacier | Cosmic Koala, Lucid Keys - Beautiful Days | another silent weekend, Blurred Figures - hey how are you
+                  - button "Ещё" [ref=e2575]
+            - generic [ref=e2580] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2581]:
+                - /url: /watch?v=0muHFBSiybw&pp=ygUEbG9maQ%3D%3D
+                - generic [ref=e2582]: В ЭФИРЕ
+              - generic [ref=e2593]:
+                - generic [ref=e2594]:
+                  - heading [level=3] [ref=e2595]:
+                    - link "summer lofi radio ☀️ music to put you in a better mood" [ref=e2596]:
+                      - /url: /watch?v=0muHFBSiybw&pp=ygUEbG9maQ%3D%3D
+                  - generic [ref=e2598]:
+                    - group [ref=e2599]:
+                      - generic [ref=e2600]:
+                        - button "Перейти на канал \"Lofi Girl\"" [ref=e2606]
+                        - link "Lofi Girl" [ref=e2612]:
+                          - /url: /channel/UCSJ4gkVC6NrvII8umztf0Ow
+                      - generic "Официальный канал исполнителя" [ref=e2613]
+                      - 'generic "Зрителей: 96" [ref=e2616]'
+                    - group [ref=e2617]
+                    - group [ref=e2618]:
+                      - generic [ref=e2619]: Summer lofi radio with chill music to put you in a better mood ☀️ In the middle of a heatwave, what's better than a chill ...
+                    - group [ref=e2620]
+                    - group [ref=e2621]:
+                      - generic [ref=e2622]: 22 товара
+                - button "Ещё" [ref=e2631]
+            - generic [ref=e2635]:
+              - heading "Shorts" [level=2] [ref=e2645]
+              - generic [ref=e2646]:
+                - generic [ref=e2647]:
+                  - generic [ref=e2650]:
+                    - link [aria-hidden] [ref=e2651] [cursor=pointer]:
+                      - /url: /shorts/3OB20QTgaYY
+                    - generic [ref=e2655] [cursor=pointer]:
+                      - generic [ref=e2656]:
+                        - heading [level=3] [ref=e2657]:
+                          - 'link "Do you listen to music while studying/working?? dr.Andrew Huberman #shorts #health #podcast" [ref=e2658]':
+                            - /url: /shorts/3OB20QTgaYY
+                        - generic [aria-hidden] [ref=e2659]: 1,2 млн просмотров
+                      - button "Ещё" [ref=e2661]
+                  - generic [ref=e2667]:
+                    - link [aria-hidden] [ref=e2668] [cursor=pointer]:
+                      - /url: /shorts/hDOy3eqK54A
+                    - generic [ref=e2672] [cursor=pointer]:
+                      - generic [ref=e2673]:
+                        - heading [level=3] [ref=e2674]:
+                          - link "Stuck on You 💖🎶 | Lionel Richie Lyrics Video | LoFiLulla" [ref=e2675]:
+                            - /url: /shorts/hDOy3eqK54A
+                        - generic [aria-hidden] [ref=e2676]: 228 тыс. просмотров
+                      - button "Ещё" [ref=e2678]
+                  - generic [ref=e2684]:
+                    - link [aria-hidden] [ref=e2685] [cursor=pointer]:
+                      - /url: /shorts/5jG2zphw-0k
+                      - img [ref=e2690]:
+                        - generic [aria-hidden] [ref=e2691]: Новое
+                    - generic [ref=e2692] [cursor=pointer]:
+                      - generic [ref=e2693]:
+                        - heading [level=3] [ref=e2694]:
+                          - 'link "You Made Something Today | Morning Lofi #lofi" [ref=e2695]':
+                            - /url: /shorts/5jG2zphw-0k
+                        - generic [aria-hidden] [ref=e2696]: 1 просмотр
+                      - button "Ещё" [ref=e2698]
+                  - generic [ref=e2704]:
+                    - link [aria-hidden] [ref=e2705] [cursor=pointer]:
+                      - /url: /shorts/-qRKiuapE_0
+                      - img [ref=e2710]:
+                        - generic [aria-hidden] [ref=e2711]: Новое
+                    - generic [ref=e2712] [cursor=pointer]:
+                      - generic [ref=e2713]:
+                        - heading [level=3] [ref=e2714]:
+                          - link "Remix - Kalyani (Lyrics) | Lofi Lyrics" [ref=e2715]:
+                            - /url: /shorts/-qRKiuapE_0
+                        - generic [aria-hidden] [ref=e2716]: 2 тыс. просмотров
+                      - button "Ещё" [ref=e2718]
+                  - generic [ref=e2724]:
+                    - link [aria-hidden] [ref=e2725] [cursor=pointer]:
+                      - /url: /shorts/ArABGDNh0J8
+                      - img [ref=e2730]:
+                        - generic [aria-hidden] [ref=e2731]: Новое
+                    - generic [ref=e2732] [cursor=pointer]:
+                      - generic [ref=e2733]:
+                        - heading [level=3] [ref=e2734]:
+                          - link "💔 𝐋𝐨 𝐉𝐞𝐞𝐭 𝐆𝐚𝐲𝐞 𝐓𝐮𝐦 𝐇𝐮𝐦𝐬𝐞 (𝐋𝐨𝐟𝐢) 🥀 | 𝐅𝐞𝐦𝐚𝐥𝐞 𝐂𝐨𝐯𝐞𝐫 | 𝐀𝐧𝐮𝐫𝐚𝐭𝐢 𝐑𝐨𝐲 ❤️‍🩹" [ref=e2735]:
+                            - /url: /shorts/ArABGDNh0J8
+                        - generic [aria-hidden] [ref=e2736]: 6,8 тыс. просмотров
+                      - button "Ещё" [ref=e2738]
+                - generic [ref=e2742]:
+                  - generic [ref=e2745]:
+                    - link [aria-hidden] [ref=e2746] [cursor=pointer]:
+                      - /url: /shorts/k_xzPBp14rw
+                    - generic [ref=e2750] [cursor=pointer]:
+                      - generic [ref=e2751]:
+                        - heading [level=3] [ref=e2752]:
+                          - link "girl i just graduado 🎓" [ref=e2753]:
+                            - /url: /shorts/k_xzPBp14rw
+                        - generic [aria-hidden] [ref=e2754]: 2,8 млн просмотров
+                      - button "Ещё" [ref=e2756]
+                  - generic [ref=e2762]:
+                    - link [aria-hidden] [ref=e2763] [cursor=pointer]:
+                      - /url: /shorts/40ZH73OZbH0
+                      - img [ref=e2768]:
+                        - generic [aria-hidden] [ref=e2769]: Новое
+                    - generic [ref=e2770] [cursor=pointer]:
+                      - generic [ref=e2771]:
+                        - heading [level=3] [ref=e2772]:
+                          - link "Calm Lofi to Unwind ✈️ window seat past the Abajo Mountains" [ref=e2773]:
+                            - /url: /shorts/40ZH73OZbH0
+                        - generic [aria-hidden] [ref=e2774]: 32 просмотра
+                      - button "Ещё" [ref=e2776]
+                  - generic [ref=e2782]:
+                    - link [aria-hidden] [ref=e2783] [cursor=pointer]:
+                      - /url: /shorts/rtT3pZKgPAI
+                    - generic [ref=e2787] [cursor=pointer]:
+                      - generic [ref=e2788]:
+                        - heading [level=3] [ref=e2789]:
+                          - link "🐮" [ref=e2790]:
+                            - /url: /shorts/rtT3pZKgPAI
+                        - generic [aria-hidden] [ref=e2791]: 1,7 млн просмотров
+                      - button "Ещё" [ref=e2793]
+                  - generic [ref=e2799]:
+                    - link [aria-hidden] [ref=e2800] [cursor=pointer]:
+                      - /url: /shorts/MO7w6iEUOVo
+                      - img [ref=e2805]:
+                        - generic [aria-hidden] [ref=e2806]: Новое
+                    - generic [ref=e2807] [cursor=pointer]:
+                      - generic [ref=e2808]:
+                        - heading [level=3] [ref=e2809]:
+                          - link "Насколько лиминальная музыка похожа на lo-fi?" [ref=e2810]:
+                            - /url: /shorts/MO7w6iEUOVo
+                        - generic [aria-hidden] [ref=e2811]: 592 просмотра
+                      - button "Ещё" [ref=e2813]
+                  - generic [ref=e2819]:
+                    - link [aria-hidden] [ref=e2820] [cursor=pointer]:
+                      - /url: /shorts/UcUKZso59wE
+                      - img [ref=e2825]:
+                        - generic [aria-hidden] [ref=e2826]: Новое
+                    - generic [ref=e2827] [cursor=pointer]:
+                      - generic [ref=e2828]:
+                        - heading [level=3] [ref=e2829]:
+                          - 'link "Cozy 90s Lofi Beats & Snowfall #cozyambience #lofi #music #lofimusic #chill" [ref=e2830]':
+                            - /url: /shorts/UcUKZso59wE
+                        - generic [aria-hidden] [ref=e2831]: 1 просмотр
+                      - button "Ещё" [ref=e2833]
+              - button "Ещё" [ref=e2840] [cursor=pointer]
+            - generic [ref=e2843] [cursor=pointer]:
+              - link [aria-hidden] [ref=e2844]:
+                - /url: /watch?v=WWjDHX-s-vc&pp=ygUEbG9maQ%3D%3D
+                - img [ref=e2850]:
+                  - generic [aria-hidden] [ref=e2854]: 11:54:59
+              - generic [ref=e2856]:
+                - generic [ref=e2857]:
+                  - heading [level=3] [ref=e2858]:
+                    - link "Warm Lofi Coffee ☕ Let the City Fade Behind You 🌆 Lofi Beats for Work / Study / Relax 11 часов 54 минуты" [ref=e2859]:
+                      - /url: /watch?v=WWjDHX-s-vc&pp=ygUEbG9maQ%3D%3D
+                      - text: Warm Lofi Coffee ☕ Let the City Fade Behind You 🌆 Lofi Beats for Work / Study / Relax
+                  - generic [ref=e2861]:
+                    - group [ref=e2862]:
+                      - generic [ref=e2863]:
+                        - button "Перейти на канал \"W I N D\"" [ref=e2869]
+                        - link "W I N D" [ref=e2875]:
+                          - /url: /@windlofi.
+                      - generic "33 тысячи просмотров" [ref=e2879]: 33 тыс.
+                      - generic "Трансляция закончилась 4 недели назад" [ref=e2880]: Трансляция закончилась 4 нед. назад
+                    - group [ref=e2881]
+                    - group [ref=e2882]:
+                      - generic [ref=e2883]: "W I N D: https://open.spotify.com/playlist/42osoxBtcCiqNFv0lXTKKC Warm Lofi Coffee ☕ Let the City Fade Behind You Lofi ..."
+                - button "Ещё" [ref=e2886]
+      - text: •
+  - status [ref=e2913]

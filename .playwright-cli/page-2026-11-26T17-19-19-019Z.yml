@@ -1,0 +1,804 @@
+- generic:
+  - generic [ref=e2]:
+    - banner [ref=e5]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "Гид" [pressed] [ref=e9] [cursor=pointer]
+          - generic [ref=e13]:
+            - link "Главная страница YouTube" [ref=e14] [cursor=pointer]:
+              - /url: /
+            - generic [ref=e20]: DE
+          - button "Пропустить" [ref=e24] [cursor=pointer]
+        - generic [ref=e26]:
+          - search [ref=e27]:
+            - generic [ref=e29]:
+              - generic [ref=e30]:
+                - combobox "Поиск" [ref=e32]
+                - button [ref=e35] [cursor=pointer]
+              - button "Search" [ref=e36] [cursor=pointer]
+          - generic [ref=e41]:
+            - button "Голосовой поиск" [ref=e43] [cursor=pointer]
+            - tooltip "tooltip"
+        - generic [ref=e48]:
+          - button "Создать" [ref=e51] [cursor=pointer]
+          - generic [ref=e55]:
+            - button "Уведомления" [ref=e57] [cursor=pointer]
+            - tooltip "tooltip"
+          - button "Меню аккаунта" [ref=e65]:
+            - img "Фото профиля" [ref=e67] [cursor=pointer]
+    - navigation [ref=e68]:
+      - generic [ref=e74]:
+        - generic [ref=e75]:
+          - generic [ref=e77]:
+            - link [ref=e79] [cursor=pointer]:
+              - /url: /
+              - link "Главная" [ref=e80]
+            - link [ref=e86] [cursor=pointer]:
+              - link "Shorts" [ref=e87]
+          - generic [ref=e93]:
+            - link [ref=e97] [cursor=pointer]:
+              - /url: /feed/subscriptions
+              - link "Подписки" [ref=e98]
+            - link "На канале \"Константин Сёмин\" появился новый контент." [ref=e104] [cursor=pointer]:
+              - /url: /@Agit_Prop
+              - link "На канале \"Константин Сёмин\" появился новый контент." [ref=e105]:
+                - generic [ref=e107]: Константин Сёмин
+            - link "На канале \"UBA Russia\" появился новый контент." [ref=e110] [cursor=pointer]:
+              - /url: /@ubarussia
+              - link "На канале \"UBA Russia\" появился новый контент." [ref=e111]:
+                - generic [ref=e113]: UBA Russia
+            - link "На канале \"Linus Tech Tips\" появился новый контент." [ref=e116] [cursor=pointer]:
+              - /url: /@LinusTechTips
+              - link "На канале \"Linus Tech Tips\" появился новый контент." [ref=e117]:
+                - generic [ref=e119]: Linus Tech Tips
+            - link [ref=e122] [cursor=pointer]:
+              - /url: /@netstalkers
+              - link "netstalkers" [ref=e123]
+            - link "На канале \"Fireship\" появился новый контент." [ref=e127] [cursor=pointer]:
+              - /url: /@Fireship
+              - link "На канале \"Fireship\" появился новый контент." [ref=e128]:
+                - generic [ref=e130]: Fireship
+            - link "На канале \"stupidmadworld\" появился новый контент." [ref=e133] [cursor=pointer]:
+              - /url: /@stupidmadworld
+              - link "На канале \"stupidmadworld\" появился новый контент." [ref=e134]:
+                - generic [ref=e136]: stupidmadworld
+            - link [ref=e139] [cursor=pointer]:
+              - /url: /@googleantigravity
+              - link "Google Antigravity" [ref=e140]
+            - button [ref=e144]:
+              - link [ref=e145] [cursor=pointer]:
+                - link "Развернуть" [ref=e146]
+          - generic [ref=e153]:
+            - link [ref=e156] [cursor=pointer]:
+              - /url: /feed/you
+              - link "Вы" [ref=e157]
+            - generic [ref=e163]:
+              - link [ref=e165] [cursor=pointer]:
+                - /url: /@pletnov
+                - link "Мой канал" [ref=e166]
+              - link [ref=e172] [cursor=pointer]:
+                - /url: /feed/history
+                - link "История" [ref=e173]
+              - link [ref=e179] [cursor=pointer]:
+                - /url: /feed/playlists
+                - link "Плейлисты" [ref=e180]
+              - link [ref=e186] [cursor=pointer]:
+                - /url: /playlist?list=WL
+                - link "Смотреть позже" [ref=e187]
+              - link [ref=e193] [cursor=pointer]:
+                - /url: /playlist?list=LL
+                - link "Понравившиеся" [ref=e194]
+              - link [ref=e200] [cursor=pointer]:
+                - /url: https://studio.youtube.com/channel/UCP1x5fHn-vDnljOejtW-FvQ/content
+                - link "Ваши видео" [ref=e201]
+              - link [ref=e208] [cursor=pointer]:
+                - /url: /feed/downloads
+                - link "Скачанные" [ref=e209]
+              - button [ref=e215]:
+                - link [ref=e216] [cursor=pointer]:
+                  - link "Развернуть" [ref=e217]
+          - generic [ref=e222]:
+            - heading "Другие возможности" [level=3] [ref=e223]
+            - generic [ref=e225]:
+              - link [ref=e227] [cursor=pointer]:
+                - /url: /premium
+                - link "Premium бесплатно" [ref=e228]
+              - link [ref=e234] [cursor=pointer]:
+                - /url: https://music.youtube.com/
+                - link "YouTube Music" [ref=e235]
+              - link [ref=e241] [cursor=pointer]:
+                - /url: https://www.youtubekids.com/?source=youtube_web
+                - link "YouTube Детям" [ref=e242]
+              - link [ref=e248] [cursor=pointer]:
+                - /url: /labs
+                - link "YouTube Labs" [ref=e249]
+          - generic [ref=e254]:
+            - heading "Навигатор" [level=3] [ref=e255]
+            - generic [ref=e257]:
+              - link [ref=e259] [cursor=pointer]:
+                - /url: /channel/UC-9-kyTW8ZkZNDHQJ6FgpwQ
+                - link "Музыка" [ref=e260]
+              - link [ref=e266] [cursor=pointer]:
+                - /url: /feed/storefront?bp=ogUCKAU%3D
+                - link "Фильмы и сериалы" [ref=e267]
+              - link [ref=e273] [cursor=pointer]:
+                - /url: /channel/UC4R8DWoMoI7CAwX8_LjQHig
+                - link "Трансляции" [ref=e274]
+              - button [ref=e280]:
+                - link [ref=e281] [cursor=pointer]:
+                  - link "Развернуть" [ref=e282]
+          - link [ref=e290] [cursor=pointer]:
+            - /url: /reporthistory
+            - link "Жалобы" [ref=e291]
+        - generic [ref=e296]:
+          - generic [ref=e297]:
+            - link "О сервисе" [ref=e298] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/
+            - link "Прессе" [ref=e299] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/press/
+            - link "Авторские права" [ref=e300] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/copyright/
+            - link "Связаться с нами" [ref=e301] [cursor=pointer]:
+              - /url: /t/contact_us/
+            - link "Авторам" [ref=e302] [cursor=pointer]:
+              - /url: https://www.youtube.com/creators/
+            - link "Рекламодателям" [ref=e303] [cursor=pointer]:
+              - /url: https://www.youtube.com/ads/
+            - link "Разработчикам" [ref=e304] [cursor=pointer]:
+              - /url: https://developers.google.com/youtube
+            - link "Impressum" [ref=e305] [cursor=pointer]:
+              - /url: https://www.youtube.com/t/impressum?hl=de&gl=DE
+            - link "Отменить подписку" [ref=e306] [cursor=pointer]:
+              - /url: https://support.google.com/youtube/contact/de_cancellation
+          - generic [ref=e307]:
+            - link "Условия использования" [ref=e308] [cursor=pointer]:
+              - /url: /t/terms
+            - link "Конфиденциальность" [ref=e309] [cursor=pointer]:
+              - /url: /t/privacy
+            - link "Правила и безопасность" [ref=e310] [cursor=pointer]:
+              - /url: https://www.youtube.com/about/policies/
+            - link "Как работает YouTube" [ref=e311] [cursor=pointer]:
+              - /url: https://www.youtube.com/howyoutubeworks?utm_campaign=ytgen&utm_source=ythp&utm_medium=LeftNav&utm_content=txt&u=https%3A%2F%2Fwww.youtube.com%2Fhowyoutubeworks%3Futm_source%3Dythp%26utm_medium%3DLeftNav%26utm_campaign%3Dytgen
+            - link "Тестирование новых функций" [ref=e312] [cursor=pointer]:
+              - /url: /new
+          - generic [ref=e313]: © 2026 Google LLC
+    - generic [ref=e314]:
+      - main [ref=e315]:
+        - generic [ref=e318]:
+          - tablist [ref=e324]:
+            - tab "Все" [selected] [ref=e327] [cursor=pointer]
+            - tab "Подкасты" [ref=e332] [cursor=pointer]
+            - tab "Видеоигры" [ref=e337] [cursor=pointer]
+            - tab "Сейчас в эфире" [ref=e342] [cursor=pointer]
+            - tab "Джемы" [ref=e347] [cursor=pointer]
+            - tab "Баскетбол" [ref=e352] [cursor=pointer]
+            - tab "Экшен и приключения" [ref=e357] [cursor=pointer]
+            - tab "Кулинария" [ref=e362] [cursor=pointer]
+            - tab "Туризм" [ref=e367] [cursor=pointer]
+            - tab "Недавно опубликованные" [ref=e372] [cursor=pointer]
+            - tab "Просмотрено" [ref=e377] [cursor=pointer]
+            - tab "Новое для вас" [ref=e382] [cursor=pointer]
+          - generic [ref=e385]:
+            - generic [ref=e394] [cursor=pointer]:
+              - generic [ref=e395]:
+                - link [aria-hidden] [ref=e396]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=ClrX3MWgIa9DKJMWZ9fgPrcDu4QGl1auEiwHIuuGAnRawkB8QASAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHD3JzPA6gDBKoE3QFP0PNNQ3KEn2Piwta2JGaYistgI0eFedMngNpNTLuqysCbKX4iSnyw-YX2s-zIoQ-R83dFsRm7hU8iGVjZs7X98PaLu457V3Pd3cKbKYKHZHxRB8AeM-2X6mAolNZ3DDHAR8buYlgG_3edqpkBRk2kGrKaTykCX9XcHIRlbF75DGP28XX4kpqSgoipB0IzIJNRzkSPgJk0KlyBRr5CLBTTy68ODX48LILgBAOPtA_kNuVH10nom8Xo4_04qyRmUuSVAdDFGpL7EYmdEE7e-ChZOf1qeQVj3AQ32OVZ7ogFzfb__FqSBQwIEjD2xZvV6LzFjW-SBQkIE2gBeM2Z5TGgBlWAB6Wj4zCIBwGQBwKoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAfVzhuoB77ZsQKoB7_ZsQKoB5UIqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtieHNWNW9xbTR2WagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWMiU-76QppgDYAGaCT5odHRwczovL3d3dy5yZWFzb25zdHVkaW9zLmNvbS9zaG9wL3Byb2R1Y3QvcmVhc29uLTE0LWNvbXBsZXRlL7EJxrybG0WeQQzICRfICY8ByAmQAcgJwgHICZUCmAsBugtZCAIQBRgWIAcoATAZQAFIAFhkYABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEBgAIBiAIJugMFdmlicnXQCxLSDAIQAdoMJQoKEID22bCQvJG8NRICAQMaDRjN9v_8WiCy9JXa3QVAAUoCEB-aDQESqg0CREXIDQHSDekBaHR0cHM6Ly93d3cucmVhc29uc3R1ZGlvcy5jb20vc2hvcC9wcm9kdWN0L3JlYXNvbi0xNC1jb21wbGV0ZS8_dXRtX3NvdXJjZT1nb29nbGUmdXRtX21lZGl1bT1wYWlkX3NvY2lhbCZ1dG1fY2FtcGFpZ249c2FsZXNfZGF3X2VuX2ludGxfcG1heF9ibGFjay1mcmlkYXktaG9saWRheS1zYWxlLTIwMjYmdXRtX3Rlcm09JnV0bV9jb250ZW50PSZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0MjEzMzM4MzewDp-k4ZoZuBP___________8BsBQCwBWBgIBA0BUB2BUB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpF0eiuhOz_q-DuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHSIDW99g98sMlT5uG9RCAfljR_D6q0FLYHlVvjeKxXuHF1oPgbYqXRoCmh8QAvD_BwE&num=1&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&ad_cpn=%5BCPN%5D&sig=AOD64_20S0ZNmFz32zerQvRfjctOEcYlCg&ctype=110&video_id=bxsV5oqm4vY&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D
+                  - button [aria-hidden] [ref=e402]
+                - generic [ref=e406]:
+                  - generic [ref=e407]:
+                    - button "Reason Studios" [ref=e411]
+                    - generic [ref=e414]:
+                      - 'link "Black Friday deal: the whole Reason studio, yours to own. No subscription required" [ref=e418]':
+                        - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=ClrX3MWgIa9DKJMWZ9fgPrcDu4QGl1auEiwHIuuGAnRawkB8QASAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHD3JzPA6gDBKoE3QFP0PNNQ3KEn2Piwta2JGaYistgI0eFedMngNpNTLuqysCbKX4iSnyw-YX2s-zIoQ-R83dFsRm7hU8iGVjZs7X98PaLu457V3Pd3cKbKYKHZHxRB8AeM-2X6mAolNZ3DDHAR8buYlgG_3edqpkBRk2kGrKaTykCX9XcHIRlbF75DGP28XX4kpqSgoipB0IzIJNRzkSPgJk0KlyBRr5CLBTTy68ODX48LILgBAOPtA_kNuVH10nom8Xo4_04qyRmUuSVAdDFGpL7EYmdEE7e-ChZOf1qeQVj3AQ32OVZ7ogFzfb__FqSBQwIEjD2xZvV6LzFjW-SBQkIE2gBeM2Z5TGgBlWAB6Wj4zCIBwGQBwKoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAfVzhuoB77ZsQKoB7_ZsQKoB5UIqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtieHNWNW9xbTR2WagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWMiU-76QppgDYAGaCT5odHRwczovL3d3dy5yZWFzb25zdHVkaW9zLmNvbS9zaG9wL3Byb2R1Y3QvcmVhc29uLTE0LWNvbXBsZXRlL7EJxrybG0WeQQzICRfICY8ByAmQAcgJwgHICZUCmAsBugtZCAIQBRgWIAcoATAZQAFIAFhkYABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEBgAIBiAIJugMFdmlicnXQCxLSDAIQAdoMJQoKEID22bCQvJG8NRICAQMaDRjN9v_8WiCy9JXa3QVAAUoCEB-aDQESqg0CREXIDQHSDekBaHR0cHM6Ly93d3cucmVhc29uc3R1ZGlvcy5jb20vc2hvcC9wcm9kdWN0L3JlYXNvbi0xNC1jb21wbGV0ZS8_dXRtX3NvdXJjZT1nb29nbGUmdXRtX21lZGl1bT1wYWlkX3NvY2lhbCZ1dG1fY2FtcGFpZ249c2FsZXNfZGF3X2VuX2ludGxfcG1heF9ibGFjay1mcmlkYXktaG9saWRheS1zYWxlLTIwMjYmdXRtX3Rlcm09JnV0bV9jb250ZW50PSZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0MjEzMzM4MzewDp-k4ZoZuBP___________8BsBQCwBWBgIBA0BUB2BUB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpF0eiuhOz_q-DuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHSIDW99g98sMlT5uG9RCAfljR_D6q0FLYHlVvjeKxXuHF1oPgbYqXRoCmh8QAvD_BwE&num=1&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&ad_cpn=%5BCPN%5D&sig=AOD64_20S0ZNmFz32zerQvRfjctOEcYlCg&ctype=110&video_id=bxsV5oqm4vY&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D
+                      - generic [ref=e419]:
+                        - generic [ref=e421]:
+                          - generic [ref=e422]: Реклама
+                          - text: ·
+                        - generic [ref=e423]: Reason Studios
+                    - button "Центр управления рекламой" [ref=e426]
+                  - generic [ref=e432]:
+                    - link "Смотреть" [ref=e435]:
+                      - /url: /watch?v=bxsV5oqm4vY
+                    - link "В магазин" [ref=e439]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=ClrX3MWgIa9DKJMWZ9fgPrcDu4QGl1auEiwHIuuGAnRawkB8QASAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAHD3JzPA6gDBKoE3QFP0PNNQ3KEn2Piwta2JGaYistgI0eFedMngNpNTLuqysCbKX4iSnyw-YX2s-zIoQ-R83dFsRm7hU8iGVjZs7X98PaLu457V3Pd3cKbKYKHZHxRB8AeM-2X6mAolNZ3DDHAR8buYlgG_3edqpkBRk2kGrKaTykCX9XcHIRlbF75DGP28XX4kpqSgoipB0IzIJNRzkSPgJk0KlyBRr5CLBTTy68ODX48LILgBAOPtA_kNuVH10nom8Xo4_04qyRmUuSVAdDFGpL7EYmdEE7e-ChZOf1qeQVj3AQ32OVZ7ogFzfb__FqSBQwIEjD2xZvV6LzFjW-SBQkIE2gBeM2Z5TGgBlWAB6Wj4zCIBwGQBwKoB6XPsQKoB-edsQKoB-idsQKoB4P2sQKoB_nTsQKoB8nasQKoB6ngsQKoB6jSG6gHsdwbqAewm7ECqAf9srECqAfIz7ECqAfJz7ECqAf81bECqAf71bECqAeM1rECqAeL1rECqAea4rECqAeb4rECqAee6rECqAef6rECqAf467ECqAe86rECqAfv8bECqAf8r7ECqAfVzhuoB77ZsQKoB7_ZsQKoB5UIqAec3BuoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQKSCAtieHNWNW9xbTR2WagIAdIIPQiAwIAQEAIYWjIJoIKAgICAgKgBOhWL0ICAgIAEwLuAgICYgIACqoCImAFI2aDSNVAUWMiU-76QppgDYAGaCT5odHRwczovL3d3dy5yZWFzb25zdHVkaW9zLmNvbS9zaG9wL3Byb2R1Y3QvcmVhc29uLTE0LWNvbXBsZXRlL7EJxrybG0WeQQzICRfICY8ByAmQAcgJwgHICZUCmAsBugtZCAIQBRgWIAcoATAZQAFIAFhkYABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEBgAIBiAIJugMFdmlicnXQCxLSDAIQAdoMJQoKEID22bCQvJG8NRICAQMaDRjN9v_8WiCy9JXa3QVAAUoCEB-aDQESqg0CREXIDQHSDekBaHR0cHM6Ly93d3cucmVhc29uc3R1ZGlvcy5jb20vc2hvcC9wcm9kdWN0L3JlYXNvbi0xNC1jb21wbGV0ZS8_dXRtX3NvdXJjZT1nb29nbGUmdXRtX21lZGl1bT1wYWlkX3NvY2lhbCZ1dG1fY2FtcGFpZ249c2FsZXNfZGF3X2VuX2ludGxfcG1heF9ibGFjay1mcmlkYXktaG9saWRheS1zYWxlLTIwMjYmdXRtX3Rlcm09JnV0bV9jb250ZW50PSZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0MjEzMzM4MzewDp-k4ZoZuBP___________8BsBQCwBWBgIBA0BUB2BUB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpF0eiuhOz_q-DuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHSIDW99g98sMlT5uG9RCAfljR_D6q0FLYHlVvjeKxXuHF1oPgbYqXRoCmh8QAvD_BwE&num=1&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&ad_cpn=%5BCPN%5D&sig=AOD64_20S0ZNmFz32zerQvRfjctOEcYlCg&ctype=110&video_id=bxsV5oqm4vY&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D
+              - button "Watch Later (Alt + W)" [ref=e441]
+            - generic [ref=e444]:
+              - generic [ref=e445] [cursor=pointer]:
+                - link [aria-hidden] [ref=e446]:
+                  - /url: /watch?v=cLfDAh1etL4&t=39s&pp=ugUEEgJydQ%3D%3D
+                  - img [ref=e454]:
+                    - generic [aria-hidden] [ref=e455]: 32:44
+                - generic [ref=e457]:
+                  - button "Перейти на канал \"Proto Civilization / ПротоЦивилизация\"" [ref=e461]
+                  - generic [ref=e465]:
+                    - heading [level=3] [ref=e466]:
+                      - link "70% ЭТОГО КОМПЛЕКСА ЕЩЁ ПОД ЗЕМЛЁЙ. Что скрывает самый загадочный гидроузел древности в Перу? 32 минуты" [ref=e467]:
+                        - /url: /watch?v=cLfDAh1etL4&t=39s&pp=ugUEEgJydQ%3D%3D
+                        - text: 70% ЭТОГО КОМПЛЕКСА ЕЩЁ ПОД ЗЕМЛЁЙ. Что скрывает самый загадочный гидроузел древности в Перу?
+                    - group [ref=e470]:
+                      - link "Proto Civilization / ПротоЦивилизация" [ref=e473]:
+                        - /url: /@PROTOCIVILIZATION
+                      - generic "81 тысяча просмотров" [ref=e477]: 81 тыс.
+                      - generic "4 дня назад" [ref=e478]: 4 дн. назад
+                  - button "Ещё" [ref=e481]
+              - button "Watch Later (Alt + W)" [ref=e485] [cursor=pointer]
+            - generic [ref=e488]:
+              - generic [ref=e489] [cursor=pointer]:
+                - link [aria-hidden] [ref=e490]:
+                  - /url: /watch?v=cm94WV0ReKg
+                  - img [ref=e496]:
+                    - generic [aria-hidden] [ref=e497]: 18:03
+                - generic [ref=e499]:
+                  - button "Перейти на канал \"Linus Tech Tips\"" [ref=e503]
+                  - generic [ref=e507]:
+                    - heading [level=3] [ref=e508]:
+                      - link "These AI Game Mash-ups are Absolutely CURSED 18 минут" [ref=e509]:
+                        - /url: /watch?v=cm94WV0ReKg
+                        - text: These AI Game Mash-ups are Absolutely CURSED
+                    - group [ref=e512]:
+                      - link "Linus Tech Tips" [ref=e515]:
+                        - /url: /@LinusTechTips
+                      - generic "Подтверждено" [ref=e516]
+                      - generic "518 тысяч просмотров" [ref=e522]: 518 тыс.
+                      - generic "1 день назад" [ref=e523]: 1 дн. назад
+                  - button "Ещё" [ref=e526]
+              - button "Watch Later (Alt + W)" [ref=e530] [cursor=pointer]
+            - generic [ref=e534]:
+              - generic [ref=e536]:
+                - heading "Shorts" [level=2] [ref=e537]
+                - button "Shorts – Ещё" [ref=e549] [cursor=pointer]
+              - generic [ref=e554]:
+                - generic [ref=e555]:
+                  - generic [ref=e558]:
+                    - link [aria-hidden] [ref=e559] [cursor=pointer]:
+                      - /url: /shorts/MOUQdJnNDOI
+                    - generic [ref=e563] [cursor=pointer]:
+                      - generic [ref=e564]:
+                        - heading [level=3] [ref=e565]:
+                          - link "Китайский монстр vs NVIDIA" [ref=e566]:
+                            - /url: /shorts/MOUQdJnNDOI
+                        - generic [aria-hidden] [ref=e567]: 410 тыс. просмотров
+                      - button "Ещё" [ref=e569]
+                  - button "Watch Later (Alt + W)" [ref=e573] [cursor=pointer]
+                - generic [ref=e574]:
+                  - generic [ref=e577]:
+                    - link [aria-hidden] [ref=e578] [cursor=pointer]:
+                      - /url: /shorts/lK5hF_sj3Kk
+                    - generic [ref=e582] [cursor=pointer]:
+                      - generic [ref=e583]:
+                        - heading [level=3] [ref=e584]:
+                          - link "Google ЗНАЕТ О ТЕБЕ СЛИШКОМ МНОГО. Вот Как От Него Уйти" [ref=e585]:
+                            - /url: /shorts/lK5hF_sj3Kk
+                        - generic [aria-hidden] [ref=e586]: 356 тыс. просмотров
+                      - button "Ещё" [ref=e588]
+                  - button "Watch Later (Alt + W)" [ref=e592] [cursor=pointer]
+                - generic [ref=e593]:
+                  - generic [ref=e596]:
+                    - link [aria-hidden] [ref=e597] [cursor=pointer]:
+                      - /url: /shorts/3LaVpaObGn8
+                    - generic [ref=e601] [cursor=pointer]:
+                      - generic [ref=e602]:
+                        - heading [level=3] [ref=e603]:
+                          - link "Caleb was spilling like no man’s business…" [ref=e604]:
+                            - /url: /shorts/3LaVpaObGn8
+                        - generic [aria-hidden] [ref=e605]: 547 тыс. просмотров
+                      - button "Ещё" [ref=e607]
+                  - button "Watch Later (Alt + W)" [ref=e611] [cursor=pointer]
+                - generic [ref=e612]:
+                  - generic [ref=e615]:
+                    - link [aria-hidden] [ref=e616] [cursor=pointer]:
+                      - /url: /shorts/-EQJVOT1QfU
+                    - generic [ref=e620] [cursor=pointer]:
+                      - generic [ref=e621]:
+                        - heading [level=3] [ref=e622]:
+                          - link "This is Why AM4 is Dead" [ref=e623]:
+                            - /url: /shorts/-EQJVOT1QfU
+                        - generic [aria-hidden] [ref=e624]: 4,6 млн просмотров
+                      - button "Ещё" [ref=e626]
+                  - button "Watch Later (Alt + W)" [ref=e630] [cursor=pointer]
+                - generic [ref=e631]:
+                  - generic [ref=e634]:
+                    - link [aria-hidden] [ref=e635] [cursor=pointer]:
+                      - /url: /shorts/bLcP4p3BtoE
+                      - img [ref=e640]:
+                        - generic [aria-hidden] [ref=e641]: Новое
+                    - generic [ref=e642] [cursor=pointer]:
+                      - generic [ref=e643]:
+                        - heading [level=3] [ref=e644]:
+                          - link "Маньяки и финансовая грамотность 💵" [ref=e645]:
+                            - /url: /shorts/bLcP4p3BtoE
+                        - generic [aria-hidden] [ref=e646]: 684 тыс. просмотров
+                      - button "Ещё" [ref=e648]
+                  - button "Watch Later (Alt + W)" [ref=e652] [cursor=pointer]
+            - generic [ref=e655]:
+              - generic [ref=e656] [cursor=pointer]:
+                - link [aria-hidden] [ref=e657]:
+                  - /url: /watch?v=iBn4q2LQDz4&pp=ugUEEgJydQ%3D%3D
+                  - img [ref=e663]:
+                    - generic [aria-hidden] [ref=e664]: 21:07
+                - generic [ref=e666]:
+                  - button "Перейти на канал \"Янков x UBA\"" [ref=e670]
+                  - generic [ref=e674]:
+                    - heading [level=3] [ref=e675]:
+                      - link "Первые легионеры в UBA | Союз-12 ПОБЕДИЛ | Травма за 110 секунд | Обзор 7 тура 21 минута" [ref=e676]:
+                        - /url: /watch?v=iBn4q2LQDz4&pp=ugUEEgJydQ%3D%3D
+                        - text: Первые легионеры в UBA | Союз-12 ПОБЕДИЛ | Травма за 110 секунд | Обзор 7 тура
+                    - group [ref=e679]:
+                      - link "Янков x UBA" [ref=e682]:
+                        - /url: /@yankow_uba
+                      - generic "5,3 тысячи просмотров" [ref=e686]: 5,3 тыс.
+                      - generic "23 часа назад" [ref=e687]: 23 ч назад
+                  - button "Ещё" [ref=e690]
+              - button "Watch Later (Alt + W)" [ref=e694] [cursor=pointer]
+            - generic [ref=e697]:
+              - generic [ref=e698] [cursor=pointer]:
+                - link [aria-hidden] [ref=e699]:
+                  - /url: /watch?v=-Cd_JmKG1SM&pp=ugUEEgJlbg%3D%3D
+                  - img [ref=e705]:
+                    - generic [aria-hidden] [ref=e706]: 17:31
+                - generic [ref=e708]:
+                  - button "Перейти на канал \"Marques Brownlee\"" [ref=e712]
+                  - generic [ref=e716]:
+                    - heading [level=3] [ref=e717]:
+                      - link "I've Been Keeping This A Secret 17 минут" [ref=e718]:
+                        - /url: /watch?v=-Cd_JmKG1SM&pp=ugUEEgJlbg%3D%3D
+                        - text: I've Been Keeping This A Secret
+                    - group [ref=e721]:
+                      - link "Marques Brownlee" [ref=e724]:
+                        - /url: /@mkbhd
+                      - generic "Подтверждено" [ref=e725]
+                      - generic "3,1 миллиона просмотров" [ref=e731]: 3,1 млн
+                      - generic "22 часа назад" [ref=e732]: 22 ч назад
+                  - button "Ещё" [ref=e735]
+              - button "Watch Later (Alt + W)" [ref=e739] [cursor=pointer]
+            - generic [ref=e757] [cursor=pointer]:
+              - generic [ref=e758]:
+                - link "Black Friday Deal Maxxing" [ref=e762]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CVHbMMWgIa9DKJMWZ9fgPrcDu4QHAqKqOiwG-xJ3ZrRSwkB8QAiAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGo0-TDA6kCmtlbAO5tsj6oAwTIAwqqBOcBT9AgqEFShA1jEfe8syZnnY3LYy9Y8D38IY7WYFmK8cqSnThnJ0A6pauD56rpwpMui5xLGpcDi7RJDhkAyeyo7OL6nreyLyM7gsDTiSWXi3F8VT2AbzPzl-xjL5fSawkv3kfYbFPlcId3xKTYDV1Nsgr-nA4ntzMYtX-YYWsUpRk7rvEs9tOWiYKeuUtEci58Pk_ejKefgOhST4ytRLQgoRjJFw-nRDdmHMEL2hdPAubv311zVOFAwD7LOIgTd3v7lWW6iRWS-3yJnRBO3vhMM3XyankFY9wEIa-lP8yUIJJURxwOwpWoiAWts4uJT5IFCggTaAF44t-1ggGgBqQBgAe10ZeCAYgHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB77ZsQKoB7_ZsQKoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQLSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFjIlPu-kKaYA2ABmgkxaHR0cHM6Ly93d3cubWVkaWFtYXJrdC5kZS9kZS9jYW1wYWlnbi9ibGFja2ZyaWRhebEJh9DimCyY-_XICQC6C1kIAhAFGBYgCCgBMBlAAUgAWCVgAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQaAAgGIAgm6AwV2aWJyddALEuALAaIMMSABSAFiEwoRZGUubWVkaWFtYXJrdC5hcHBqEQoPY29tLm1lZGlhLm1hcmt0eAGIAQHSDAIQAdoMJQoKEKDag6CI9fXxBRICAQMaDRits4uJTyDS3siNqAVAAUoCEB-aDQESqg0CREXIDQHSDfkDaHR0cHM6Ly9hZC5kb3VibGVjbGljay5uZXQvc2VhcmNoYWRzL2xpbmsvY2xpY2s_bGlkPTU4NzAwMDA4NjgyMTE1Nzg1JmRzX2FfY2lkPTI3MzUxMDM3MCZkc19hX2NhaWQ9MjEwNzQzMTE4MDkmZHNfYV9hZ2lkPSZkc19hX2ZpaWQ9JmRzX2FfbGlkPSZkc19hX2V4dGlkPSYmZHNfZV9hZGlkPSZkc19lX21hdGNodHlwZT0mZHNfZV9kZXZpY2U9YyZkc19lX25ldHdvcms9eCYmZHNfdXJsX3Y9MiZkc19kZXN0X3VybD1odHRwczovL3d3dy5tZWRpYW1hcmt0LmRlL2RlL2NhbXBhaWduL2JsYWNrZnJpZGF5P3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09djItc2hvJnV0bV9jYW1wYWlnbj1kZXxtbXxydHx2Mi1zaG98cG1heHxuc3B8Qmx1ZVBvcnRhbC0xLVBNYXh8bmF8ZDJjfE5BfE9TQjAwMDNUT0kmdXRtX3Rlcm09JnV0bV9jb250ZW50PU9TQjAwMDNUT0ktVENJRDIxMDc0MzExODA5LVRBSUQmZ2Nsc3JjPWF3LmRzJmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMTIyNTQ2MjE4ObAO_77Kxhi4E____________wGIFAWwFALAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXQ1j3cej2nzG6FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHS4mHWNuTu4DcKj7CihXYQPpH-nvR-aLUH_9Tw2CvBE-Y7s0fZG4yBoCs6EQAvD_BwE&num=2&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&sig=AOD64_0OxHCugYzCkXTK8_Q70AcP-FlkIA&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - link "Deal Maxxing mit starken Marken und Mega-Preisen zum Black Friday. Jetzt bei MediaMarkt!" [ref=e765]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CVHbMMWgIa9DKJMWZ9fgPrcDu4QHAqKqOiwG-xJ3ZrRSwkB8QAiAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAGo0-TDA6kCmtlbAO5tsj6oAwTIAwqqBOcBT9AgqEFShA1jEfe8syZnnY3LYy9Y8D38IY7WYFmK8cqSnThnJ0A6pauD56rpwpMui5xLGpcDi7RJDhkAyeyo7OL6nreyLyM7gsDTiSWXi3F8VT2AbzPzl-xjL5fSawkv3kfYbFPlcId3xKTYDV1Nsgr-nA4ntzMYtX-YYWsUpRk7rvEs9tOWiYKeuUtEci58Pk_ejKefgOhST4ytRLQgoRjJFw-nRDdmHMEL2hdPAubv311zVOFAwD7LOIgTd3v7lWW6iRWS-3yJnRBO3vhMM3XyankFY9wEIa-lP8yUIJJURxwOwpWoiAWts4uJT5IFCggTaAF44t-1ggGgBqQBgAe10ZeCAYgHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB77ZsQKoB7_ZsQKoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQLSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFjIlPu-kKaYA2ABmgkxaHR0cHM6Ly93d3cubWVkaWFtYXJrdC5kZS9kZS9jYW1wYWlnbi9ibGFja2ZyaWRhebEJh9DimCyY-_XICQC6C1kIAhAFGBYgCCgBMBlAAUgAWCVgAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQaAAgGIAgm6AwV2aWJyddALEuALAaIMMSABSAFiEwoRZGUubWVkaWFtYXJrdC5hcHBqEQoPY29tLm1lZGlhLm1hcmt0eAGIAQHSDAIQAdoMJQoKEKDag6CI9fXxBRICAQMaDRits4uJTyDS3siNqAVAAUoCEB-aDQESqg0CREXIDQHSDfkDaHR0cHM6Ly9hZC5kb3VibGVjbGljay5uZXQvc2VhcmNoYWRzL2xpbmsvY2xpY2s_bGlkPTU4NzAwMDA4NjgyMTE1Nzg1JmRzX2FfY2lkPTI3MzUxMDM3MCZkc19hX2NhaWQ9MjEwNzQzMTE4MDkmZHNfYV9hZ2lkPSZkc19hX2ZpaWQ9JmRzX2FfbGlkPSZkc19hX2V4dGlkPSYmZHNfZV9hZGlkPSZkc19lX21hdGNodHlwZT0mZHNfZV9kZXZpY2U9YyZkc19lX25ldHdvcms9eCYmZHNfdXJsX3Y9MiZkc19kZXN0X3VybD1odHRwczovL3d3dy5tZWRpYW1hcmt0LmRlL2RlL2NhbXBhaWduL2JsYWNrZnJpZGF5P3V0bV9zb3VyY2U9Z29vZ2xlJnV0bV9tZWRpdW09djItc2hvJnV0bV9jYW1wYWlnbj1kZXxtbXxydHx2Mi1zaG98cG1heHxuc3B8Qmx1ZVBvcnRhbC0xLVBNYXh8bmF8ZDJjfE5BfE9TQjAwMDNUT0kmdXRtX3Rlcm09JnV0bV9jb250ZW50PU9TQjAwMDNUT0ktVENJRDIxMDc0MzExODA5LVRBSUQmZ2Nsc3JjPWF3LmRzJmdhZF9zb3VyY2U9MiZnYWRfY2FtcGFpZ25pZD0yMTIyNTQ2MjE4ObAO_77Kxhi4E____________wGIFAWwFALAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXQ1j3cej2nzG6FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHS4mHWNuTu4DcKj7CihXYQPpH-nvR-aLUH_9Tw2CvBE-Y7s0fZG4yBoCs6EQAvD_BwE&num=2&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&sig=AOD64_0OxHCugYzCkXTK8_Q70AcP-FlkIA&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - generic [ref=e766]:
+                  - generic [ref=e768]:
+                    - generic [ref=e769]: Реклама
+                    - text: ·
+                  - generic [ref=e770]: MediaMarkt
+              - button "Центр управления рекламой" [ref=e773]
+            - generic [ref=e780]:
+              - generic [ref=e782]:
+                - heading "Shorts" [level=2] [ref=e783]
+                - button "Shorts – Ещё" [ref=e795] [cursor=pointer]
+              - generic [ref=e800]:
+                - generic [ref=e801]:
+                  - generic [ref=e804]:
+                    - link [aria-hidden] [ref=e805] [cursor=pointer]:
+                      - /url: /shorts/yM-gUTdeBQ0
+                    - generic [ref=e809] [cursor=pointer]:
+                      - generic [ref=e810]:
+                        - heading [level=3] [ref=e811]:
+                          - link "Why I love playing CS2 😂…" [ref=e812]:
+                            - /url: /shorts/yM-gUTdeBQ0
+                        - generic [aria-hidden] [ref=e813]: 4,7 млн просмотров
+                      - button "Ещё" [ref=e815]
+                  - button "Watch Later (Alt + W)" [ref=e819] [cursor=pointer]
+                - generic [ref=e820]:
+                  - generic [ref=e823]:
+                    - link [aria-hidden] [ref=e824] [cursor=pointer]:
+                      - /url: /shorts/iqp5_RHq-iM
+                    - generic [ref=e828] [cursor=pointer]:
+                      - generic [ref=e829]:
+                        - heading [level=3] [ref=e830]:
+                          - link "Не захотела целоваться" [ref=e831]:
+                            - /url: /shorts/iqp5_RHq-iM
+                        - generic [aria-hidden] [ref=e832]: 2,9 млн просмотров
+                      - button "Ещё" [ref=e834]
+                  - button "Watch Later (Alt + W)" [ref=e838] [cursor=pointer]
+                - generic [ref=e839]:
+                  - generic [ref=e842]:
+                    - link [aria-hidden] [ref=e843] [cursor=pointer]:
+                      - /url: /shorts/XuA-8zFOhRs
+                    - generic [ref=e847] [cursor=pointer]:
+                      - generic [ref=e848]:
+                        - heading [level=3] [ref=e849]:
+                          - link "He loves pineapple juice" [ref=e850]:
+                            - /url: /shorts/XuA-8zFOhRs
+                        - generic [aria-hidden] [ref=e851]: 356 тыс. просмотров
+                      - button "Ещё" [ref=e853]
+                  - button "Watch Later (Alt + W)" [ref=e857] [cursor=pointer]
+                - generic [ref=e858]:
+                  - generic [ref=e861]:
+                    - link [aria-hidden] [ref=e862] [cursor=pointer]:
+                      - /url: /shorts/RU-urpO4fjE
+                    - generic [ref=e866] [cursor=pointer]:
+                      - generic [ref=e867]:
+                        - heading [level=3] [ref=e868]:
+                          - link "Дорогу осилит не ссущий😉😁👍…" [ref=e869]:
+                            - /url: /shorts/RU-urpO4fjE
+                        - generic [aria-hidden] [ref=e870]: 3,1 млн просмотров
+                      - button "Ещё" [ref=e872]
+                  - button "Watch Later (Alt + W)" [ref=e876] [cursor=pointer]
+                - generic [ref=e877]:
+                  - generic [ref=e880]:
+                    - link [aria-hidden] [ref=e881] [cursor=pointer]:
+                      - /url: /shorts/SqICv3euLl0
+                      - img [ref=e886]:
+                        - generic [aria-hidden] [ref=e887]: Новое
+                    - generic [ref=e888] [cursor=pointer]:
+                      - generic [ref=e889]:
+                        - heading [level=3] [ref=e890]:
+                          - link "ОЗУ и SSD могут РУХНУТЬ в цене уже в 2027🔥Что изменилось?🤔" [ref=e891]:
+                            - /url: /shorts/SqICv3euLl0
+                        - generic [aria-hidden] [ref=e892]: 55 тыс. просмотров
+                      - button "Ещё" [ref=e894]
+                  - button "Watch Later (Alt + W)" [ref=e898] [cursor=pointer]
+            - generic [ref=e901]:
+              - generic [ref=e902] [cursor=pointer]:
+                - link [aria-hidden] [ref=e903]:
+                  - /url: /watch?v=6MpLA3N8a6Q
+                  - img [ref=e909]:
+                    - generic [aria-hidden] [ref=e910]: 3:37
+                - generic [ref=e912]:
+                  - button "Каналы соавторов" [ref=e914]
+                  - generic [ref=e931]:
+                    - heading [level=3] [ref=e932]:
+                      - link "This explains everything about GTA 6.. 3 минуты 37 секунд" [ref=e933]:
+                        - /url: /watch?v=6MpLA3N8a6Q
+                        - text: This explains everything about GTA 6..
+                    - group [ref=e936]:
+                      - generic [ref=e937]: Asmongold Clips
+                      - generic "Подтверждено" [ref=e938]
+                      - generic [ref=e941]: и Asmongold TV
+                      - generic "Подтверждено" [ref=e942]
+                      - generic "1,9 миллиона просмотров" [ref=e948]: 1,9 млн
+                      - generic "12 часов назад" [ref=e949]: 12 ч назад
+                  - button "Ещё" [ref=e952]
+              - button "Watch Later (Alt + W)" [ref=e956] [cursor=pointer]
+            - generic [ref=e959]:
+              - generic [ref=e960] [cursor=pointer]:
+                - link [aria-hidden] [ref=e961]:
+                  - /url: /watch?v=NODxGxIwbrY
+                  - img [ref=e967]:
+                    - generic [aria-hidden] [ref=e968]: 3:34
+                - generic [ref=e970]:
+                  - button "Нажмите, чтобы посмотреть трансляцию на канале \"DW на русском\"" [ref=e974]:
+                    - generic [ref=e975]: ЭФИР
+                  - generic [ref=e980]:
+                    - heading [level=3] [ref=e981]:
+                      - 'link "АдГ против помощи Украине: Мерц заявил, что Россия угрожает всей Европе 3 минуты 34 секунды" [ref=e982]':
+                        - /url: /watch?v=NODxGxIwbrY
+                        - text: "АдГ против помощи Украине: Мерц заявил, что Россия угрожает всей Европе"
+                    - group [ref=e985]:
+                      - link "DW на русском" [ref=e988]:
+                        - /url: /@dwrussian
+                      - generic "Подтверждено" [ref=e989]
+                      - generic "27 тысяч просмотров" [ref=e995]: 27 тыс.
+                      - generic "22 часа назад" [ref=e996]: 22 ч назад
+                  - button "Ещё" [ref=e999]
+              - button "Watch Later (Alt + W)" [ref=e1003] [cursor=pointer]
+            - generic [ref=e1006]:
+              - generic [ref=e1007] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1008]:
+                  - /url: /watch?v=rYtUAnndTBk&pp=ugUEEgJydQ%3D%3D
+                  - img [ref=e1014]:
+                    - generic [aria-hidden] [ref=e1015]: 1:16:16
+                - generic [ref=e1017]:
+                  - button "Перейти на канал \"808\"" [ref=e1021]
+                  - generic [ref=e1025]:
+                    - heading [level=3] [ref=e1026]:
+                      - 'link "Вагон СВ РЖД 2027: мы нашли его! 1 час 16 минут" [ref=e1027]':
+                        - /url: /watch?v=rYtUAnndTBk&pp=ugUEEgJydQ%3D%3D
+                        - text: "Вагон СВ РЖД 2027: мы нашли его!"
+                    - group [ref=e1030]:
+                      - link "808" [ref=e1033]:
+                        - /url: /@808media
+                      - generic "Подтверждено" [ref=e1034]
+                      - generic "50 тысяч просмотров" [ref=e1040]: 50 тыс.
+                      - generic "3 часа назад" [ref=e1041]: 3 ч назад
+                  - button "Ещё" [ref=e1044]
+              - button "Watch Later (Alt + W)" [ref=e1048] [cursor=pointer]
+            - generic [ref=e1051]:
+              - generic [ref=e1052] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1053]:
+                  - /url: /watch?v=_2i-dhRl9wo
+                  - img [ref=e1059]:
+                    - generic [aria-hidden] [ref=e1060]: 18:16
+                - generic [ref=e1062]:
+                  - button "Перейти на канал \"Linus Tech Tips\"" [ref=e1066]
+                  - generic [ref=e1070]:
+                    - heading [level=3] [ref=e1071]:
+                      - link "This is an Official Sony Product 18 минут" [ref=e1072]:
+                        - /url: /watch?v=_2i-dhRl9wo
+                        - text: This is an Official Sony Product
+                    - group [ref=e1075]:
+                      - link "Linus Tech Tips" [ref=e1078]:
+                        - /url: /@LinusTechTips
+                      - generic "Подтверждено" [ref=e1079]
+                      - generic "2,6 миллиона просмотров" [ref=e1085]: 2,6 млн
+                      - generic "1 месяц назад" [ref=e1086]: 1 мес. назад
+                  - button "Ещё" [ref=e1089]
+              - button "Watch Later (Alt + W)" [ref=e1093] [cursor=pointer]
+            - generic [ref=e1096]:
+              - generic [ref=e1097] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1098]:
+                  - /url: /watch?v=DMP9DQucEoM
+                  - generic [ref=e1099]: В ЭФИРЕ
+                - generic [ref=e1110]:
+                  - button "Нажмите, чтобы посмотреть трансляцию на канале \"C1yMba\"" [ref=e1114]:
+                    - generic [ref=e1115]: ЭФИР
+                  - generic [ref=e1120]:
+                    - heading [level=3] [ref=e1121]:
+                      - link "C1YMBA_TEAM VS EVIL_GRANNY_TEAM! Кто покинет Турнир Чака?!" [ref=e1122]:
+                        - /url: /watch?v=DMP9DQucEoM
+                    - group [ref=e1125]:
+                      - link "C1yMba" [ref=e1128]:
+                        - /url: /@C1ymba
+                      - generic "Подтверждено" [ref=e1129]
+                      - 'generic "Зрителей: 4,2 тысячи" [ref=e1132]': "Зрителей: 4,2 тыс."
+                  - button "Ещё" [ref=e1135]
+              - button "Watch Later (Alt + W)" [ref=e1139] [cursor=pointer]
+            - generic [ref=e1142]:
+              - generic [ref=e1143] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1144]:
+                  - /url: /watch?v=FbIhyHUEwOE&pp=ugUEEgJlbg%3D%3D
+                  - img [ref=e1150]:
+                    - generic [aria-hidden] [ref=e1151]: 26:02
+                - generic [ref=e1153]:
+                  - button "Перейти на канал \"More Best Ever Food Review Show\"" [ref=e1157]
+                  - generic [ref=e1161]:
+                    - heading [level=3] [ref=e1162]:
+                      - link "I Survived LA on $20 a Day (It Got Ugly) 26 минут" [ref=e1163]:
+                        - /url: /watch?v=FbIhyHUEwOE&pp=ugUEEgJlbg%3D%3D
+                        - text: I Survived LA on $20 a Day (It Got Ugly)
+                    - group [ref=e1166]:
+                      - link "More Best Ever Food Review Show" [ref=e1169]:
+                        - /url: /@MoreBestEverFoodReviewShow
+                      - generic "Подтверждено" [ref=e1170]
+                      - generic "1,4 миллиона просмотров" [ref=e1176]: 1,4 млн
+                      - generic "5 дней назад" [ref=e1177]: 5 дн. назад
+                  - button "Ещё" [ref=e1180]
+              - button "Watch Later (Alt + W)" [ref=e1184] [cursor=pointer]
+            - generic [ref=e1193] [cursor=pointer]:
+              - generic [ref=e1194]:
+                - link [aria-hidden] [ref=e1195]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CRiXsMWgIa9DKJMWZ9fgPrcDu4QGL_qCOiwGp4pmrjxawkB8QAyAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG80Z24A6kCmtlbAO5tsj6oAwTIAwqqBNsBT9DzTUNyhJ9j4sLWtiRmmIrLYCNHhXnTJ4DaTUy7qsrAmyl-Ikp8sPmF9rPsyKEPkfN3RbEZu4VPIhlY2bO1_fD2i7uOe1dz3d3CmymCh2R8UQfAHjPtl-pgKJTWdwwxwEfG7mJYBv93naqZAUZNpBqymk8pAl_V3ByEZWxe-Qxj9vF1-JKakoKIqQdCMyCTUc5Ej82cTCpViUYNf_wyHPovuii3F6uq2eKIiAnW0uxtTIezXfvNUeFVmdEmretLGUK2HtkM2fODvxxWQmxrP-I0WVsLe1G9TdouiAXK6v2NW5IFCggTaAF4q8XP5h6gBqEBgAfQ-snBHogHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB9XOG6gHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLZ01UQXVFM3Q1MXOoCAHSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFjIlPu-kKaYA2ABmgkcaHR0cHM6Ly93d3cucmVidXkuZGUvb21nL2d0YbEJEnlSG_s7uDzICRfICY8ByAnCAcgJlwKYCwG6C1kIAhAFGAQgBygBMBlAAUgAWGRgAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAgW6AwV2aWJyddALEqIMLiABSAFiDwoNY29tLnJlYnV5LkFwcGoSChBkZS5yZWJ1eS5hbmRyb2lkeAGIAQHSDAIQAdoMJgoLEND09Mv7yo2AwgESAgEDGg0Yyur9jVsg1p-IsPQFQAFKAhAfmg0BEqoNAkRFyA0B0g27AWh0dHBzOi8vd3d3LnJlYnV5LmRlL29tZy9ndGE_dXRtX2NhbXBhaWduPVtERU1HRU5dX0dPT0dMRV9ERV9CTF9NRU1JX01JRF9QUk9NT19OT1ZfQkZfUGFydG5lcnNoaXBfTWFyY092ZXJsb2FkLWlSZXZpZXdERV9nZXQteW91ci1ibGFjay1mcmlkYXktZGVhbCZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NTY5NTExMTS4E____________wGwFALAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXuo_k_lLPYQ26FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHbDWLg9ZXo_UdO18W4yF_nx-afvdtyo2ov-lLOEFrx3RRPff3g6VpxoCQRUQAvD_BwE&num=3&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&ad_cpn=%5BCPN%5D&sig=AOD64_0PQP3nREv9cOPNvlTzCJ2Vc6TtsQ&ctype=110&video_id=gMTAuE3t51s&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=21&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                  - button [aria-hidden] [ref=e1201]
+                - generic [ref=e1205]:
+                  - generic [ref=e1206]:
+                    - button "Marvin Stöckler" [ref=e1210]
+                    - generic [ref=e1213]:
+                      - link "Anzeige - Muss es immer eine Neue Konsole oder Smartphone sein?💰🎮📱" [ref=e1217]:
+                        - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CRiXsMWgIa9DKJMWZ9fgPrcDu4QGL_qCOiwGp4pmrjxawkB8QAyAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG80Z24A6kCmtlbAO5tsj6oAwTIAwqqBNsBT9DzTUNyhJ9j4sLWtiRmmIrLYCNHhXnTJ4DaTUy7qsrAmyl-Ikp8sPmF9rPsyKEPkfN3RbEZu4VPIhlY2bO1_fD2i7uOe1dz3d3CmymCh2R8UQfAHjPtl-pgKJTWdwwxwEfG7mJYBv93naqZAUZNpBqymk8pAl_V3ByEZWxe-Qxj9vF1-JKakoKIqQdCMyCTUc5Ej82cTCpViUYNf_wyHPovuii3F6uq2eKIiAnW0uxtTIezXfvNUeFVmdEmretLGUK2HtkM2fODvxxWQmxrP-I0WVsLe1G9TdouiAXK6v2NW5IFCggTaAF4q8XP5h6gBqEBgAfQ-snBHogHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB9XOG6gHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLZ01UQXVFM3Q1MXOoCAHSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFjIlPu-kKaYA2ABmgkcaHR0cHM6Ly93d3cucmVidXkuZGUvb21nL2d0YbEJEnlSG_s7uDzICRfICY8ByAnCAcgJlwKYCwG6C1kIAhAFGAQgBygBMBlAAUgAWGRgAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAgW6AwV2aWJyddALEqIMLiABSAFiDwoNY29tLnJlYnV5LkFwcGoSChBkZS5yZWJ1eS5hbmRyb2lkeAGIAQHSDAIQAdoMJgoLEND09Mv7yo2AwgESAgEDGg0Yyur9jVsg1p-IsPQFQAFKAhAfmg0BEqoNAkRFyA0B0g27AWh0dHBzOi8vd3d3LnJlYnV5LmRlL29tZy9ndGE_dXRtX2NhbXBhaWduPVtERU1HRU5dX0dPT0dMRV9ERV9CTF9NRU1JX01JRF9QUk9NT19OT1ZfQkZfUGFydG5lcnNoaXBfTWFyY092ZXJsb2FkLWlSZXZpZXdERV9nZXQteW91ci1ibGFjay1mcmlkYXktZGVhbCZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NTY5NTExMTS4E____________wGwFALAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXuo_k_lLPYQ26FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHbDWLg9ZXo_UdO18W4yF_nx-afvdtyo2ov-lLOEFrx3RRPff3g6VpxoCQRUQAvD_BwE&num=3&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&ad_cpn=%5BCPN%5D&sig=AOD64_0PQP3nREv9cOPNvlTzCJ2Vc6TtsQ&ctype=110&video_id=gMTAuE3t51s&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                      - generic [ref=e1218]:
+                        - generic [ref=e1220]:
+                          - generic [ref=e1221]: Реклама
+                          - text: ·
+                        - generic [ref=e1222]: rebuy
+                    - button "Центр управления рекламой" [ref=e1225]
+                  - generic [ref=e1231]:
+                    - link "Смотреть" [ref=e1234]:
+                      - /url: /watch?v=gMTAuE3t51s
+                    - link "Купить" [ref=e1238]:
+                      - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CRiXsMWgIa9DKJMWZ9fgPrcDu4QGL_qCOiwGp4pmrjxawkB8QAyAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG80Z24A6kCmtlbAO5tsj6oAwTIAwqqBNsBT9DzTUNyhJ9j4sLWtiRmmIrLYCNHhXnTJ4DaTUy7qsrAmyl-Ikp8sPmF9rPsyKEPkfN3RbEZu4VPIhlY2bO1_fD2i7uOe1dz3d3CmymCh2R8UQfAHjPtl-pgKJTWdwwxwEfG7mJYBv93naqZAUZNpBqymk8pAl_V3ByEZWxe-Qxj9vF1-JKakoKIqQdCMyCTUc5Ej82cTCpViUYNf_wyHPovuii3F6uq2eKIiAnW0uxtTIezXfvNUeFVmdEmretLGUK2HtkM2fODvxxWQmxrP-I0WVsLe1G9TdouiAXK6v2NW5IFCggTaAF4q8XP5h6gBqEBgAfQ-snBHogHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB9XOG6gHvtmxAqgHv9mxAqgHnNwbqAe3obECqAfVqbECqAfn2rECqAfetbECqAfqsbECqAe-t7ECqAeZtbECqAeFwbECqAfrpbECqAfKqbECkggLZ01UQXVFM3Q1MXOoCAHSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFjIlPu-kKaYA2ABmgkcaHR0cHM6Ly93d3cucmVidXkuZGUvb21nL2d0YbEJEnlSG_s7uDzICRfICY8ByAnCAcgJlwKYCwG6C1kIAhAFGAQgBygBMBlAAUgAWGRgAGgAcAGIAQCYAQGiAScKHAgAIAEoA9q4BBIyEDoOCgwoMEi7v_-GgA-YGQHQAQGoAgXAAgLYAQGAAgGIAgW6AwV2aWJyddALEqIMLiABSAFiDwoNY29tLnJlYnV5LkFwcGoSChBkZS5yZWJ1eS5hbmRyb2lkeAGIAQHSDAIQAdoMJgoLEND09Mv7yo2AwgESAgEDGg0Yyur9jVsg1p-IsPQFQAFKAhAfmg0BEqoNAkRFyA0B0g27AWh0dHBzOi8vd3d3LnJlYnV5LmRlL29tZy9ndGE_dXRtX2NhbXBhaWduPVtERU1HRU5dX0dPT0dMRV9ERV9CTF9NRU1JX01JRF9QUk9NT19OT1ZfQkZfUGFydG5lcnNoaXBfTWFyY092ZXJsb2FkLWlSZXZpZXdERV9nZXQteW91ci1ibGFjay1mcmlkYXktZGVhbCZnYWRfc291cmNlPTImZ2FkX2NhbXBhaWduaWQ9MjQ0NTY5NTExMTS4E____________wGwFALAFYGAgEDQFQHYFQGYFgHiFgIIAYAXAYoXGAgDGAEgASgBMAE4AUABSAFQAVgBYAJoAaAXAakXuo_k_lLPYQ26FwYoADAAOAHQGAHwGAHCGQIIAQ&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHbDWLg9ZXo_UdO18W4yF_nx-afvdtyo2ov-lLOEFrx3RRPff3g6VpxoCQRUQAvD_BwE&num=3&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&ad_cpn=%5BCPN%5D&sig=AOD64_0PQP3nREv9cOPNvlTzCJ2Vc6TtsQ&ctype=110&video_id=gMTAuE3t51s&label=video_click_to_advertiser_site&ms=%5BCLICK_MS%5D&nb=8&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+              - button "Watch Later (Alt + W)" [ref=e1240]
+            - generic [ref=e1243]:
+              - generic [ref=e1244] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1245]:
+                  - /url: /watch?v=Jatwf_XOncE
+                  - img [ref=e1251]:
+                    - generic [aria-hidden] [ref=e1252]: 5:30
+                - generic [ref=e1254]:
+                  - button "Перейти на канал \"Fireship\"" [ref=e1258]
+                  - generic [ref=e1262]:
+                    - heading [level=3] [ref=e1263]:
+                      - link "17 million lines of AI slop just cracked a 167-year-old math problem... 5 минут 30 секунд" [ref=e1264]:
+                        - /url: /watch?v=Jatwf_XOncE
+                        - text: 17 million lines of AI slop just cracked a 167-year-old math problem...
+                    - group [ref=e1267]:
+                      - link "Fireship" [ref=e1270]:
+                        - /url: /@Fireship
+                      - generic "Подтверждено" [ref=e1271]
+                      - generic "1,2 миллиона просмотров" [ref=e1277]: 1,2 млн
+                      - generic "23 часа назад" [ref=e1278]: 23 ч назад
+                  - button "Ещё" [ref=e1281]
+              - button "Watch Later (Alt + W)" [ref=e1285] [cursor=pointer]
+            - generic [ref=e1288]:
+              - generic [ref=e1289] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1290]:
+                  - /url: /watch?v=Zjny89rS7BE
+                  - img [ref=e1296]:
+                    - generic [aria-hidden] [ref=e1297]: 3:10
+                - generic [ref=e1299]:
+                  - button "Перейти на канал \"Что Произошло? Новости сегодня\"" [ref=e1303]
+                  - generic [ref=e1307]:
+                    - heading [level=3] [ref=e1308]:
+                      - 'link "21 млрд долларов на стол: Audi, Mercedes и Siemens уводят заводы из Германии в США 3 минуты 10 секунд" [ref=e1309]':
+                        - /url: /watch?v=Zjny89rS7BE
+                        - text: "21 млрд долларов на стол: Audi, Mercedes и Siemens уводят заводы из Германии в США"
+                    - group [ref=e1312]:
+                      - link "Что Произошло? Новости сегодня" [ref=e1315]:
+                        - /url: /@chto_proizoshlo_novosti
+                      - generic "11 тысяч просмотров" [ref=e1319]: 11 тыс.
+                      - generic "5 часов назад" [ref=e1320]: 5 ч назад
+                  - button "Ещё" [ref=e1323]
+              - button "Watch Later (Alt + W)" [ref=e1327] [cursor=pointer]
+            - generic [ref=e1330]:
+              - generic [ref=e1331] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1332]:
+                  - /url: /watch?v=5g1zRjsFwZQ
+                  - img [ref=e1338]:
+                    - generic [aria-hidden] [ref=e1339]: 2:41
+                - generic [ref=e1341]:
+                  - button "Нажмите, чтобы посмотреть трансляцию на канале \"DW на русском\"" [ref=e1345]:
+                    - generic [ref=e1346]: ЭФИР
+                  - generic [ref=e1351]:
+                    - heading [level=3] [ref=e1352]:
+                      - 'link "\"Слабая тень самой себя\": почему экономика Германии буксует 2 минуты 41 секунда" [ref=e1353]':
+                        - /url: /watch?v=5g1zRjsFwZQ
+                        - text: "\"Слабая тень самой себя\": почему экономика Германии буксует"
+                    - group [ref=e1356]:
+                      - link "DW на русском" [ref=e1359]:
+                        - /url: /@dwrussian
+                      - generic "Подтверждено" [ref=e1360]
+                      - generic "18 тысяч просмотров" [ref=e1366]: 18 тыс.
+                      - generic "1 год назад" [ref=e1367]: 1 г. назад
+                  - button "Ещё" [ref=e1370]
+              - button "Watch Later (Alt + W)" [ref=e1374] [cursor=pointer]
+            - generic [ref=e1377]:
+              - generic [ref=e1378] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1379]:
+                  - /url: /watch?v=2eIFLcLc0iY&pp=ugUEEgJlbg%3D%3D
+                  - img [ref=e1385]:
+                    - generic [aria-hidden] [ref=e1386]: 17:06
+                - generic [ref=e1388]:
+                  - button "Перейти на канал \"Switch and Click\"" [ref=e1392]
+                  - generic [ref=e1396]:
+                    - heading [level=3] [ref=e1397]:
+                      - link "3D Printing Just Got a LOT Better (and Cheaper). 17 минут" [ref=e1398]:
+                        - /url: /watch?v=2eIFLcLc0iY&pp=ugUEEgJlbg%3D%3D
+                        - text: 3D Printing Just Got a LOT Better (and Cheaper).
+                    - group [ref=e1401]:
+                      - link "Switch and Click" [ref=e1404]:
+                        - /url: /@SwitchandClickOfficial
+                      - generic "Подтверждено" [ref=e1405]
+                      - generic "279 тысяч просмотров" [ref=e1411]: 279 тыс.
+                      - generic "1 день назад" [ref=e1412]: 1 дн. назад
+                  - button "Ещё" [ref=e1415]
+              - button "Watch Later (Alt + W)" [ref=e1419] [cursor=pointer]
+            - generic [ref=e1422]:
+              - generic [ref=e1423] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1424]:
+                  - /url: /watch?v=VrZYQmWIZD8&pp=ugUEEgJlbtIHCQk3CAGHKiGM7w%3D%3D
+                  - img [ref=e1430]:
+                    - generic [aria-hidden] [ref=e1431]: 13:34
+                - generic [ref=e1433]:
+                  - button "Перейти на канал \"Andy Hoops\"" [ref=e1437]
+                  - generic [ref=e1441]:
+                    - heading [level=3] [ref=e1442]:
+                      - link "The Unknown NBA Stud Who’s Killing The Entire League 13 минут 34 секунды" [ref=e1443]:
+                        - /url: /watch?v=VrZYQmWIZD8&pp=ugUEEgJlbtIHCQk3CAGHKiGM7w%3D%3D
+                        - text: The Unknown NBA Stud Who’s Killing The Entire League
+                    - group [ref=e1446]:
+                      - link "Andy Hoops" [ref=e1449]:
+                        - /url: /@AndyHoops
+                      - generic "Подтверждено" [ref=e1450]
+                      - generic "185 тысяч просмотров" [ref=e1456]: 185 тыс.
+                      - generic "5 дней назад" [ref=e1457]: 5 дн. назад
+                  - button "Ещё" [ref=e1460]
+              - button "Watch Later (Alt + W)" [ref=e1464] [cursor=pointer]
+            - generic [ref=e1467]:
+              - generic [ref=e1468] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1469]:
+                  - /url: /watch?v=8qg7n_R0yDQ
+                  - img [ref=e1475]:
+                    - generic [aria-hidden] [ref=e1476]: 0:48
+                - generic [ref=e1478]:
+                  - button "Каналы соавторов" [ref=e1480]
+                  - generic [ref=e1497]:
+                    - heading [level=3] [ref=e1498]:
+                      - 'link "Atomic Heart: The CUBE — Тизер — Архивный файл #2 48 секунд" [ref=e1499]':
+                        - /url: /watch?v=8qg7n_R0yDQ
+                        - text: "Atomic Heart: The CUBE — Тизер — Архивный файл #2"
+                    - group [ref=e1502]:
+                      - generic [ref=e1503]: "Mundfish #AtomicHeart"
+                      - generic "Подтверждено" [ref=e1504]
+                      - generic [ref=e1507]: "и Atomic Heart: The CUBE"
+                      - generic "4,6 тысячи просмотров" [ref=e1511]: 4,6 тыс.
+                      - generic "1 час назад" [ref=e1512]: 1 ч назад
+                  - button "Ещё" [ref=e1515]
+              - button "Watch Later (Alt + W)" [ref=e1519] [cursor=pointer]
+            - generic [ref=e1537] [cursor=pointer]:
+              - generic [ref=e1538]:
+                - link "Zum Plaud Black Friday Sale" [ref=e1542]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CegyiMWgIa9DKJMWZ9fgPrcDu4QHGgaegiwGq09ypxRawkB8QBCAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG3no_4PagDBMgDCqoE1AFP0PNNQ3KEn2Piwta2JGaYistgI0eFedMngNpNTLuqysCbKX4iSnyw-YX2s-zIoQ-R83dFsRm7hU8iGVjZs7X98PaLu457V3Pd3cKbKYKHZHxRB8AeM-2X6mAolNZ3DDHAR8buYlgG_3edqpkBRk2kGrKaTykCX9XcHIRlbF75DGP28XX4kpqSgoipB0IzIJNRzkSPZV2OOZhDkiwrjMDjHIfzKpjpeG-Swheb7wbYdOdnX8zykU1H4S7B0iivw9K3-lIh6VkqNneMMk7S7stfd-7bZogFwd-Q3lqSBQoIE2gBeK7ix-AYoAZugAe31t_XGIgHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB77ZsQKoB7_ZsQKoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQLSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFjIlPu-kKaYA2ABmgkxaHR0cHM6Ly9kZS5wbGF1ZC5haS9wYWdlcy9wbGF1ZC1ibGFjay1mcmlkYXktc2FsZbEJQnSfF-8nxonICQDICYoCmAsBugtZCAIQBRgEIAgoATAZQAFIAFglYABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEBgAIBiAIGugMFdmlicnXQCxLSDAIQAdoMJQoKEMCIgI2_lLjNAxICAQMaDRjB35DeWiCO7JrQ6AVAAUoCEB-aDQESqg0CREXIDQHSDeoBaHR0cHM6Ly9kZS5wbGF1ZC5haS9wYWdlcy9wbGF1ZC1ibGFjay1mcmlkYXktc2FsZT91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWFkcyZ1dG1fY2FtcGFpZ249REctTm90ZVByby1JbWFnZS1NZWRpYUxpc3QtREUtMjYxMDE2JnV0bV90ZXJtPTI0MzU2NTk3Njk3XzE5OTg4NDE5MTI0Nl84MzIxMjc3MzA3MTAmdXRtX2NvbnRlbnQ9ZGcmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0MzU2NTk3Njk3uBP___________8BsBQCwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFy3mV5g2M8weuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHYZvguiJXT94vdCm22i4sGi0pl9VvRnj_G0lOqByXux25gD5_LUY7RoCZ9UQAvD_BwE&num=4&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&sig=AOD64_1wK_V-xbBxoL_pwepHS9JFZGMRCg&ms=%5BCLICK_MS%5D&nb=0&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - link "Mehr Präsenz. Weniger Notizen. Bis zu 20 % auf ausgewählte Plaud-Geräte. Jetzt shoppen." [ref=e1545]:
+                  - /url: https://www.googleadservices.com/pagead/aclk?sa=L&ai=CegyiMWgIa9DKJMWZ9fgPrcDu4QHGgaegiwGq09ypxRawkB8QBCAAYJXKnoKwB4IBF2NhLXB1Yi02MjE5ODExNzQ3MDQ5MzcxoAG3no_4PagDBMgDCqoE1AFP0PNNQ3KEn2Piwta2JGaYistgI0eFedMngNpNTLuqysCbKX4iSnyw-YX2s-zIoQ-R83dFsRm7hU8iGVjZs7X98PaLu457V3Pd3cKbKYKHZHxRB8AeM-2X6mAolNZ3DDHAR8buYlgG_3edqpkBRk2kGrKaTykCX9XcHIRlbF75DGP28XX4kpqSgoipB0IzIJNRzkSPZV2OOZhDkiwrjMDjHIfzKpjpeG-Swheb7wbYdOdnX8zykU1H4S7B0iivw9K3-lIh6VkqNneMMk7S7stfd-7bZogFwd-Q3lqSBQoIE2gBeK7ix-AYoAZugAe31t_XGIgHAZAHAqgHpc-xAqgH552xAqgH6J2xAqgHg_axAqgH-dOxAqgHydqxAqgHqeCxAqgHqNIbqAex3BuoB7CbsQKoB_2ysQKoB8jPsQKoB8nPsQKoB_zVsQKoB_vVsQKoB4zWsQKoB4vWsQKoB5risQKoB5visQKoB57qsQKoB5_qsQKoB_jrsQKoB7zqsQKoB-_xsQKoB_yvsQKoB77ZsQKoB7_ZsQKoB7ehsQKoB9WpsQKoB-fasQKoB961sQKoB-qxsQKoB763sQKoB5m1sQKoB4XBsQKoB-ulsQKoB8qpsQLSCD0IgMCAEBACGFoyCaCCgICAgICoAToVi9CAgICABMC7gICAmICAAqqAiJgBSNmg0jVQFFjIlPu-kKaYA2ABmgkxaHR0cHM6Ly9kZS5wbGF1ZC5haS9wYWdlcy9wbGF1ZC1ibGFjay1mcmlkYXktc2FsZbEJQnSfF-8nxonICQDICYoCmAsBugtZCAIQBRgEIAgoATAZQAFIAFglYABoAHABiAEAmAEBogEnChwIACABKAPauAQSMhA6DgoMKDBIu7__hoAPmBkB0AEBqAIFwAIC2AEBgAIBiAIGugMFdmlicnXQCxLSDAIQAdoMJQoKEMCIgI2_lLjNAxICAQMaDRjB35DeWiCO7JrQ6AVAAUoCEB-aDQESqg0CREXIDQHSDeoBaHR0cHM6Ly9kZS5wbGF1ZC5haS9wYWdlcy9wbGF1ZC1ibGFjay1mcmlkYXktc2FsZT91dG1fc291cmNlPWdvb2dsZSZ1dG1fbWVkaXVtPWFkcyZ1dG1fY2FtcGFpZ249REctTm90ZVByby1JbWFnZS1NZWRpYUxpc3QtREUtMjYxMDE2JnV0bV90ZXJtPTI0MzU2NTk3Njk3XzE5OTg4NDE5MTI0Nl84MzIxMjc3MzA3MTAmdXRtX2NvbnRlbnQ9ZGcmZ2FkX3NvdXJjZT0yJmdhZF9jYW1wYWlnbmlkPTI0MzU2NTk3Njk3uBP___________8BsBQCwBWBgIBA0BUB2BUBmBYB4hYCCAGAFwGKFxgIAxgBIAEoATABOAFAAUgBUAFYAWACaAGgFwGpFy3mV5g2M8weuhcGKAAwADgB0BgB8BgBwhkCCAE&ase=2&gclid=CjwKCAiAzp_YBhAJEiwASf8kHYZvguiJXT94vdCm22i4sGi0pl9VvRnj_G0lOqByXux25gD5_LUY7RoCZ9UQAvD_BwE&num=4&cid=CAESvAHg9sUOOzeW63OtUbbRuARkkfs8_0XEOrjIc2HctJPY6puy1pQe0QvpZG-rCKqD2bVtXBqGZBJhMvt0MBppYq8DY0WljYS-hARvNz_o_NUjaHPON1Anktb6wcUZYk9krChpcv4Z_KK8lk819VogaCgNdOQkWlh20JYld5ODH-UTDZhQxKI6_5EDJYeqzBls1IgGAFlx_H5Ub3B6nNBw3WilVPsoEqK1JTFHD-9lCSONy9t4XPh-ZmAQJNapGg&sig=AOD64_1wK_V-xbBxoL_pwepHS9JFZGMRCg&ms=%5BCLICK_MS%5D&nb=7&nx=%5BNX%5D&ny=%5BNY%5D&dim=%5BDIM%5D
+                - generic [ref=e1546]:
+                  - generic [ref=e1548]:
+                    - generic [ref=e1549]: Реклама
+                    - text: ·
+                  - generic [ref=e1550]: Plaud
+              - button "Центр управления рекламой" [ref=e1553]
+            - generic [ref=e1559]:
+              - generic [ref=e1560] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1561]:
+                  - /url: /watch?v=Ibs4XqnSmrQ
+                  - img [ref=e1567]:
+                    - generic [aria-hidden] [ref=e1568]: 1:42
+                - generic [ref=e1570]:
+                  - button "Перейти на канал \"Steam\"" [ref=e1574]
+                  - generic [ref=e1578]:
+                    - heading [level=3] [ref=e1579]:
+                      - link "The Steam Awards 2026 - 10th Anniversary 1 минута 42 секунды" [ref=e1580]:
+                        - /url: /watch?v=Ibs4XqnSmrQ
+                        - text: The Steam Awards 2026 - 10th Anniversary
+                    - group [ref=e1583]:
+                      - link "Steam" [ref=e1586]:
+                        - /url: /@Steam
+                      - generic "Подтверждено" [ref=e1587]
+                      - generic "205 тысяч просмотров" [ref=e1593]: 205 тыс.
+                      - generic "2 дня назад" [ref=e1594]: 2 дн. назад
+                  - button "Ещё" [ref=e1597]
+              - button "Watch Later (Alt + W)" [ref=e1601] [cursor=pointer]
+            - generic [ref=e1604]:
+              - generic [ref=e1605] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1606]:
+                  - /url: /watch?v=qk3ISegS4pE&pp=0gcJCTcIAYcqIYzv
+                  - img [ref=e1612]:
+                    - generic [aria-hidden] [ref=e1613]: 21:48
+                - generic [ref=e1615]:
+                  - button "Перейти на канал \"Погнали. Док\"" [ref=e1619]
+                  - generic [ref=e1623]:
+                    - heading [level=3] [ref=e1624]:
+                      - link "Либеральный Афганистан. Тату, танцы, открытые лица и бургеры (ужасные) | Погнали.Док 21 минута" [ref=e1625]:
+                        - /url: /watch?v=qk3ISegS4pE&pp=0gcJCTcIAYcqIYzv
+                        - text: Либеральный Афганистан. Тату, танцы, открытые лица и бургеры (ужасные) | Погнали.Док
+                    - group [ref=e1628]:
+                      - link "Погнали. Док" [ref=e1631]:
+                        - /url: /@%D0%9F%D0%BE%D0%B3%D0%BD%D0%B0%D0%BB%D0%B8.%D0%94%D0%BE%D0%BA
+                      - generic "928 тысяч просмотров" [ref=e1635]: 928 тыс.
+                      - generic "2 недели назад" [ref=e1636]: 2 нед. назад
+                  - button "Ещё" [ref=e1639]
+              - button "Watch Later (Alt + W)" [ref=e1643] [cursor=pointer]
+            - generic [ref=e1646]:
+              - generic [ref=e1647] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1648]:
+                  - /url: /watch?v=DpgsMnvi8WU
+                  - img [ref=e1654]:
+                    - generic [aria-hidden] [ref=e1655]: 1:55
+                - generic [ref=e1657]:
+                  - button "Перейти на канал \"HypeFilms\"" [ref=e1661]
+                  - generic [ref=e1665]:
+                    - heading [level=3] [ref=e1666]:
+                      - link "Кароси — Русский трейлер (Дубляж, 2027) 1 минута 55 секунд" [ref=e1667]:
+                        - /url: /watch?v=DpgsMnvi8WU
+                        - text: Кароси — Русский трейлер (Дубляж, 2027)
+                    - group [ref=e1670]:
+                      - link "HypeFilms" [ref=e1673]:
+                        - /url: /@HypeFilmsTrailers
+                      - generic "Подтверждено" [ref=e1674]
+                      - generic "66 тысяч просмотров" [ref=e1680]: 66 тыс.
+                      - generic "1 день назад" [ref=e1681]: 1 дн. назад
+                  - button "Ещё" [ref=e1684]
+              - button "Watch Later (Alt + W)" [ref=e1688] [cursor=pointer]
+            - generic [ref=e1691]:
+              - generic [ref=e1692] [cursor=pointer]:
+                - link [aria-hidden] [ref=e1693]:
+                  - /url: /watch?v=-5rtUVyxH5w&pp=0gcJCTcIAYcqIYzv
+                  - img [ref=e1699]:
+                    - generic [aria-hidden] [ref=e1700]: 37:11
+                - generic [ref=e1702]:
+                  - button "Перейти на канал \"Linus Tech Tips\"" [ref=e1706]
+                  - generic [ref=e1710]:
+                    - heading [level=3] [ref=e1711]:
+                      - link "Tesla “Hater” Uses Full Self-Driving for a Month 37 минут" [ref=e1712]:
+                        - /url: /watch?v=-5rtUVyxH5w&pp=0gcJCTcIAYcqIYzv
+                        - text: Tesla “Hater” Uses Full Self-Driving for a Month
+                    - group [ref=e1715]:
+                      - link "Linus Tech Tips" [ref=e1718]:
+                        - /url: /@LinusTechTips
+                      - generic "Подтверждено" [ref=e1719]
+                      - generic "1,5 миллиона просмотров" [ref=e1725]: 1,5 млн
+                      - generic "9 дней назад" [ref=e1726]: 9 дн. назад
+                  - button "Ещё" [ref=e1729]
+              - button "Watch Later (Alt + W)" [ref=e1733] [cursor=pointer]
+      - text: •
+  - status [ref=e1802]
