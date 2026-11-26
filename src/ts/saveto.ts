@@ -49,11 +49,56 @@ const DEFAULT_SURFACES: SurfaceFlags = {
   cards: true
 };
 
-const SVG_ICON_ADD = `<svg class="wl-icon wl-icon-add" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><rect x="2" y="4" width="18" height="1.5" rx="0.75"/><rect x="2" y="8" width="18" height="1.5" rx="0.75"/><path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z"/><path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z"/><path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 16.850 13.050 H 18.150 V 14.850 H 19.950 V 16.150 H 18.150 V 17.950 H 16.850 V 16.150 H 15.050 V 14.850 H 16.850 Z"/></g></svg>`;
-const SVG_ICON_CHECK = `<svg class="wl-icon wl-icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor" fill-rule="evenodd"><rect x="2" y="4" width="18" height="1.5" rx="0.75"/><rect x="2" y="8" width="18" height="1.5" rx="0.75"/><path d="M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z"/><path d="M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z"/><path d="M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 15.788 15.212 A 0.620 0.620 0 0 0 14.912 16.088 L 16.412 17.588 A 0.620 0.620 0 0 0 17.303 17.574 L 20.203 14.474 A 0.620 0.620 0 0 0 19.297 13.626 L 16.835 16.258 Z"/></g></svg>`;
+const SVG_NS = "http://www.w3.org/2000/svg";
+const SVG_SHARED_RECTS = [
+  { x: "2", y: "4", width: "18", height: "1.5", rx: "0.75" },
+  { x: "2", y: "8", width: "18", height: "1.5", rx: "0.75" }
+] as const;
+const SVG_SHARED_PATHS = [
+  "M 2.750 12.000 H 13.065 A 5.650 5.650 0 0 0 12.216 13.500 H 2.750 A 0.750 0.750 0 0 1 2.750 12.000 Z",
+  "M 2.750 16.000 H 11.872 A 5.650 5.650 0 0 0 12.216 17.500 H 2.750 A 0.750 0.750 0 0 1 2.750 16.000 Z"
+] as const;
+const SVG_ICON_ADD_BADGE_PATH =
+  "M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 16.850 13.050 H 18.150 V 14.850 H 19.950 V 16.150 H 18.150 V 17.950 H 16.850 V 16.150 H 15.050 V 14.850 H 16.850 Z";
+const SVG_ICON_CHECK_BADGE_PATH =
+  "M 17.500 11.000 A 4.5 4.5 0 1 0 17.500 20.000 A 4.5 4.5 0 1 0 17.500 11.000 Z M 15.788 15.212 A 0.620 0.620 0 0 0 14.912 16.088 L 16.412 17.588 A 0.620 0.620 0 0 0 17.303 17.574 L 20.203 14.474 A 0.620 0.620 0 0 0 19.297 13.626 L 16.835 16.258 Z";
+
+function createSvgIcon(iconClass: string, badgePathD: string): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", `wl-icon ${iconClass}`);
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+
+  const g = document.createElementNS(SVG_NS, "g");
+  g.setAttribute("fill", "currentColor");
+  g.setAttribute("fill-rule", "evenodd");
+
+  for (const attrs of SVG_SHARED_RECTS) {
+    const rect = document.createElementNS(SVG_NS, "rect");
+    rect.setAttribute("x", attrs.x);
+    rect.setAttribute("y", attrs.y);
+    rect.setAttribute("width", attrs.width);
+    rect.setAttribute("height", attrs.height);
+    rect.setAttribute("rx", attrs.rx);
+    g.appendChild(rect);
+  }
+
+  for (const d of [...SVG_SHARED_PATHS, badgePathD]) {
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", d);
+    g.appendChild(path);
+  }
+
+  svg.appendChild(g);
+  return svg;
+}
 
 function injectButtonIcons(btn: HTMLElement) {
-  btn.insertAdjacentHTML("beforeend", SVG_ICON_ADD + SVG_ICON_CHECK);
+  btn.append(
+    createSvgIcon("wl-icon-add", SVG_ICON_ADD_BADGE_PATH),
+    createSvgIcon("wl-icon-check", SVG_ICON_CHECK_BADGE_PATH)
+  );
 }
 
 let currentShortcut: ShortcutConfig = { ...DEFAULT_SHORTCUT };

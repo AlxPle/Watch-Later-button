@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
     "yaml": "^2.9.1"
   }
